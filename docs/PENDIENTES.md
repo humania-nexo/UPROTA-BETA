@@ -11,8 +11,8 @@ Lista viva de trabajo pendiente acordado con el Director (David). Actualizada: 2
 
 ## Historia y mecánicas
 - [ ] **Eventos semanales.** Existe `docs/diseno/UPROTA_Eventos_Semanales_Refugio.md`, pero en el código solo está el del Día 7 (Rincón Royido). Son los que llenan los huecos de la Cronología.
-- [ ] **Reliquias de la Bodega del Clan.** Las 3 (`reliquia_poeta`, `reliquia_dharma`, `reliquia_euthanasys`) vienen desbloqueadas desde el inicio y suman +1 a Espíritu, Mente y Taller el día 1, lo que desbalancea la Torta. Falta decidir cómo y cuándo se obtienen.
-- [ ] **Torta de Equilibrio.** Ya funciona por puntos: 1 por senda activa, libro equipado y reliquia, y el porcentaje sale de puntos/total. Una senda suma por estar activa aunque no se cumpla. Falta decidir si debe contar solo si se sostiene en los últimos 21 días, como dice el comentario del motor.
+- [ ] **Reliquias de la Bodega del Clan (en pausa).** Ocultas y sin sumar a la Torta (`RELIQUIAS_ACTIVAS = false` en `js/core/estado.js`). Se relacionan con las novelas de David; falta decidir cómo y cuándo se obtienen.
+- [x] **Torta de Equilibrio.** Por puntos: 1 por libro equipado y 1 por senda que se sostiene (70% de lo esperado en los últimos 21 días, según su frecuencia; las sendas nuevas suman sus primeros 7 días). Ver `evaluarSendaTorta` en `js/core/sendas_engine.js`.
 - [ ] **Economía de provisiones.** Ahora la Exploración (Tipo A) trae de 2 a 3 provisiones el 85% de las veces; antes ninguna fuente daba comida. En una simulación de 21 días el refugio llega a Nivel 1 el día 4, pero el Nivel 2 (5 provisiones + 10 L a la vez) no se alcanza. Sobran tablas y faltan clavos y comida. Rebalancear, quizás con la recolección fija "Caza/Trampeo" o el huerto de la Biblia Maestra §5.2.
 
 ## Detalles menores

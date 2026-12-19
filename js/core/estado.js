@@ -13,6 +13,11 @@ import { RELIQUIAS_BODEGA } from '../data/reliquias_bodega.js';
 import { fechaLocal, diasEntre } from './fecha.js';
 import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
 import { ModulosEngine } from '../mundo/modulos_desbloqueo.js';
+import { evaluarSendaTorta } from './sendas_engine.js';
+
+// Reliquias de la Bodega del Clan en pausa (Director, dic 2026): no se desbloquean ni suman a la Torta
+// hasta revisar cómo se obtienen. Cambiar a true para reactivarlas.
+export const RELIQUIAS_ACTIVAS = false;
 
 export class EstadoApp {
   static CLAVE_ESTADO = 'uprota_estado_v1';
@@ -80,7 +85,7 @@ export class EstadoApp {
       modulosPresentados: ['tablon'], // Pestañas ya presentadas (desbloqueo paulatino)
       audioSilenciado: false,
       avisoAguaFecha: null, // Último día en que se mostró el aviso amable de agua baja
-      reliquiasBodegaDesbloqueadas: ['reliquia_poeta', 'reliquia_dharma', 'reliquia_euthanasys'],
+      reliquiasBodegaDesbloqueadas: [], // En pausa: ver RELIQUIAS_ACTIVAS
       sabiduriaVistoHoy: false,
       misionDespachadaHoy: null,        // Misión enviada hoy (en curso)
       informeMisionPendiente: null,     // Informe de expedición listo para ver
@@ -105,6 +110,10 @@ export class EstadoApp {
         });
         SabiduriaDiariaEngine.normalizarEstado(this.datos);
         ModulosEngine.normalizarEstado(this.datos);
+        // Sendas anteriores al historial diario: empiezan a medirse desde hoy (con días de gracia)
+        (this.datos.sendas || []).forEach(s => {
+          if (!s.historial) { s.historial = {}; s.historialDesde = fechaLocal(); }
+        });
         // Íconos de cadenas que apuntaban a archivos inexistentes (versiones anteriores)
         const ICONOS_CORREGIDOS = {
           emoji_celular_alerta: 'emoji_cadena_celular', emoji_reloj_arena: 'emoji_cadena_reloj_arena',
@@ -208,13 +217,16 @@ export class EstadoApp {
       return { id, pilar: obj ? obj.pilar : 'espiritu' };
     });
 
-    // Mapeo dinámico de reliquias de la bodega desbloqueadas
-    const reliquiasData = (this.datos.reliquiasBodegaDesbloqueadas || []).map(id => {
+    // Mapeo dinámico de reliquias de la bodega desbloqueadas (en pausa: no suman)
+    const reliquiasData = (RELIQUIAS_ACTIVAS ? (this.datos.reliquiasBodegaDesbloqueadas || []) : []).map(id => {
       const rel = RELIQUIAS_BODEGA[id];
       return { id, pilar: rel ? rel.pilarBeneficio : 'espiritu' };
     });
 
-    return PilaresEngine.calcularEquilibrio(this.datos.sendas, [...objetosActivosData, ...reliquiasData]);
+    // Solo suman las sendas sostenidas (70% en 21 días, con 7 días de gracia al crearlas)
+    const hoy = fechaLocal();
+    const sendasQueSuman = (this.datos.sendas || []).filter(s => evaluarSendaTorta(s, hoy).suma);
+    return PilaresEngine.calcularEquilibrio(sendasQueSuman, [...objetosActivosData, ...reliquiasData]);
   }
 
   get infoNivelRefugio() {
@@ -240,7 +252,8 @@ export class EstadoApp {
       diasFallados: 0,
       rachaActual: 0,
       fallosSeguidos: 0,
-      cumplidaHoy: false
+      cumplidaHoy: false,
+      historial: {}
     };
 
     this.datos.sendas.push(nuevaSenda);
