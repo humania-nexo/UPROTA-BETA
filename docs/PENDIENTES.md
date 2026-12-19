@@ -5,7 +5,8 @@ Lista viva de trabajo pendiente acordado con el Director (David). Actualizada: 2
 ## Próximo proyecto grande
 - [ ] **Lector de los 10 libros de sabiduría.** Un apartado para leer cada libro completo, página por página, con el paisaje sonoro de fondo y guardando la página donde ibas.
   - Usar solo traducciones al español de dominio público (p. ej. Biblia Reina-Valera 1909, Wikisource, Proyecto Gutenberg) y verificarlas libro por libro. Puede que el Hagakure o Los Cinco Anillos no tengan traducción libre.
-  - Descargar cada libro la primera vez que se abre y guardarlo para leer sin conexión, así la app sigue ligera.
+  - Descarga **opcional**: la persona elige si quiere bajar un libro para leerlo; la app base sigue ligera y no se infla su peso. Una vez bajado, se lee sin conexión.
+  - Primer paso: buscar con calma qué traducciones libres existen de cada uno de los 10 libros. Si alguno no tiene, el Director propone traducirlo nosotros mismos.
   - Sacar los mensajes diarios de pasajes reales. Hoy hay de 3 a 7 frases por libro en `js/data/sabiduria_textos.js` y varias parecen paráfrasis presentadas como cita (p. ej. "Aforismo 283" de Nietzsche).
 
 ## Historia y mecánicas
