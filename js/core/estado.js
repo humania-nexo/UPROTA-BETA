@@ -79,6 +79,7 @@ export class EstadoApp {
       eventosPendientes: [], // Visitas de NPC por mostrar al abrir la app
       modulosPresentados: ['tablon'], // Pestañas ya presentadas (desbloqueo paulatino)
       audioSilenciado: false,
+      avisoAguaFecha: null, // Último día en que se mostró el aviso amable de agua baja
       reliquiasBodegaDesbloqueadas: ['reliquia_poeta', 'reliquia_dharma', 'reliquia_euthanasys'],
       sabiduriaVistoHoy: false,
       misionDespachadaHoy: null,        // Misión enviada hoy (en curso)

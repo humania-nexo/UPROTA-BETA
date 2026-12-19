@@ -54,6 +54,9 @@ export class MisionesEngine {
     const estadoSalud = herido ? 'Raspadura en el brazo (-1 Moral)' : 'Ileso y alerta';
 
     const lootCandidatos = this.generarLootAleatorio(esDorado);
+    // Alacenas saqueadas: casi siempre queda algo de comer (harina con gorgojos, frijol con piedras).
+    // Antes ninguna fuente daba provisiones y el refugio no podía pasar del Nivel 1.
+    const provisiones = Math.random() < 0.85 ? (Math.random() < 0.5 ? 3 : 2) : 0;
     const { recogidos, dejados, pesoFinalKg } = this.filtrarPorCapacidadBolsa(lootCandidatos, capacidadBolsaKg);
 
     const logNarrativo = [
@@ -62,6 +65,9 @@ export class MisionesEngine {
         ? '⚠️ Una viga rota cedió al pasar y te raspaste el brazo, pero lograste asegurar la mochila.'
         : 'Avanzaste con cautela entre los escombros sin alertar a nadie.',
       `Revisaste armarios y alacenas. Hallaste ${lootCandidatos.length} objetos de valor.`,
+      provisiones > 0
+        ? `En una alacena quedaba comida vieja pero comestible: +${provisiones} ${provisiones === 1 ? 'provisión' : 'provisiones'}.`
+        : 'Las alacenas estaban vacías esta vez.',
       dejados.length > 0
         ? `⚠️ Tu bolsa ecológica llegó al límite (${pesoFinalKg.toFixed(1)}/${capacidadBolsaKg} kg). Tuviste que dejar atrás ${dejados.map(d => d.nombre).join(', ')} por exceso de peso.`
         : `Empacaste todo lo encontrado sin sobrepasar los ${capacidadBolsaKg} kg de tu bolsa.`
@@ -75,7 +81,7 @@ export class MisionesEngine {
       pesoTotalKg: pesoFinalKg,
       estadoSalud,
       herido,
-      recursosGanados: { clavos: Math.floor(Math.random() * 4) + 1 },
+      recursosGanados: { clavos: Math.floor(Math.random() * 4) + 1, provisiones },
       logNarrativo
     };
   }
