@@ -76,3 +76,13 @@
   - Búsqueda de piezas en las misiones, con pista de qué hay en cada lugar.
   - Cuaderno de Taller con las herramientas conseguidas.
   - La carga ya no cambia con el nivel.
+
+### 📍 [ENTRADA 07 - GRÁFICOS NUEVOS EN EL ESTILO DE UPROTA (CLAUDIA)]
+- **Directiva del Director:** «Hay una parte en la que nos vamos a quedar cortos... la parte gráfica». Si necesitas 30 clavos, va un clavo y «×30». Como Pix no está disponible por ahora, pidió que Claudia genere los gráficos que faltan manteniendo el estilo.
+- **Ejecutado por Claudia:**
+  - Análisis del estilo de Pix: 16×16, su misma paleta, sin contorno, sombra en dos tonos.
+  - Tanda 1 (17 objetos): alicate, destornillador, segueta, lima, garrafón, tambo, cartón, caja de madera, arena y grava, carbón, lona, pintura negra, ferrocerio, canaleta, papel aluminio, tela y piedras. Ya se usan en la Mesa de trabajo con «×N».
+  - Tanda 2 (35 objetos) para los niveles que vienen: energía, agua, huerto y defensa (batería, motor DC, tinaco, alambre de púas, latas de alarma, torre vigía, invernadero, aerogenerador, entre otros).
+  - Todos van en el manifiesto con la autoría de Claudia, para distinguirlos de los de Pix. Total: 252 emojis.
+- **Aprobación del Director:** «Muy bien» (tanda 1) y «Pues para mí están geniales» (tanda 2).
+- **Siguiente:** hábitos y cadenas que faltan, en tandas que se muestran antes de entrar al juego.
