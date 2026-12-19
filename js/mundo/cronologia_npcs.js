@@ -6,9 +6,9 @@
 import { MAX_LIBROS_ACTIVOS } from './sabiduria_diaria.js';
 
 const ID_BIBLIA = 'obj_biblia';
-// Día en que Don Chui entrega la Biblia. Cronología anual (UPROTA_Cronologia_Arcos_NPCs.md): Día 180.
-// El documento de Manuales de Don Chui (versión previa a la escala anual) decía Día 60.
-const DIA_ENTREGA_BIBLIA = 180;
+// Día en que Don Chui entrega la Biblia (Director, dic 2026): Día 60, el "Cuarto Encuentro" de
+// UPROTA_Manuales_Don_Chui_Progresion.md. Llena el hueco narrativo entre los días 60 y 120.
+const DIA_ENTREGA_BIBLIA = 60;
 
 export class CronologiaEngine {
   static evaluarProgreso(estado) {
@@ -82,6 +82,25 @@ export class CronologiaEngine {
       });
     }
 
+    // 5b. Don Chui llega al refugio y entrega la Biblia (día según DIA_ENTREGA_BIBLIA)
+    // Texto: docs/diseno/UPROTA_Manuales_Don_Chui_Progresion.md §5 "El Cuarto Encuentro".
+    // Primer Objeto de Sabiduría Diaria: activa los mensajes diarios (botón "Amén").
+    if (dia >= DIA_ENTREGA_BIBLIA && !estado.objetosSabiduriaInventario.includes(ID_BIBLIA)) {
+      estado.objetosSabiduriaInventario.push(ID_BIBLIA);
+      if (estado.objetosSabiduriaActivos.length < MAX_LIBROS_ACTIVOS && !estado.objetosSabiduriaActivos.includes(ID_BIBLIA)) {
+        estado.objetosSabiduriaActivos.push(ID_BIBLIA);
+      }
+      // La biblioteca vive en El Hogar: con el primer libro se abre esa pestaña
+      estado.hogarDesbloqueado = true;
+      eventosActivados.push({
+        id: 'evento_don_chui_biblia',
+        titulo: 'El Manual que de Verdad Salva: La Biblia de Don Chui',
+        npc: 'Don Chui',
+        icono: 'assets/sprites/npcs/don_chui_hablando.png',
+        desc: 'Don Chui se sienta junto a tu fogón y saca de su morral una Biblia de tapas de cuero gastadas: "Este es el manual que de verdad me salvó la vida. Léelo despacio cada mañana." (+1 Espíritu). Cada mañana te dejará una lectura breve. Puedes tener hasta 3 libros equipados; uno o dos también está bien.'
+      });
+    }
+
     // 5. DÍAS 60-70 (Mes 2): Valeria (La Costurera) y Misión Singer
     if (dia >= 60 && !estado.npcsConocidos?.includes('valeria_costurera')) {
       if (!estado.npcsConocidos) estado.npcsConocidos = [];
@@ -143,27 +162,8 @@ export class CronologiaEngine {
       });
     }
 
-    // 5b. Don Chui llega al refugio y entrega la Biblia (día según DIA_ENTREGA_BIBLIA)
-    // Texto: docs/diseno/UPROTA_Manuales_Don_Chui_Progresion.md §5 "El Cuarto Encuentro".
-    // Primer Objeto de Sabiduría Diaria: activa los mensajes diarios (botón "Amén").
-    if (dia >= DIA_ENTREGA_BIBLIA && !estado.objetosSabiduriaInventario.includes(ID_BIBLIA)) {
-      estado.objetosSabiduriaInventario.push(ID_BIBLIA);
-      if (estado.objetosSabiduriaActivos.length < MAX_LIBROS_ACTIVOS && !estado.objetosSabiduriaActivos.includes(ID_BIBLIA)) {
-        estado.objetosSabiduriaActivos.push(ID_BIBLIA);
-      }
-      // La biblioteca vive en El Hogar: con el primer libro se abre esa pestaña
-      estado.hogarDesbloqueado = true;
-      eventosActivados.push({
-        id: 'evento_don_chui_biblia',
-        titulo: 'El Manual que de Verdad Salva: La Biblia de Don Chui',
-        npc: 'Don Chui',
-        icono: 'assets/sprites/npcs/don_chui_hablando.png',
-        desc: 'Don Chui se sienta junto a tu fogón y saca de su morral una Biblia de tapas de cuero gastadas: "Este es el manual que de verdad me salvó la vida. Léelo despacio cada mañana." (+1 Espíritu). Cada mañana te dejará una lectura breve. Puedes tener hasta 3 libros equipados; uno o dos también está bien.'
-      });
-    }
-
     // 9. DÍA 180 (Mes 6 — Gran Hito del Semestre): Radio Onda Corta (104.5 MHz)
-    // (La Biblia se entrega en el bloque 5b, justo arriba.)
+    // (La Biblia se entrega antes, en el bloque 5b del Día 60.)
     if (dia >= 180 && !estado.eventosCumplidos?.includes('radio_onda_corta')) {
       if (!estado.eventosCumplidos) estado.eventosCumplidos = [];
       estado.eventosCumplidos.push('radio_onda_corta');
