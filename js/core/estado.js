@@ -10,6 +10,7 @@ import { MisionesEngine } from '../mundo/misiones_engine.js';
 import { CronologiaEngine } from '../mundo/cronologia_npcs.js';
 import { OBJETOS_SABIDURIA } from '../data/sabiduria_textos.js';
 import { RELIQUIAS_BODEGA } from '../data/reliquias_bodega.js';
+import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
 import { ProyectosEngine } from '../mundo/proyectos_engine.js';
 import { fechaLocal, diasEntre } from './fecha.js';
 import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
@@ -27,6 +28,7 @@ export class EstadoApp {
     this.suscriptores = [];
     this.datos = this.generarEstadoInicial();
     ProyectosEngine.normalizarEstado(this.datos);
+    EventosSemanalesEngine.normalizar(this.datos);
   }
 
   generarEstadoInicial() {
@@ -85,6 +87,7 @@ export class EstadoApp {
       objetosSabiduriaInventario: [], // Libros entregados por NPCs a lo largo de la historia
       sabiduriaVistaPorLibro: {}, // { objetoId: 'YYYY-MM-DD' } última lectura mostrada
       eventosPendientes: [], // Visitas de NPC por mostrar al abrir la app
+      eventosSemanales: null, // Motor de eventos semanales (ver EventosSemanalesEngine.normalizar)
       modulosPresentados: ['tablon'], // Pestañas ya presentadas (desbloqueo paulatino)
       audioSilenciado: false,
       avisoAguaFecha: null, // Último día en que se mostró el aviso amable de agua baja
@@ -114,6 +117,7 @@ export class EstadoApp {
         SabiduriaDiariaEngine.normalizarEstado(this.datos);
         ModulosEngine.normalizarEstado(this.datos);
         ProyectosEngine.normalizarEstado(this.datos);
+        EventosSemanalesEngine.normalizar(this.datos);
         // Sendas anteriores al historial diario: empiezan a medirse desde hoy (con días de gracia)
         (this.datos.sendas || []).forEach(s => {
           if (!s.historial) { s.historial = {}; s.historialDesde = fechaLocal(); }
@@ -132,6 +136,7 @@ export class EstadoApp {
         });
       } else {
         ProyectosEngine.normalizarEstado(this.datos);
+        EventosSemanalesEngine.normalizar(this.datos);
         await this.guardar();
       }
       this.verificarCambioDeDia();
@@ -194,6 +199,12 @@ export class EstadoApp {
       const eventos = CronologiaEngine.evaluarProgreso(this.datos) || [];
       if (eventos.length > 0) {
         this.datos.eventosPendientes = [...(this.datos.eventosPendientes || []), ...eventos];
+      }
+
+      // Eventos semanales del refugio (aviso un día antes, se resuelven al siguiente)
+      const semanales = EventosSemanalesEngine.evaluar(this.datos);
+      if (semanales.length > 0) {
+        this.datos.eventosPendientes = [...(this.datos.eventosPendientes || []), ...semanales];
       }
 
       // Verificación de guardados automáticos trimestrales e hitos
@@ -348,6 +359,7 @@ export class EstadoApp {
 
     this.datos = estadoRestaurado;
     ProyectosEngine.normalizarEstado(this.datos);
+    EventosSemanalesEngine.normalizar(this.datos);
     await this.guardar();
     return true;
   }

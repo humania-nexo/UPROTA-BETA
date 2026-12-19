@@ -118,3 +118,15 @@
   - Se reemplazaron los filtros de color que teñían todo, que es la razón de que de noche se viera azul raro.
   - Si el celular pide reducir movimiento, las animaciones se detienen.
   - Scripts: `tools/graficos/cielos_refugio.py`; las ventanas se detectan solas en `generar_mundo_refugio.py`.
+
+### 📍 [ENTRADA 12 - GUION DEL AÑO 1 APROBADO Y EVENTOS SEMANALES (CLAUDIA)]
+- **Acuerdo previo del Director:** «Primero hacemos la parte del armazón, que todo esté listo, y ya de último se le añade el acompañamiento gráfico». Las imágenes de los eventos quedan para el final.
+- **Propuesta de Claudia:** el [guion del año 1](https://claude.ai/artifact/2q5nQjopCBh8Cc7m3yARQP), con dos relojes (los días traen personajes, libros, radio y despedida; el nivel trae eventos y proyectos), los 19 eventos del catálogo, 14 nuevos, semanas de calma, la entrega de los 10 libros, la radio semanal desde el día 185, el arco de los Verdes y la despedida de los días 358 a 364.
+- **Aprobación del Director:** «Me gusta. Si luego al probarlo surge algo te aviso pero por ahora todo lo que planteaste me parece bien». Con eso quedan aprobadas también las 5 preguntas tal como se propusieron.
+- **Ejecutado por Claudia (fase 2 del modo historia):**
+  - `js/data/eventos_semanales.js`: 14 eventos de los niveles 0 a 4 y 6 semanas de calma, con aviso, preparación, resultado y lección para la vida real.
+  - `js/mundo/eventos_semanales.js`: el motor. Un evento por semana desde el día 13, aviso un día antes, preparación opcional, proyectos que protegen, costos chicos que nunca bajan de cero y aviso que espera a quien faltó.
+  - La ventana de eventos ahora muestra el botón de preparación y, en líneas aparte, lo que cambió y la lección.
+  - Epicteto llega con El caminante hambriento y Séneca en La biblioteca inundada.
+  - Versión 3.10.0 (algo nuevo sin romper lo anterior).
+- **Siguiente:** las entregas de los otros libros con sus personajes, luego la radio semanal.
