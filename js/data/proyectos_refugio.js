@@ -23,36 +23,36 @@ export const LUGAR_POR_MISION = {
 
 /** Herramientas: no se gastan; se quedan en el inventario para todas las recetas. */
 export const HERRAMIENTAS = {
-  her_cuchillo: { nombre: 'Cuchillo de cocina mellado', icono: '🔪', lugares: ['casas'], desc: 'Venía en tu bolsa desde el Punto Cero. Corta cuerda, tela y astillas.' },
-  her_martillo: { nombre: 'Martillo con mango amarrado', icono: '🔨', lugares: ['casas'], desc: 'Oxidado, pero con el mango apretado con alambre clava bien.' },
-  her_alicate: { nombre: 'Alicate', icono: '🗜️', lugares: ['casas'], desc: 'Dobla y corta alambre. Se aflojó con un poco de grasa.' },
-  her_destornillador: { nombre: 'Destornillador de pala', icono: '🪛', lugares: ['casas'], desc: 'Gastado en la punta, pero aún saca tornillos y hace palanca.' },
-  her_serrucho: { nombre: 'Serrucho', icono: '🪚', lugares: ['quebrada', 'casas'], desc: 'Tenía los dientes trabados; con la lima volvió a cortar madera.' }
+  her_cuchillo: { img: 'assets/sprites/emojis/objetos/emoji_cuchillo.png', nombre: 'Cuchillo de cocina mellado', icono: '🔪', lugares: ['casas'], desc: 'Venía en tu bolsa desde el Punto Cero. Corta cuerda, tela y astillas.' },
+  her_martillo: { img: 'assets/sprites/emojis/habitos/emoji_martillo.png', nombre: 'Martillo con mango amarrado', icono: '🔨', lugares: ['casas'], desc: 'Oxidado, pero con el mango apretado con alambre clava bien.' },
+  her_alicate: { img: 'assets/sprites/emojis/objetos/emoji_alicate.png', nombre: 'Alicate', icono: '🗜️', lugares: ['casas'], desc: 'Dobla y corta alambre. Se aflojó con un poco de grasa.' },
+  her_destornillador: { img: 'assets/sprites/emojis/objetos/emoji_destornillador.png', nombre: 'Destornillador de pala', icono: '🪛', lugares: ['casas'], desc: 'Gastado en la punta, pero aún saca tornillos y hace palanca.' },
+  her_serrucho: { img: 'assets/sprites/emojis/habitos/emoji_serrucho.png', nombre: 'Serrucho', icono: '🪚', lugares: ['quebrada', 'casas'], desc: 'Tenía los dientes trabados; con la lima volvió a cortar madera.' }
 };
 
 /** Piezas: se gastan al construir el proyecto. */
 export const PIEZAS = {
   // Fogón de piedra
-  pie_piedras_secas: { nombre: 'Piedras secas de ladera', lugares: ['quebrada'], desc: 'De la ladera, no del agua: las piedras mojadas pueden reventar con el fuego.' },
-  pie_yesca: { nombre: 'Yesca seca (paja, corteza y aserrín)', lugares: ['quebrada'], desc: 'Lo que prende con una chispa.' },
-  pie_ferrocerio: { nombre: 'Barra de ferrocerio', lugares: ['casas'], desc: 'Una barra que da chispas al rasparla, aunque esté mojada.' },
+  pie_piedras_secas: { img: 'assets/sprites/emojis/objetos/emoji_piedras.png', nombre: 'Piedras secas de ladera', lugares: ['quebrada'], desc: 'De la ladera, no del agua: las piedras mojadas pueden reventar con el fuego.' },
+  pie_yesca: { img: 'assets/sprites/items/item_yesca_natural.png', nombre: 'Yesca seca (paja, corteza y aserrín)', lugares: ['quebrada'], desc: 'Lo que prende con una chispa.' },
+  pie_ferrocerio: { img: 'assets/sprites/emojis/objetos/emoji_ferrocerio.png', nombre: 'Barra de ferrocerio', lugares: ['casas'], desc: 'Una barra que da chispas al rasparla, aunque esté mojada.' },
   // Alacena colgante y letrina seca
-  pie_alambre: { nombre: 'Alambre recocido (varios metros)', lugares: ['casas'], desc: 'Para colgar la alacena del techo.' },
-  pie_caja_madera: { nombre: 'Caja de madera con tapa', lugares: ['quebrada'], desc: 'Un cajón de fruta o de herramientas, sin agujeros.' },
-  pie_latas_guarda: { nombre: 'Dos latas grandes vacías', lugares: ['casas', 'quebrada'], desc: 'Se ensartan en el alambre como "sombrero" para que los ratones no bajen.' },
-  pie_cubeta_tapa: { nombre: 'Cubeta con tapa', lugares: ['casas'], desc: 'Para la letrina seca.' },
+  pie_alambre: { img: 'assets/sprites/emojis/objetos/emoji_alambre_rollo.png', nombre: 'Alambre recocido (varios metros)', lugares: ['casas'], desc: 'Para colgar la alacena del techo.' },
+  pie_caja_madera: { img: 'assets/sprites/emojis/objetos/emoji_caja_madera.png', nombre: 'Caja de madera con tapa', lugares: ['quebrada'], desc: 'Un cajón de fruta o de herramientas, sin agujeros.' },
+  pie_latas_guarda: { img: 'assets/sprites/emojis/naturaleza/emoji_lata_conserva.png', nombre: 'Dos latas grandes vacías', lugares: ['casas', 'quebrada'], desc: 'Se ensartan en el alambre como "sombrero" para que los ratones no bajen.' },
+  pie_cubeta_tapa: { img: 'assets/sprites/emojis/habitos/emoji_cubeta.png', nombre: 'Cubeta con tapa', lugares: ['casas'], desc: 'Para la letrina seca.' },
   // Filtro de agua y captación de lluvia
-  pie_garrafones: { nombre: 'Dos garrafones de plástico', lugares: ['casas'], desc: 'Uno para el filtro y otro para el agua filtrada.' },
-  pie_arena_grava: { nombre: 'Arena fina, arena gruesa y grava', lugares: ['riachuelo'], desc: 'Se lavan bien antes de usarlas.' },
-  pie_carbon: { nombre: 'Carbón vegetal', lugares: ['quebrada'], desc: 'Del corral viejo que se quemó. Se muele en trozos chicos.' },
-  pie_tela: { nombre: 'Tela de algodón limpia', lugares: ['casas'], desc: 'Una playera vieja sirve.' },
-  pie_canaleta: { nombre: 'Canaleta de lámina', lugares: ['casas'], desc: 'Para juntar el agua de lluvia del techo.' },
+  pie_garrafones: { img: 'assets/sprites/emojis/objetos/emoji_garrafon.png', nombre: 'Dos garrafones de plástico', lugares: ['casas'], desc: 'Uno para el filtro y otro para el agua filtrada.' },
+  pie_arena_grava: { img: 'assets/sprites/emojis/objetos/emoji_arena_grava.png', nombre: 'Arena fina, arena gruesa y grava', lugares: ['riachuelo'], desc: 'Se lavan bien antes de usarlas.' },
+  pie_carbon: { img: 'assets/sprites/emojis/objetos/emoji_carbon.png', nombre: 'Carbón vegetal', lugares: ['quebrada'], desc: 'Del corral viejo que se quemó. Se muele en trozos chicos.' },
+  pie_tela: { img: 'assets/sprites/emojis/objetos/emoji_tela.png', nombre: 'Tela de algodón limpia', lugares: ['casas'], desc: 'Una playera vieja sirve.' },
+  pie_canaleta: { img: 'assets/sprites/emojis/objetos/emoji_canaleta.png', nombre: 'Canaleta de lámina', lugares: ['casas'], desc: 'Para juntar el agua de lluvia del techo.' },
   // Horno solar de caja
-  pie_cajas: { nombre: 'Dos cajas de cartón, una más chica', lugares: ['quebrada', 'casas'], desc: 'Que entre una dentro de la otra con un hueco de 5 a 10 cm.' },
-  pie_vidrio: { nombre: 'Vidrio de ventana', lugares: ['casas'], desc: 'Del tamaño de la boca de la caja chica.' },
-  pie_aluminio: { nombre: 'Papel aluminio o lámina brillante', lugares: ['casas'], desc: 'Para el reflector y las paredes de adentro.' },
-  pie_pintura_negra: { nombre: 'Pintura negra mate', lugares: ['casas'], desc: 'O carbón molido con engrudo.' },
-  pie_olla_oscura: { nombre: 'Olla oscura con tapa', lugares: ['casas'], desc: 'Delgada mejor que gruesa.' }
+  pie_cajas: { img: 'assets/sprites/emojis/objetos/emoji_carton.png', nombre: 'Dos cajas de cartón, una más chica', lugares: ['quebrada', 'casas'], desc: 'Que entre una dentro de la otra con un hueco de 5 a 10 cm.' },
+  pie_vidrio: { img: 'assets/sprites/emojis/objetos/emoji_ventana_vidrio.png', nombre: 'Vidrio de ventana', lugares: ['casas'], desc: 'Del tamaño de la boca de la caja chica.' },
+  pie_aluminio: { img: 'assets/sprites/emojis/objetos/emoji_aluminio.png', nombre: 'Papel aluminio o lámina brillante', lugares: ['casas'], desc: 'Para el reflector y las paredes de adentro.' },
+  pie_pintura_negra: { img: 'assets/sprites/emojis/objetos/emoji_pintura_negra.png', nombre: 'Pintura negra mate', lugares: ['casas'], desc: 'O carbón molido con engrudo.' },
+  pie_olla_oscura: { img: 'assets/sprites/emojis/objetos/emoji_olla_hervir.png', nombre: 'Olla oscura con tapa', lugares: ['casas'], desc: 'Delgada mejor que gruesa.' }
 };
 
 /**
