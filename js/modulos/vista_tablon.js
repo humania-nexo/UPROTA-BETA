@@ -148,7 +148,7 @@ export class VistaTablon {
             <div class="senda-main-info" style="flex: 1;">
               <span class="senda-nombre">${s.nombreLore || s.nombre}</span>
               ${s.accionReal && s.nombreLore ? `<span style="font-size: 0.72rem; color: #fed7aa; display: block; margin-top: 1px;">⚙️ Real: ${s.accionReal}</span>` : ''}
-              <span class="senda-meta">${this.textoTorta(s)} &bull; Racha: ${s.rachaActual || 0}d &bull; (${s.diasTotales || 0}/66d)</span>
+              <span class="senda-meta">${this.textoTorta(s)} &bull; Racha: ${s.rachaActual || 0}d${s.bonoRegreso ? ' 🔁 ¡Regreso! +1 tabla' : (s.fallosSeguidos === 1 && (s.rachaActual || 0) > 0 ? ' 🛡️' : '')} &bull; (${s.diasTotales || 0}/66d)</span>
             </div>
             <button class="btn-check-item ${s.cumplidaHoy ? 'checked' : ''}" data-senda-idx="${index}">
               ${s.cumplidaHoy ? '<img src="assets/sprites/ui/ico_check_ok.png" alt="OK" class="pixel-icon icon-16">' : ''}
@@ -192,7 +192,7 @@ export class VistaTablon {
             <div class="cadena-main-info" style="flex: 1; cursor: pointer;">
               <span class="senda-nombre">${c.nombreLore || c.nombre}</span>
               ${c.accionReal && c.nombreLore ? `<span style="font-size: 0.72rem; color: #fca5a5; display: block; margin-top: 1px;">⛓️ Mal hábito: ${c.accionReal}</span>` : ''}
-              <span class="senda-meta">Días libre: ${c.diasLimpiosConsecutivos || 0}/21 &bull; ${c.estadoPuente === 'tiembla' ? '⚠️ Puente tiembla' : 'Paso firme'}</span>
+              <span class="senda-meta">Racha: ${c.diasLimpiosConsecutivos || 0}/21 &bull; Total limpio: ${CadenasEngine.totalLimpios(c)}d &bull; ${c.estadoPuente === 'tiembla' ? '⚠️ Puente tiembla' : 'Paso firme'}</span>
             </div>
             <button class="btn-check-item ${c.reportadaHoy ? 'checked' : ''}" data-cadena-idx="${index}" title="Toca para reporte sincero (Día Limpio o Recaída)">
               ${c.reportadaHoy ? '<img src="assets/sprites/ui/ico_check_ok.png" alt="OK" class="pixel-icon icon-16">' : ''}
@@ -328,6 +328,13 @@ export class VistaTablon {
           senda.diasCumplidos = (senda.diasCumplidos || 0) + 1;
           senda.diasTotales = (senda.diasTotales || 0) + 1;
           senda.rachaActual = (senda.rachaActual || 0) + 1;
+          senda.mejorRacha = Math.max(senda.mejorRacha || 0, senda.rachaActual);
+          // Regreso tras una falla: recompensa extra (nunca fallar dos veces)
+          senda.fallosPrevios = senda.fallosSeguidos || 0;
+          if (senda.fallosPrevios > 0) {
+            senda.bonoRegreso = true;
+            estado.recursos.tablas = (estado.recursos.tablas || 0) + 1;
+          }
           senda.fallosSeguidos = 0;
 
           // Hito 66 Días: Hábito Forjado a Cimiento
@@ -350,6 +357,11 @@ export class VistaTablon {
           senda.diasCumplidos = Math.max(0, (senda.diasCumplidos || 1) - 1);
           senda.diasTotales = Math.max(0, (senda.diasTotales || 1) - 1);
           senda.rachaActual = Math.max(0, (senda.rachaActual || 1) - 1);
+          senda.fallosSeguidos = senda.fallosPrevios || 0;
+          if (senda.bonoRegreso) {
+            senda.bonoRegreso = false;
+            estado.recursos.tablas = Math.max(0, (estado.recursos.tablas || 1) - 1);
+          }
 
           if (senda.pilar === 'cuerpo' && estado.bioenergia?.biciGeneradorConstruido) {
             estado.bioenergia.nivelCarga = Math.max(0, (estado.bioenergia.nivelCarga || 0) - 35);
@@ -457,7 +469,7 @@ export class VistaTablon {
             <div style="width: ${progreso66}%; background: var(--oro-torta); height: 100%;"></div>
           </div>
           <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted);">
-            <span>Racha actual: ${senda.rachaActual || 0} días</span>
+            <span>Racha actual: ${senda.rachaActual || 0} días (mejor: ${Math.max(senda.mejorRacha || 0, senda.rachaActual || 0)})</span>
             <span>Tasa de fallos: ${tasaFallosPct}% (Tope: 25%)</span>
           </div>
         </div>
@@ -946,9 +958,13 @@ export class VistaTablon {
           <div style="background: rgba(0,0,0,0.5); height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 6px;">
             <div style="width: ${Math.min(100, Math.round(((cadena.diasLimpiosConsecutivos || 0) / 21) * 100))}%; background: #22c55e; height: 100%;"></div>
           </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 6px;">
+            <span>Días limpios en total: <strong>${CadenasEngine.totalLimpios(cadena)}</strong></span>
+            <span>Mejor racha: <strong>${CadenasEngine.mejorRacha(cadena)}</strong></span>
+          </div>
           <div style="font-size: 0.74rem; color: ${cadena.estadoPuente === 'tiembla' ? '#fca5a5' : 'var(--text-muted)'}; display: flex; align-items: center; gap: 6px;">
             <img src="${cadena.estadoPuente === 'tiembla' ? 'assets/sprites/mecanicas/cadena_tiembla.png' : 'assets/sprites/mecanicas/cadena_firme.png'}" alt="Estado" class="pixel-icon icon-16">
-            <span>Estado: <strong>${cadena.estadoPuente === 'tiembla' ? 'El puente tiembla (Recaída reciente)' : 'Paso firme en el puente'}</strong></span>
+            <span>Estado: <strong>${cadena.estadoPuente === 'tiembla' ? 'El puente tiembla (tropiezo reciente)' : 'Paso firme en el puente'}</strong></span>
           </div>
         </div>
 
@@ -963,8 +979,9 @@ export class VistaTablon {
           </button>
           <button id="btn-reporte-recaida" class="btn-yermo-secondary" style="background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; padding: 10px; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
             <img src="assets/sprites/mecanicas/cadena_tiembla.png" alt="Alerta" class="pixel-icon icon-16">
-            <span>Tuve una recaída hoy (Sinceridad sin culpa)</span>
+            <span>Tuve un tropiezo hoy (sin culpa)</span>
           </button>
+          <textarea id="nota-tropiezo" rows="2" maxlength="280" placeholder="Si tuviste un tropiezo: ¿qué lo detonó? ¿cómo te sentías? (opcional, solo para ti)" style="width: 100%; box-sizing: border-box; font-size: 0.78rem; padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: rgba(0,0,0,0.35); color: var(--text-primary); resize: vertical;"></textarea>
         </div>
 
         <button id="btn-desatar-cadena" class="btn-yermo-secondary" style="width: 100%; font-size: 0.72rem; padding: 6px; color: var(--text-muted);">
@@ -980,8 +997,8 @@ export class VistaTablon {
     modalContent.querySelector('#btn-reporte-limpio').addEventListener('click', async () => {
       const diasPrevios = cadena.diasLimpiosConsecutivos || 0;
       const res = CadenasEngine.registrarDia(cadena, false);
+      res.cadena.reportadaHoy = true;
       estadoApp.datos.cadenas[idx] = res.cadena;
-      cadena.reportadaHoy = true;
       await estadoApp.guardar();
       cerrar();
 
@@ -997,21 +1014,34 @@ export class VistaTablon {
 
     // Reporte Recaída
     modalContent.querySelector('#btn-reporte-recaida').addEventListener('click', async () => {
-      const res = CadenasEngine.registrarDia(cadena, true);
+      const nota = (modalContent.querySelector('#nota-tropiezo')?.value || '').trim();
+      const res = CadenasEngine.registrarDia(cadena, true, nota);
+      res.cadena.reportadaHoy = true;
       estadoApp.datos.cadenas[idx] = res.cadena;
-      cadena.reportadaHoy = true;
 
       if (res.activarHogar) {
         estadoApp.datos.hogarDesbloqueado = true;
       }
 
       await estadoApp.guardar();
-      cerrar();
 
-      if (res.activarHogar) {
-        alert('Has tenido 3 recaídas consecutivas. Se ha encendido una luz en El Hogar para que puedas resguardarte y volver a empezar sin culpa.');
-        document.querySelector('[data-tab="hogar"]')?.click();
-      }
+      // Mensaje amable: un tropiezo no es una caída
+      const total = CadenasEngine.totalLimpios(res.cadena);
+      modalContent.innerHTML = `
+        <div class="modal-crear-wrap" style="text-align: center;">
+          <img src="assets/sprites/mecanicas/cadena_tiembla.png" alt="Puente" class="pixel-icon icon-24" style="margin-bottom: 8px;">
+          <h3 style="color: var(--oro-torta-glow); font-size: 1.05rem; margin-bottom: 8px;">Gracias por tu honestidad</h3>
+          <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 10px;">${res.mensaje}</p>
+          <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+            Un tropiezo no es una caída. Llevas <strong>${total} días limpios</strong> en total y nadie te los quita.
+            Si puedes, habla hoy con alguien de confianza.
+          </p>
+          <button id="btn-ok-tropiezo" class="btn-yermo-primary" style="width: 100%; padding: 10px;">${res.activarHogar ? 'Ir a El Hogar' : 'Seguir adelante'}</button>
+        </div>`;
+      modalContent.querySelector('#btn-ok-tropiezo').addEventListener('click', () => {
+        cerrar();
+        if (res.activarHogar) document.querySelector('[data-tab="hogar"]')?.click();
+      });
     });
 
     // Eliminar
