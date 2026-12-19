@@ -13,7 +13,7 @@
 
 .refugio-diorama-wrap {
   width: 100%;
-  height: 190px;
+  aspect-ratio: 16 / 9; /* la cámara del diorama trabaja en 16:9 */
   background: #0d0c0b;
   border: 2px solid #5a4a3a;
   border-radius: var(--radius-md);
@@ -37,7 +37,38 @@
   display: block;
 }
 
-/* SLOTS MODULARES */
+/* MUNDO DEL DIORAMA (Claudia, 19 dic 2026): ver DioramaEngine en js/mundo/refugio_engine.js.
+   El mundo mide 320x176 px lógicos; su tamaño y posición vienen en porcentajes. */
+.diorama-mundo {
+  position: absolute;
+  aspect-ratio: 320 / 176;
+  transition: width 1.2s ease, left 1.2s ease, top 1.2s ease;
+}
+
+.diorama-mundo-fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.diorama-objeto {
+  position: absolute;
+  height: auto;
+  z-index: 10;
+  image-rendering: pixelated;
+}
+
+.diorama-objeto.fuego-animado-frame,
+.diorama-objeto.gallina-animada-frame {
+  aspect-ratio: 1 / 1;
+  height: auto;
+  top: auto;
+}
+
+/* SLOTS MODULARES (sistema anterior, ya sin uso en el diorama) */
 .diorama-slot {
   position: absolute;
   z-index: 10;

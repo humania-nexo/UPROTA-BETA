@@ -93,94 +93,103 @@ export class RefugioMundoEngine {
   }
 }
 
+/**
+ * DioramaEngine — el dibujo del refugio que crece a la vista (Claudia, 19 dic 2026).
+ *
+ * Idea del Director: lo que construyes se ve, y a medida que el refugio crece la
+ * cámara se aleja para captar más (patio, y luego el perímetro con sus defensas).
+ *
+ * Cómo funciona:
+ *  - Hay un "mundo" de 320x176 px lógicos. Al centro va la escena de nivel de Pix
+ *    (128x96), extendida a los lados y abajo: assets/sprites/refugio/mundo/mundo_lvlN.png.
+ *    En los niveles 0 a 4 esas escenas están limpias de objetos sueltos, porque ahora
+ *    esos objetos aparecen cuando la persona los construye.
+ *  - Cada objeto tiene un lugar fijo en el mundo (OBJETOS_DIORAMA) y aparece si su
+ *    proyecto está terminado, o si el nivel ya lo implica (partidas anteriores a los proyectos).
+ *  - La cámara (PLANOS) elige qué parte del mundo se ve según el nivel. Todo se mide en
+ *    porcentajes, así que el pixel art escala parejo sin JavaScript extra.
+ */
+const MUNDO_W = 320;
+const MUNDO_H = 176;
+
+/** Planos de cámara: x, y = esquina superior izquierda de lo que se ve; w x h en 16:9. */
+const PLANOS = [
+  { id: 'cerca', desdeNivel: 0, x: 96, y: 68, w: 128, h: 72 },
+  { id: 'patio', desdeNivel: 4, x: 64, y: 48, w: 192, h: 108 },
+  { id: 'perimetro', desdeNivel: 8, x: 8, y: 5, w: 304, h: 171 }
+];
+
+/**
+ * Objetos del refugio. x = borde izquierdo y pie = línea del suelo donde se apoya
+ * (coordenadas del mundo). w x h = tamaño del sprite en px.
+ * proyecto: id de la receta (js/data/proyectos_refugio.js); nivel: nivel que ya lo implica.
+ */
+const OBJETOS_DIORAMA = [
+  { id: 'letrina', img: 'modulo_letrina_alacena.png', titulo: 'Alacena y letrina seca', x: 97, pie: 116, w: 24, h: 16, proyecto: 'proy_alacena_letrina', nivel: 2 },
+  { id: 'filtro', img: 'modulo_filtro_agua.png', titulo: 'Filtro de agua con captación de lluvia', x: 204, pie: 118, w: 16, h: 16, proyecto: 'proy_filtro_agua', nivel: 3 },
+  { id: 'horno', img: 'modulo_horno_solar.png', titulo: 'Horno solar', x: 104, pie: 136, w: 20, h: 11, proyecto: 'proy_horno_solar', nivel: 4 },
+  { id: 'fogon', img: 'modulo_fogon_piedras.png', titulo: 'Fogón de piedras', x: 148, pie: 134, w: 24, h: 16, proyecto: 'proy_fogon', nivel: 1, fuego: true },
+  { id: 'mesa', img: 'modulo_mesa_taller.png', titulo: 'Mesa de trabajo', x: 184, pie: 137, w: 32, h: 20, proyecto: 'proy_mesa_trabajo', nivel: 1 },
+  // Patio (se ven cuando la cámara se aleja). Aún sin receta propia: los trae el nivel.
+  { id: 'gallinero', img: 'modulo_gallinero.png', titulo: 'Gallinero vertical', x: 70, pie: 128, w: 24, h: 32, nivel: 5, gallina: true },
+  { id: 'huerto', img: 'modulo_huerto_cajones.png', titulo: 'Cajones de cultivo', x: 68, pie: 150, w: 32, h: 16, nivel: 5 },
+  { id: 'energia', img: 'modulo_bici_generador.png', titulo: 'Bici-generador', x: 220, pie: 150, w: 32, h: 24, nivel: 6, energia: true }
+];
+
 export class DioramaEngine {
+  /** % de una medida del mundo. */
+  static pct(v, total) { return `${(v / total * 100).toFixed(3)}%`; }
+
+  static planoPara(nivel) {
+    return [...PLANOS].reverse().find(p => nivel >= p.desdeNivel) || PLANOS[0];
+  }
+
+  /** ¿Se dibuja este objeto? Por proyecto terminado o por nivel alcanzado. */
+  static objetoVisible(obj, estado, nivel) {
+    if (obj.id === 'energia' && estado.bioenergia?.biciGeneradorConstruido) return true;
+    if (obj.proyecto && (estado.taller?.proyectosCompletados || []).includes(obj.proyecto)) return true;
+    return nivel >= obj.nivel;
+  }
+
+  static sprite(obj, estado) {
+    const estilo = `left:${this.pct(obj.x, MUNDO_W)};top:${this.pct(obj.pie - obj.h, MUNDO_H)};width:${this.pct(obj.w, MUNDO_W)};`;
+    const extraClase = obj.energia && estado.bioenergia?.nivelCarga > 0 ? ' energia-activa' : '';
+    let html = `<img src="assets/sprites/refugio/${obj.img}" alt="${obj.titulo}" title="${obj.titulo}" class="diorama-objeto diorama-sprite-modulo${extraClase}" style="${estilo}">`;
+    if (obj.fuego) {
+      html += `<div class="diorama-objeto fuego-animado-frame" title="Llama encendida" style="left:${this.pct(obj.x + 6, MUNDO_W)};top:${this.pct(obj.pie - obj.h - 6, MUNDO_H)};width:${this.pct(12, MUNDO_W)};"></div>`;
+    }
+    if (obj.gallina) {
+      html += `<div class="diorama-objeto gallina-animada-frame" title="Gallina ponedora" style="left:${this.pct(obj.x + obj.w + 1, MUNDO_W)};top:${this.pct(obj.pie - 16, MUNDO_H)};width:${this.pct(16, MUNDO_W)};"></div>`;
+    }
+    return html;
+  }
+
   static render(estado) {
-    const nivel = estado.nivelRefugio || 0;
-    const modulos = estado.modulosRefugioConstruidos || [];
-    const bioenergia = estado.bioenergia || {};
+    const nivel = Math.min(10, Math.max(0, estado.nivelRefugio || 0));
+    const plano = this.planoPara(nivel);
+    const fase = DioramaEngine.obtenerFaseHoraria();
     const radioActiva = estado.comunicacion?.fase >= 1;
 
-    // Sprite de estructura base según nivel (Nivel 0 al 10)
-    const spritesBase = [
-      'assets/sprites/refugio/refugio_lvl0_punto_cero.png',
-      'assets/sprites/refugio/refugio_lvl1_cajones.png',
-      'assets/sprites/refugio/refugio_lvl2_techo.png',
-      'assets/sprites/refugio/refugio_lvl3_huerto.png',
-      'assets/sprites/refugio/refugio_lvl4_taller.png',
-      'assets/sprites/refugio/refugio_lvl5_fortaleza.png',
-      'assets/sprites/refugio/refugio_lvl6_taller_restauracion.png',
-      'assets/sprites/refugio/refugio_lvl7_enclave_comercial.png',
-      'assets/sprites/refugio/refugio_lvl8_complejo_autosustentable.png',
-      'assets/sprites/refugio/refugio_lvl9_santuario_comunitario.png',
-      'assets/sprites/refugio/refugio_lvl10_ciudadela_libre.png'
-    ];
-    const spriteBase = spritesBase[Math.min(spritesBase.length - 1, Math.max(0, nivel))];
+    const objetos = OBJETOS_DIORAMA.filter(o => this.objetoVisible(o, estado, nivel)).map(o => this.sprite(o, estado)).join('');
+    // La antena aparece solo cuando la radio existe en la historia.
+    const antena = radioActiva
+      ? this.sprite({ id: 'antena', img: 'modulo_antena_mutil.png', titulo: 'Antena de radio (104.5 MHz)', x: 172, pie: 80, w: 16, h: 32 }, estado)
+      : '';
 
-    // Módulos activos
-    const tieneFogon = nivel >= 1 || modulos.includes('fogon');
-    const tieneHuerto = nivel >= 3 || modulos.includes('huerto_cajones');
-    const tieneGallinero = nivel >= 4 || modulos.includes('gallinero_vertical');
-    const tieneTaller = nivel >= 4 || modulos.includes('mesa_taller');
-    const tieneEnergia = bioenergia.biciGeneradorConstruido || nivel >= 5 || modulos.includes('bici_generador');
-    const tieneAntena = radioActiva || nivel >= 2 || modulos.includes('antena_radio');
-
-    // Fase horaria dinámica (Amanecer, Mediodía, Crepúsculo, Noche)
-    const fase = DioramaEngine.obtenerFaseHoraria();
+    // El mundo se agranda y se corre para que solo se vea el plano elegido.
+    const estiloMundo = `width:${(MUNDO_W / plano.w * 100).toFixed(3)}%;left:${(-plano.x / plano.w * 100).toFixed(3)}%;top:${(-plano.y / plano.h * 100).toFixed(3)}%;`;
 
     return `
-      <div class="diorama-stage-container diorama-${fase.id}">
-        <!-- BADGE FLOTANTE DE HORA LOCAL & FASE AMBIENTAL -->
+      <div class="diorama-stage-container diorama-${fase.id} diorama-plano-${plano.id}">
         <div class="diorama-fase-badge">
           <span>${fase.icono}</span>
           <span>${fase.etiqueta}</span>
         </div>
-
-        <!-- CAPA 1: ESTRUCTURA BASE -->
-        <img src="${spriteBase}" alt="Estructura Base Refugio" class="diorama-layer diorama-base-layer">
-
-        <!-- SLOT SUPERIOR: ANTENA DE TELECOMUNICACIONES -->
-        ${tieneAntena ? `
-          <div class="diorama-slot slot-antena" title="Antena de Radio Onda Corta (104.5 MHz)">
-            <img src="assets/sprites/refugio/modulo_antena_mutil.png" alt="Antena" class="diorama-sprite-modulo sprite-antena">
-          </div>
-        ` : ''}
-
-        <!-- SLOT IZQUIERDO: GALLINERO VERTICAL CON GALLINA ANIMADA -->
-        ${tieneGallinero ? `
-          <div class="diorama-slot slot-gallinero" title="Gallinero Vertical">
-            <img src="assets/sprites/refugio/modulo_gallinero.png" alt="Gallinero" class="diorama-sprite-modulo">
-            <div class="gallina-animada-frame" title="Gallina ponedora"></div>
-          </div>
-        ` : ''}
-
-        <!-- SLOT INFERIOR IZQUIERDO: HUERTO EN CAJONES -->
-        ${tieneHuerto ? `
-          <div class="diorama-slot slot-huerto" title="Cajones de Cultivo y Siembra">
-            <img src="assets/sprites/refugio/modulo_huerto_cajones.png" alt="Huerto" class="diorama-sprite-modulo">
-          </div>
-        ` : ''}
-
-        <!-- SLOT DERECHO: MESA DE TRABAJO Y TALLER -->
-        ${tieneTaller ? `
-          <div class="diorama-slot slot-taller" title="Mesa de Carpintería y Herramientas">
-            <img src="assets/sprites/refugio/modulo_mesa_taller.png" alt="Taller" class="diorama-sprite-modulo">
-          </div>
-        ` : ''}
-
-        <!-- SLOT MEDIO DERECHO: BICI-GENERADOR -->
-        ${tieneEnergia ? `
-          <div class="diorama-slot slot-energia" title="Bici-Generador y Acumulador">
-            <img src="assets/sprites/refugio/modulo_bici_generador.png" alt="Bici-Generador" class="diorama-sprite-modulo ${bioenergia.nivelCarga > 0 ? 'energia-activa' : ''}">
-          </div>
-        ` : ''}
-
-        <!-- SLOT FRONTAL: FOGÓN CON LLAMA ANIMADA -->
-        ${tieneFogon ? `
-          <div class="diorama-slot slot-fogon" title="Fogón de Supervivencia">
-            <img src="assets/sprites/refugio/modulo_fogon_piedras.png" alt="Fogón" class="diorama-sprite-modulo">
-            <div class="fuego-animado-frame" title="Llama encendida"></div>
-          </div>
-        ` : ''}
+        <div class="diorama-mundo" style="${estiloMundo}">
+          <img src="assets/sprites/refugio/mundo/mundo_lvl${nivel}.png" alt="Refugio nivel ${nivel}" class="diorama-mundo-fondo">
+          ${antena}
+          ${objetos}
+        </div>
       </div>
     `;
   }

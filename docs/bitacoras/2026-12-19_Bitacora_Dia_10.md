@@ -97,3 +97,14 @@
 - **Explicación de Claudia:** versionado semántico MAYOR.MENOR.PARCHE. El parche cambia cuando se reparan fallas, el menor cuando se agrega algo nuevo sin romper lo anterior y el mayor cuando cambia la forma de jugar.
 - **Decisión del Director:** pasar hoy a la 3.9 y dejar la 4.0 para cuando el modo historia esté listo «con su continuidad». La 3 se justifica por todo lo que ya cambió la mecánica.
 - **Ejecutado:** la versión vive ahora en un solo lugar, `js/core/version.js` (3.9.0, build 2026.12.19), y se muestra en la pantalla de título, en el Centro de Ayuda y en el correo de reporte. `CACHE_NAME` de `sw.js` sigue siendo un contador técnico aparte.
+
+### 📍 [ENTRADA 10 - EL REFUGIO CRECE A LA VISTA (CLAUDIA)]
+- **Pedido del Director:** que el gráfico del refugio refleje los cambios grandes. Y además: «el refugio va a crecer también a nivel de defensa... si esas cosas se pueden ver, quiere decir que la toma se va a ir alejando para poder captar más cosas». Las cosas pequeñas no tienen que verse gigantes, basta con que se vea que el refugio crece.
+- **Hallazgos de Claudia:** las escenas de Pix traían objetos dibujados y el código ponía otros encima según el nivel, así que había dobles (dos fogatas en el nivel 1, dos huertos en el nivel 3). Lo construido en la Mesa de trabajo no se veía, y la antena salía desde el nivel 2 sin que existiera la radio.
+- **Ejecutado:**
+  - Un «mundo» de 320×176 px con la escena de Pix al centro, extendida a los lados y abajo (`assets/sprites/refugio/mundo/`). En los niveles 0 a 4 se limpiaron de la escena los objetos que ahora se construyen.
+  - Cámara en tres planos: cerca (niveles 0 a 3), patio (4 a 7) y perímetro (8 a 10), con una transición suave al cambiar.
+  - Cada proyecto terminado aparece en su lugar: mesa de trabajo, fogón con llama, alacena y letrina, filtro de agua y horno solar. Tres módulos nuevos dibujados por Claudia y los de Pix reutilizados.
+  - La antena solo aparece cuando la radio existe en la historia.
+  - Los scripts que generan estos gráficos quedan en `tools/graficos/`, para que cualquiera pueda rehacerlos.
+- **Pendiente:** las escenas 5 a 10 todavía traen objetos dibujados de antes. Se limpian cuando lleguemos a esos niveles, junto con las defensas del perímetro (zanja, alambrado, latas, luces, torre vigía).
