@@ -1,6 +1,6 @@
 ﻿# UPROTA — Paisaje Sonoro y Arquitectura de Audio Chiptune (8-Bits)
 ### Documento Maestro de Audio Procedural — Hertz (Sonidista del Yermo)
-**Vincula: `docs/tecnico/UPROTA_Reglas_Tecnicas.md` + `docs/diseno/UPROTA-NUCLEO-DOCUMENTO-A-v1.md` + `docs/diseno/UPROTA_Guiones_Radio_104_5.md`**
+**Vincula: `docs/tecnico/UPROTA_Reglas_Tecnicas.md` + `docs/archivo/diseno/UPROTA-NUCLEO-DOCUMENTO-A-v1.md` + `docs/archivo/diseno/UPROTA_Guiones_Radio_104_5.md`**
 
 ---
 

@@ -1,6 +1,6 @@
 # Sistema de Micro-Journaling y Cápsulas de Tiempo: "El Cuaderno del Náufrago"
 ### Documento Maestro de Psicología de Hábitos y Registro Íntimo — UPROTA
-**Vincula: `UPROTA_El_Hogar_Textos_Resguardo.md` + `docs/diseno/UPROTA-NUCLEO-DOCUMENTO-A-v1.md`**
+**Vincula: `UPROTA_El_Hogar_Textos_Resguardo.md` + `docs/archivo/diseno/UPROTA-NUCLEO-DOCUMENTO-A-v1.md`**
 
 ---
 

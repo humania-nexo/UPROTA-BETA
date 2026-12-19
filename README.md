@@ -16,7 +16,11 @@ UPROTA/
 ├── CHANGELOG.md                     # Historial de cambios y versiones
 │
 ├── docs/                            # Documentación protegida del proyecto
-│   ├── diseno/                      # Documento A (Núcleo), Documento B (Mundo), NPCs
+│   ├── BIBLIA_UPROTA.md             # Biblia de diseño: la fuente de verdad
+│   ├── PENDIENTES.md                # Lista viva de trabajo pendiente
+│   ├── bitacoras/                   # Bitácoras diarias de desarrollo
+│   ├── archivo/diseno/              # Documentos de diseño originales (referencia)
+│   ├── diseno/                      # Proyectos aparte del Clan (Proiectio)
 │   └── tecnico/                     # Reglas técnicas, Convención de Assets y AGENTS.md
 │
 ├── assets/                          # Recursos multimedia organizados por categorías
