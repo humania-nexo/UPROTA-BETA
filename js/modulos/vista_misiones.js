@@ -66,6 +66,12 @@ export class VistaMisiones {
 
       <!-- ESTADO 3: DISPONIBLE PARA ELEGIR MISIÓN DE HOY -->
       ${!hayInforme && !enCurso ? `
+        ${(estado.recursos?.aguaLitros || 0) <= 2 ? `
+          <div class="card-yermo" style="border: 1px solid #38bdf8; background: rgba(56, 189, 248, 0.08); margin-bottom: 12px; padding: 10px 12px;">
+            <strong style="color: #7dd3fc; font-size: 0.92rem;">💧 Queda poca agua en el refugio</strong>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 4px 0 0 0; line-height: 1.45;">El Riachuelo cercano trae 8 litros sin ningún riesgo. Y mientras tu Prota camina, sírvete tú también un vaso de agua.</p>
+          </div>
+        ` : ''}
         <div class="misiones-grid">
           <!-- TIPO A: EXPLORACIÓN -->
           <div class="card-yermo" style="border-left: 3px solid var(--accent-rust); margin-bottom: 12px;">
@@ -77,7 +83,7 @@ export class VistaMisiones {
               <span class="slots-counter">Riesgo Leve</span>
             </div>
             <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.4;">
-              Rebusca en cajones y armarios abandonados. Alta probabilidad de objetos de trueque (café, cables, sal) pero riesgo de raspaduras en el monte.
+              Rebusca en cajones, alacenas y armarios abandonados. Suele traer algo de comida y a veces objetos de trueque (café, cables, sal), con riesgo de raspaduras.
             </p>
             <button class="btn-yermo-primary btn-despachar-mision" style="width: 100%; padding: 8px;" data-mision-tipo="tipo_a" data-mision-destino="Casas del Sector Norte">
               Despachar Expedición (Resultado Mañana)
@@ -209,6 +215,7 @@ export class VistaMisiones {
             <div style="margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border-subtle); display: flex; gap: 12px; color: #a7f3d0; font-weight: 600; flex-wrap: wrap;">
               ${informe.recursosGanados.tablas ? `<span style="display: flex; align-items: center; gap: 4px;"><img src="assets/sprites/recursos/recurso_tablas.png" alt="Tablas" class="pixel-icon icon-16"> +${informe.recursosGanados.tablas} Tablas</span>` : ''}
               ${informe.recursosGanados.clavos ? `<span style="display: flex; align-items: center; gap: 4px;"><img src="assets/sprites/recursos/recurso_clavos.png" alt="Clavos" class="pixel-icon icon-16"> +${informe.recursosGanados.clavos} Clavos</span>` : ''}
+              ${informe.recursosGanados.provisiones ? `<span style="display: flex; align-items: center; gap: 4px;"><img src="assets/sprites/recursos/recurso_provisiones.png" alt="Provisiones" class="pixel-icon icon-16"> +${informe.recursosGanados.provisiones} Provisiones</span>` : ''}
               ${informe.recursosGanados.aguaLitros ? `<span style="display: flex; align-items: center; gap: 4px;"><img src="assets/sprites/recursos/recurso_agua.png" alt="Agua" class="pixel-icon icon-16"> +${informe.recursosGanados.aguaLitros}L Agua</span>` : ''}
             </div>
           ` : ''}
@@ -227,6 +234,7 @@ export class VistaMisiones {
         if (informe.recursosGanados.tablas) estadoApp.datos.recursos.tablas += informe.recursosGanados.tablas;
         if (informe.recursosGanados.clavos) estadoApp.datos.recursos.clavos += informe.recursosGanados.clavos;
         if (informe.recursosGanados.aguaLitros) estadoApp.datos.recursos.aguaLitros += informe.recursosGanados.aguaLitros;
+        if (informe.recursosGanados.provisiones) estadoApp.datos.recursos.provisiones += informe.recursosGanados.provisiones;
       }
 
       // Depositar ítems en bolsa si caben

@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v4.5';
+const CACHE_NAME = 'uprota-cache-v4.6';
 const ASSETS = [
   './',
   './index.html',
@@ -117,6 +117,8 @@ const ASSETS = [
   './js/core/fecha.js',
   './js/modulos/cola_modales.js',
   './js/modulos/modal_modulo_nuevo.js',
+  './js/modulos/modal_hidratacion.js',
+  './js/mundo/hidratacion.js',
   './js/mundo/modulos_desbloqueo.js',
   './assets/sprites/emojis/emojis_manifest.json',
   './assets/sprites/fondos/bg_yermo_polvo.png',

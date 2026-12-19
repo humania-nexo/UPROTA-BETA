@@ -12,6 +12,8 @@ import { VistaHogar } from './modulos/vista_hogar.js';
 import { ModalSabiduria, TourGuiado, ModalBitacoraMatutina, ModalEventoHistoria } from './modulos/modal_sabiduria.js';
 import { ColaModales } from './modulos/cola_modales.js';
 import { ModalModuloNuevo } from './modulos/modal_modulo_nuevo.js';
+import { ModalHidratacion } from './modulos/modal_hidratacion.js';
+import { HidratacionEngine } from './mundo/hidratacion.js';
 import { ModulosEngine } from './mundo/modulos_desbloqueo.js';
 import { ModalOnboarding } from './modulos/modal_onboarding.js';
 import { ModalCentroAyuda } from './modulos/modal_centro_ayuda.js';
@@ -91,6 +93,7 @@ class App {
       },
       () => ModalEventoHistoria.mostrarSiCorresponde(),
       () => ModalModuloNuevo.mostrarSiCorresponde(),
+      () => ModalHidratacion.mostrarSiCorresponde(),
       () => ModalSabiduria.mostrarSiCorresponde()
     ]);
   }
@@ -315,7 +318,15 @@ class App {
     if (resTablas) resTablas.textContent = estado.recursos.tablas;
     if (resClavos) resClavos.textContent = estado.recursos.clavos;
     if (resProv) resProv.textContent = estado.recursos.provisiones;
-    if (resAgua) resAgua.textContent = `${estado.recursos.aguaLitros}L`;
+    if (resAgua) {
+      resAgua.textContent = `${estado.recursos.aguaLitros}L`;
+      const nivelAgua = HidratacionEngine.nivel(estado);
+      const chip = resAgua.closest('.recurso-chip');
+      if (chip) {
+        chip.classList.toggle('agua-baja', nivelAgua !== 'ok');
+        chip.title = nivelAgua === 'ok' ? 'Agua pura' : 'Queda poca agua: ¿ya tomaste un vaso hoy?';
+      }
+    }
 
     // Visibilidad paulatina de pestañas (sin spoilers): ver js/mundo/modulos_desbloqueo.js
     document.querySelectorAll('.app-bottom-nav .nav-tab-btn[data-tab]').forEach(btn => {

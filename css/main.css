@@ -320,3 +320,15 @@ body {
 }
 
 .hidden { display: none !important; }
+
+/* Agua baja: el chip se ilumina en azul suave (aviso, no castigo) */
+.recurso-chip.agua-baja {
+  outline: 1px solid #38bdf8;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+  animation: aguaPulso 2.4s ease-in-out infinite;
+}
+@keyframes aguaPulso {
+  0%, 100% { box-shadow: 0 0 4px rgba(56, 189, 248, 0.25); }
+  50% { box-shadow: 0 0 10px rgba(56, 189, 248, 0.6); }
+}
