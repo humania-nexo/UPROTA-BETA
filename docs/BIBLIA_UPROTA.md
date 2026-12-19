@@ -135,7 +135,15 @@ Cuesta tiempo real a propósito: la bicicleta es el monumento a meses de constan
 
 ### Eventos semanales
 
-Cada semana el refugio enfrenta una adversidad del Yermo. No son castigos: son excusas para reflexionar y aprender. Crecen con el nivel del refugio: ratones y goteras al principio, luego fauna y clima, después caravanas y saqueadores, y al final facciones, sequías y el gran tratado de la cuenca. El catálogo tiene unos 20 eventos para los niveles 0 a 10. Hoy solo el del día 7 (El Rincón Royido, que hace nacer el Faro de Ahorro) está en el código.
+Cada semana el refugio enfrenta una adversidad u oportunidad del Yermo. No son castigos: son excusas para reflexionar y aprender. Crecen con el nivel del refugio: ratones y goteras al principio, luego fauna y clima, después caravanas y saqueadores, y al final facciones, sequías y el gran tratado de la cuenca. El orden completo del año está en el [guion del año 1](https://claude.ai/artifact/2q5nQjopCBh8Cc7m3yARQP), aprobado por David el 19 dic 2026.
+
+Cómo funcionan (programado desde la v3.10.0 para los niveles 0 a 4, en `js/data/eventos_semanales.js` y `js/mundo/eventos_semanales.js`):
+- Un evento por semana, nunca más. El día 7 es siempre El Rincón Roído; desde el día 13 el motor elige el siguiente evento no vivido del nivel del refugio o de uno menor, en orden.
+- Muchos se avisan un día antes con una preparación opcional, que cuesta poco (una tabla, un litro). Si la persona se prepara, o ya construyó el proyecto que protege (el fogón ante el frío, el filtro ante la lluvia), el evento sale bien. Si no, cuesta poco y deja una lección. Los recursos nunca bajan de cero y nada construido se destruye.
+- Si la persona no abrió la app el día del aviso, el aviso la espera, y por muchos días que falte solo llega un evento.
+- Cuando no quedan eventos para su nivel, la semana es de calma: una reflexión corta de Don Chui, Doña Concha o el refugio.
+- Dos libros llegan por evento: el Enquiridión con El caminante hambriento (nivel 3) y las Cartas a Lucilio en La biblioteca inundada (nivel 4).
+- Las pistas de los Verdes empiezan aquí: huellas que parecen raíces (nivel 2), un canto en la noche (nivel 3) y una silueta verde junto al pozo (nivel 4).
 
 ### Los Tomos de Don Chui
 
@@ -257,9 +265,9 @@ El siguiente gran tema son las misiones del modo historia; después, la despedid
 
 - [ ] **Modo historia:** misiones progresivas ligadas al nivel del refugio, y la Radio enseñando supervivencia real con notas de voz de David. Ver el [borrador del modo historia](https://claude.ai/artifact/2hH9YCeESD1TREMxw7io2D).
 - [ ] **Expediciones de 24 horas y red local:** sus datos y diseño existen, pero falta conectarlos al juego.
-- [ ] **Entrega de los 8 libros que faltan,** ligada a personajes y eventos semanales.
+- [ ] **Entrega de los 6 libros que faltan** (Tao, Dhammapada, Gracián, Musashi, Nietzsche y Kropotkin), según el guion del año 1. Epicteto y Séneca ya llegan por evento.
 - [ ] **Despedida del día 365:** decirle a la persona que está lista, darle una despedida digna y ofrecer el año 2 a quien quiera quedarse.
-- [ ] **Eventos semanales:** existe su diseño, pero en el código solo está el del día 7 (Rincón Royido).
+- [ ] **Eventos semanales de los niveles 5 a 10:** los de los niveles 0 a 4 ya están programados (v3.10.0).
 - [ ] **Economía:** sobran tablas y faltan clavos y comida; el nivel 2 del refugio cuesta demasiado.
 - [ ] **Hábitos sin castigo, lo que falta:** pausa gratis (enfermedad o viaje), días de descanso planeados, “resistí una tentación” y opcionales como “solo por hoy” o dinero ahorrado por cadena.
 - [ ] **Detalles:** escapar el HTML de los nombres que escribe la persona y esconder el modo de prueba en la versión publicada.
@@ -289,3 +297,4 @@ Propuesta para las fases de los Fitolantros: usar la Cronología como guía y re
 | 19 dic 2026 | Primera versión de la Biblia: reúne los documentos de diseño, las decisiones de David y lo que hoy hace el código. |
 | 19 dic 2026 | Revisión completa de los documentos de diseño: se suman los tipos de misión, el transporte, los eventos semanales, los Tomos de Don Chui, la comunicación y el puente informativo. |
 | 19 dic 2026 | Modo historia, fase 1: proyectos por nivel con receta, Mesa de trabajo, día mínimo por nivel y búsqueda de piezas y herramientas en las misiones. |
+| 19 dic 2026 | Guion del año 1 aprobado por David. Modo historia, fase 2: motor de eventos semanales con los niveles 0 a 4 (14 eventos y semanas de calma), con aviso y preparación. Versión 3.10.0. |

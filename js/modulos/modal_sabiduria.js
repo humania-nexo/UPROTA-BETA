@@ -3,6 +3,7 @@
  * Aparece en el Paso 1 de apertura de la app si hay objetos activos.
  */
 
+import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
 import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
 import { estadoApp } from '../core/estado.js';
 import { CadenasEngine } from '../core/cadenas_engine.js';
@@ -140,12 +141,29 @@ export class ModalEventoHistoria {
               <h3 style="color: var(--oro-torta-glow); font-size: 1.1rem; margin: 0;">${ev.titulo}</h3>
             </div>
           </div>
-          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 16px;">${ev.desc}</p>
-          <button id="btn-continuar-evento" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 0.95rem; font-weight: bold;">
-            Continuar
+          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: ${ev.cambios || ev.leccion ? '10px' : '16px'};">${ev.desc}</p>
+          ${ev.cambios ? `<p style="font-size: 0.85rem; color: var(--oro-torta-glow); margin: 0 0 8px;">${ev.cambios}</p>` : ''}
+          ${ev.leccion ? `<p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin: 0 0 16px;">${ev.leccion}</p>` : ''}
+          ${ev.preparacion ? `
+            <button id="btn-preparar-evento" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 0.95rem; font-weight: bold; margin-bottom: 8px;" ${ev.preparacion.alcanza ? '' : 'disabled'}>
+              ${ev.preparacion.etiqueta}
+            </button>
+            ${ev.preparacion.alcanza ? '' : '<p style="font-size: 0.8rem; color: var(--text-muted); margin: 0 0 8px;">Hoy no te alcanza para prepararte. No pasa nada: mañana lo enfrentas como puedas.</p>'}
+          ` : ''}
+          <button id="btn-continuar-evento" class="${ev.preparacion ? 'btn-yermo-secondary' : 'btn-yermo-primary'}" style="width: 100%; padding: 12px; font-size: 0.95rem; font-weight: bold;">
+            ${ev.preparacion ? 'Ahora no' : 'Continuar'}
           </button>
         </div>
       `;
+      // Eventos semanales: la preparación se paga hoy y evita el costo de mañana
+      modalContent.querySelector('#btn-preparar-evento')?.addEventListener('click', async () => {
+        if (EventosSemanalesEngine.preparar(estadoApp.datos, ev.preparacion.eventoId)) {
+          ev.preparacion = null;
+          ev.desc += ' ✅ Listo, te preparaste. Mañana verás cómo te fue.';
+          await estadoApp.guardar();
+          pintar();
+        }
+      });
       modalContent.querySelector('#btn-continuar-evento')?.addEventListener('click', async () => {
         indice++;
         if (indice < pendientes.length) {
