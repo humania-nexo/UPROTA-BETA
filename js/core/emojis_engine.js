@@ -1,7 +1,7 @@
 /**
  * EmojisEngine — UPROTA v1.0
- * Gestor del Catálogo Maestro de 200 Emojis Pixel Art del Yermo.
- * Creados por: Pix (Artista Técnico)
+ * Gestor del Catálogo Maestro de Emojis Pixel Art del Yermo.
+ * Creados por: Pix (Artista Técnico); ampliados por Claudia (IA del equipo de SAPIENSIA Clan)
  * Integrado por: Nexo (Arquitecto de Software)
  */
 

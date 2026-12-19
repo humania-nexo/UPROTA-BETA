@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "author": "Pix (Especialista en Pixel Art & Artista Técnico)",
-  "total_emojis": 252,
+  "total_emojis": 287,
   "base_path": "assets/sprites/emojis/",
   "categories": {
     "habitos": [
@@ -41,11 +41,32 @@
         "aseprite": "assets/sprites/emojis/habitos/emoji_bicicleta.aseprite"
       },
       {
+        "id": "emoji_billetera",
+        "name": "billetera",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_billetera.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_birrete",
+        "name": "birrete",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_birrete.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
         "id": "emoji_bombilla",
         "name": "bombilla",
         "category": "habitos",
         "png": "assets/sprites/emojis/habitos/emoji_bombilla.png",
         "aseprite": "assets/sprites/emojis/habitos/emoji_bombilla.aseprite"
+      },
+      {
+        "id": "emoji_bote_basura",
+        "name": "bote basura",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_bote_basura.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
       },
       {
         "id": "emoji_cadena_calavera",
@@ -69,6 +90,20 @@
         "aseprite": "assets/sprites/emojis/habitos/emoji_cadena_cigarro.aseprite"
       },
       {
+        "id": "emoji_cadena_compras",
+        "name": "cadena compras",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_cadena_compras.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_cadena_control",
+        "name": "cadena control",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_cadena_control.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
         "id": "emoji_cadena_copa",
         "name": "cadena copa",
         "category": "habitos",
@@ -76,11 +111,39 @@
         "aseprite": "assets/sprites/emojis/habitos/emoji_cadena_copa.aseprite"
       },
       {
+        "id": "emoji_cadena_dados",
+        "name": "cadena dados",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_cadena_dados.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_cadena_drogas",
+        "name": "cadena drogas",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_cadena_drogas.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
         "id": "emoji_cadena_dulce",
         "name": "cadena dulce",
         "category": "habitos",
         "png": "assets/sprites/emojis/habitos/emoji_cadena_dulce.png",
         "aseprite": "assets/sprites/emojis/habitos/emoji_cadena_dulce.aseprite"
+      },
+      {
+        "id": "emoji_cadena_hamburguesa",
+        "name": "cadena hamburguesa",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_cadena_hamburguesa.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_cadena_refresco",
+        "name": "cadena refresco",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_cadena_refresco.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
       },
       {
         "id": "emoji_cadena_reloj_arena",
@@ -95,6 +158,20 @@
         "category": "habitos",
         "png": "assets/sprites/emojis/habitos/emoji_caja_herramientas.png",
         "aseprite": "assets/sprites/emojis/habitos/emoji_caja_herramientas.aseprite"
+      },
+      {
+        "id": "emoji_calendario",
+        "name": "calendario",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_calendario.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_cama",
+        "name": "cama",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_cama.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
       },
       {
         "id": "emoji_caminar",
@@ -116,6 +193,13 @@
         "category": "habitos",
         "png": "assets/sprites/emojis/habitos/emoji_candado_cerrado.png",
         "aseprite": "assets/sprites/emojis/habitos/emoji_candado_cerrado.aseprite"
+      },
+      {
+        "id": "emoji_casa",
+        "name": "casa",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_casa.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
       },
       {
         "id": "emoji_cerebro",
@@ -146,6 +230,13 @@
         "aseprite": "assets/sprites/emojis/habitos/emoji_cubeta.aseprite"
       },
       {
+        "id": "emoji_diario",
+        "name": "diario",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_diario.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
         "id": "emoji_dientes",
         "name": "dientes",
         "category": "habitos",
@@ -174,6 +265,13 @@
         "aseprite": "assets/sprites/emojis/habitos/emoji_engranaje.aseprite"
       },
       {
+        "id": "emoji_ensalada",
+        "name": "ensalada",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_ensalada.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
         "id": "emoji_escoba",
         "name": "escoba",
         "category": "habitos",
@@ -188,6 +286,27 @@
         "aseprite": "assets/sprites/emojis/habitos/emoji_estirar.aseprite"
       },
       {
+        "id": "emoji_gato",
+        "name": "gato",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_gato.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_globo_idioma",
+        "name": "globo idioma",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_globo_idioma.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_guitarra",
+        "name": "guitarra",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_guitarra.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
         "id": "emoji_huerto_pala",
         "name": "huerto pala",
         "category": "habitos",
@@ -200,6 +319,13 @@
         "category": "habitos",
         "png": "assets/sprites/emojis/habitos/emoji_libro.png",
         "aseprite": "assets/sprites/emojis/habitos/emoji_libro.aseprite"
+      },
+      {
+        "id": "emoji_lista_tareas",
+        "name": "lista tareas",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_lista_tareas.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
       },
       {
         "id": "emoji_llama_calma",
@@ -258,11 +384,46 @@
         "aseprite": "assets/sprites/emojis/habitos/emoji_martillo.aseprite"
       },
       {
+        "id": "emoji_meditar",
+        "name": "meditar",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_meditar.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_microfono",
+        "name": "microfono",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_microfono.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
         "id": "emoji_moneda_ahorro",
         "name": "moneda ahorro",
         "category": "habitos",
         "png": "assets/sprites/emojis/habitos/emoji_moneda_ahorro.png",
         "aseprite": "assets/sprites/emojis/habitos/emoji_moneda_ahorro.aseprite"
+      },
+      {
+        "id": "emoji_nadar",
+        "name": "nadar",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_nadar.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_nota_musical",
+        "name": "nota musical",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_nota_musical.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_paleta_pintura",
+        "name": "paleta pintura",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_paleta_pintura.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
       },
       {
         "id": "emoji_pantalla",
@@ -272,6 +433,13 @@
         "aseprite": "assets/sprites/emojis/habitos/emoji_pantalla.aseprite"
       },
       {
+        "id": "emoji_peine",
+        "name": "peine",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_peine.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
         "id": "emoji_pergamino",
         "name": "pergamino",
         "category": "habitos",
@@ -279,11 +447,25 @@
         "aseprite": "assets/sprites/emojis/habitos/emoji_pergamino.aseprite"
       },
       {
+        "id": "emoji_perro",
+        "name": "perro",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_perro.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
         "id": "emoji_pesas",
         "name": "pesas",
         "category": "habitos",
         "png": "assets/sprites/emojis/habitos/emoji_pesas.png",
         "aseprite": "assets/sprites/emojis/habitos/emoji_pesas.aseprite"
+      },
+      {
+        "id": "emoji_plancha",
+        "name": "plancha",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_plancha.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
       },
       {
         "id": "emoji_planta_brote",
@@ -307,11 +489,46 @@
         "aseprite": "assets/sprites/emojis/habitos/emoji_pluma.aseprite"
       },
       {
+        "id": "emoji_portafolio",
+        "name": "portafolio",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_portafolio.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_regadera",
+        "name": "regadera",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_regadera.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_regalo",
+        "name": "regalo",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_regalo.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
         "id": "emoji_reloj_pomodoro",
         "name": "reloj pomodoro",
         "category": "habitos",
         "png": "assets/sprites/emojis/habitos/emoji_reloj_pomodoro.png",
         "aseprite": "assets/sprites/emojis/habitos/emoji_reloj_pomodoro.aseprite"
+      },
+      {
+        "id": "emoji_rosario",
+        "name": "rosario",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_rosario.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_sarten",
+        "name": "sarten",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_sarten.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
       },
       {
         "id": "emoji_serrucho",
@@ -328,11 +545,32 @@
         "aseprite": "assets/sprites/emojis/habitos/emoji_silencio.aseprite"
       },
       {
+        "id": "emoji_sobre_carta",
+        "name": "sobre carta",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_sobre_carta.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
         "id": "emoji_sol_alba",
         "name": "sol alba",
         "category": "habitos",
         "png": "assets/sprites/emojis/habitos/emoji_sol_alba.png",
         "aseprite": "assets/sprites/emojis/habitos/emoji_sol_alba.aseprite"
+      },
+      {
+        "id": "emoji_telefono",
+        "name": "telefono",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_telefono.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_tendedero",
+        "name": "tendedero",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_tendedero.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
       },
       {
         "id": "emoji_tijeras",
@@ -347,6 +585,13 @@
         "category": "habitos",
         "png": "assets/sprites/emojis/habitos/emoji_vela_oracion.png",
         "aseprite": "assets/sprites/emojis/habitos/emoji_vela_oracion.aseprite"
+      },
+      {
+        "id": "emoji_vitaminas",
+        "name": "vitaminas",
+        "category": "habitos",
+        "png": "assets/sprites/emojis/habitos/emoji_vitaminas.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
       },
       {
         "id": "emoji_zanahoria",
