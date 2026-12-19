@@ -348,6 +348,12 @@ export class ModalBitacoraMatutina {
     if (!estado.perfil.onboardingCompletado) return false;
 
     if (estado.bitacoraPendienteAyer || (estado.fechaUltimaBitacora && estado.fechaUltimaBitacora < hoy)) {
+      // Solo preguntamos por lo que quedó sin marcar ayer. Si no hay nada, se sella solo.
+      const pendientes = (estado.sendas || []).filter(s => !s.cumplidaHoy);
+      if (pendientes.length === 0) {
+        this.sellar({}, {});
+        return false;
+      }
       this.abrirModal();
       return true;
     }
@@ -380,22 +386,22 @@ export class ModalBitacoraMatutina {
         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
           <img src="assets/sprites/pilares/pilar_mente.png" alt="Bitácora" class="pixel-icon icon-24">
           <h3 style="font-size: 1.15rem; color: var(--oro-torta-glow); margin: 0;">
-            Amanecer en el Refugio
+            ¿Se te olvidó marcar algo ayer?
           </h3>
         </div>
         <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.4;">
-          Bitácora del día anterior. Tómate un instante para registrar con honestidad cómo transcurrió tu jornada de ayer.
+          Amanecer en el Refugio. Estas sendas quedaron sin marcar ayer: si las hiciste, tócalas. Si no, no pasa nada, hoy es un día nuevo.
         </p>
 
         <!-- SECCIÓN 1: SENDAS DE AYER -->
         <div style="margin-bottom: 16px;">
           <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
             <img src="assets/sprites/mecanicas/mecanica_senda.png" alt="Sendas" class="pixel-icon icon-16">
-            <span>1. Sendas Positivas de Ayer:</span>
+            <span>Sendas sin marcar:</span>
           </div>
           
           <div style="display: flex; flex-direction: column; gap: 8px;">
-            ${sendas.length === 0 ? '<div style="font-size: 0.76rem; color: var(--text-muted);">No había sendas activas ayer.</div>' : sendas.map((s, idx) => `
+            ${sendas.map((s, idx) => s.cumplidaHoy ? '' : `
               <div class="card-yermo item-senda-bitacora" data-sidx="${idx}" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; cursor: pointer; border: 1px solid var(--border-subtle);">
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <img src="${s.icono || 'assets/sprites/mecanicas/mecanica_senda.png'}" alt="Icono" class="emoji-pixel" style="width: 20px; height: 20px;">
@@ -414,11 +420,12 @@ export class ModalBitacoraMatutina {
         <div style="margin-bottom: 18px;">
           <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
             <img src="assets/sprites/mecanicas/cadena_firme.png" alt="Cadenas" class="pixel-icon icon-16">
-            <span>2. Cadenas a Romper en Ayer:</span>
+            <span>Cadenas (opcional):</span>
           </div>
+          <p style="font-size: 0.74rem; color: var(--text-muted); margin: 0 0 8px; line-height: 1.4;">Ayer cuenta como día libre. Solo si tuviste un tropiezo, márcalo con honestidad: un tropiezo no es una caída.</p>
 
           <div style="display: flex; flex-direction: column; gap: 10px;">
-            ${cadenas.length === 0 ? '<div style="font-size: 0.76rem; color: var(--text-muted);">No había cadenas atadas ayer.</div>' : cadenas.map((c, idx) => `
+            ${cadenas.every(c => c.reportadaHoy) ? '<div style="font-size: 0.76rem; color: var(--text-muted);">Nada pendiente.</div>' : cadenas.map((c, idx) => c.reportadaHoy ? '' : `
               <div class="card-yermo" style="padding: 8px 10px; border: 1px solid var(--border-subtle);">
                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
                   <img src="${c.icono || 'assets/sprites/mecanicas/cadena_firme.png'}" alt="Icono" class="emoji-pixel" style="width: 20px; height: 20px;">
@@ -432,7 +439,7 @@ export class ModalBitacoraMatutina {
                     ✅ Día Libre (+1)
                   </button>
                   <button type="button" class="btn-opcion-cadena-bitacora" data-cidx="${idx}" data-val="recaida" style="flex: 1; padding: 6px 4px; font-size: 0.74rem; border-radius: var(--radius-sm); border: 1px solid rgba(239, 68, 68, 0.4); background: rgba(0,0,0,0.3); color: var(--text-muted); cursor: pointer;">
-                    ⚠️ Recaída sincera
+                    ⚠️ Tuve un tropiezo
                   </button>
                 </div>
               </div>
@@ -442,7 +449,7 @@ export class ModalBitacoraMatutina {
 
         <button id="btn-sellar-bitacora" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
           <img src="assets/sprites/ui/ico_check_ok.png" alt="OK" class="pixel-icon icon-16">
-          <span>Sellar Bitácora y Abrir Nuevo Día</span>
+          <span>Listo, empezar el día</span>
         </button>
       </div>
     `;
@@ -491,6 +498,21 @@ export class ModalBitacoraMatutina {
 
     // Sellar Bitácora
     modalContent.querySelector('#btn-sellar-bitacora').addEventListener('click', async () => {
+      await ModalBitacoraMatutina.sellar(respuestasSendas, respuestasCadenas);
+      modalContainer.classList.add('hidden');
+      // El informe de expedición pendiente lo abre la cola de apertura (app.js) después de esta ventana.
+    });
+
+    modalContainer.classList.remove('hidden');
+  }
+  /**
+   * Cierra el día anterior. respuestasSendas[idx] = true si la hizo; las sendas ya marcadas en el Tablón
+   * cuentan aunque no vengan en respuestas. Las cadenas cuentan como día libre salvo tropiezo declarado.
+   */
+  static async sellar(respuestasSendas, respuestasCadenas) {
+    const sendas = estadoApp.datos.sendas || [];
+    const cadenas = estadoApp.datos.cadenas || [];
+    sendas.forEach((s, idx) => { if (s.cumplidaHoy) respuestasSendas[idx] = true; });
       // 1. Procesar Sendas
       const ayer = fechaMenos(fechaLocal(), 1);
       sendas.forEach((s, idx) => {
@@ -524,6 +546,7 @@ export class ModalBitacoraMatutina {
       // 2. Procesar Cadenas
       let activarHogar = false;
       cadenas.forEach((c, idx) => {
+        if (c.reportadaHoy) { c.reportadaHoy = false; return; } // ya se registró en el Tablón
         const huboRecaida = respuestasCadenas[idx] === 'recaida';
         const res = CadenasEngine.registrarDia(c, huboRecaida);
         estadoApp.datos.cadenas[idx] = res.cadena;
@@ -542,12 +565,6 @@ export class ModalBitacoraMatutina {
       estadoApp.datos.ultimaFechaAcceso = hoy;
 
       await estadoApp.guardar();
-      modalContainer.classList.add('hidden');
-
-      // 4. El informe de expedición pendiente lo abre la cola de apertura (app.js) después de esta ventana.
-    });
-
-    modalContainer.classList.remove('hidden');
   }
 }
 
