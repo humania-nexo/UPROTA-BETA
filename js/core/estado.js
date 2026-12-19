@@ -10,6 +10,8 @@ import { MisionesEngine } from '../mundo/misiones_engine.js';
 import { CronologiaEngine } from '../mundo/cronologia_npcs.js';
 import { OBJETOS_SABIDURIA } from '../data/sabiduria_textos.js';
 import { RELIQUIAS_BODEGA } from '../data/reliquias_bodega.js';
+import { fechaLocal, diasEntre } from './fecha.js';
+import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
 
 export class EstadoApp {
   static CLAVE_ESTADO = 'uprota_estado_v1';
@@ -24,7 +26,7 @@ export class EstadoApp {
       perfil: {
         nombre: 'Prota',
         ciudad: 'Yermo Central',
-        fechaInicio: new Date().toISOString().split('T')[0],
+        fechaInicio: fechaLocal(),
         diaSupervivencia: 1,
         onboardingCompletado: false
       },
@@ -70,16 +72,19 @@ export class EstadoApp {
       manualesDonChui: [], // 'tomo_1', 'tomo_2', 'tomo_3'
       donChuiConocido: false,
       hogarDesbloqueado: false,
-      objetosSabiduriaActivos: [], // Se desbloquea en Día 60 con la Biblia
-      objetosSabiduriaInventario: [],
+      objetosSabiduriaActivos: [], // Se desbloquea en Día 60 con la Biblia (máx. 3)
+      objetosSabiduriaInventario: [], // Libros entregados por NPCs a lo largo de la historia
+      sabiduriaVistaPorLibro: {}, // { objetoId: 'YYYY-MM-DD' } última lectura mostrada
+      eventosPendientes: [], // Visitas de NPC por mostrar al abrir la app
+      audioSilenciado: false,
       reliquiasBodegaDesbloqueadas: ['reliquia_poeta', 'reliquia_dharma', 'reliquia_euthanasys'],
       sabiduriaVistoHoy: false,
       misionDespachadaHoy: null,        // Misión enviada hoy (en curso)
       informeMisionPendiente: null,     // Informe de expedición listo para ver
       misionRealizadaHoy: false,
       bitacoraPendienteAyer: false,
-      fechaUltimaBitacora: new Date().toISOString().split('T')[0],
-      ultimaFechaAcceso: new Date().toISOString().split('T')[0]
+      fechaUltimaBitacora: fechaLocal(),
+      ultimaFechaAcceso: fechaLocal()
     };
   }
 
@@ -87,7 +92,15 @@ export class EstadoApp {
     try {
       const guardado = await MotorDB.obtener('estado_app', EstadoApp.CLAVE_ESTADO);
       if (guardado) {
-        this.datos = { ...this.generarEstadoInicial(), ...guardado };
+        const base = this.generarEstadoInicial();
+        this.datos = { ...base, ...guardado };
+        // Mezcla superficial de sub-objetos para que campos nuevos tengan valor por defecto
+        ['perfil', 'recursos', 'comunicacion', 'bolsa'].forEach(k => {
+          if (base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) {
+            this.datos[k] = { ...base[k], ...(guardado[k] || {}) };
+          }
+        });
+        SabiduriaDiariaEngine.normalizarEstado(this.datos);
       } else {
         await this.guardar();
       }
@@ -98,14 +111,20 @@ export class EstadoApp {
     this.notificar();
   }
 
+  /**
+   * Revisa si cambió el día local desde el último acceso. Devuelve true si hubo cambio.
+   * El Día de Supervivencia avanza por días de calendario reales (no por aperturas).
+   */
   verificarCambioDeDia() {
-    const hoy = new Date().toISOString().split('T')[0];
-    if (this.datos.ultimaFechaAcceso !== hoy) {
+    const hoy = fechaLocal();
+    const diasPasados = diasEntre(this.datos.ultimaFechaAcceso, hoy);
+    // diasPasados < 0 puede pasar una sola vez al migrar de fechas UTC a locales: se espera al día siguiente.
+    if (diasPasados > 0) {
       if (this.datos.perfil.onboardingCompletado) {
         this.datos.bitacoraPendienteAyer = true;
       }
       this.datos.ultimaFechaAcceso = hoy;
-      this.datos.perfil.diaSupervivencia = (this.datos.perfil.diaSupervivencia || 1) + 1;
+      this.datos.perfil.diaSupervivencia = (this.datos.perfil.diaSupervivencia || 1) + diasPasados;
       this.datos.sabiduriaVistoHoy = false;
 
       // Si había una misión enviada ayer, resolverla y crear el informe de expedición
@@ -136,13 +155,18 @@ export class EstadoApp {
       }
 
       // Evaluación de triggers y eventos cronológicos (Días 1 a 90+)
-      CronologiaEngine.evaluarProgreso(this.datos);
+      const eventos = CronologiaEngine.evaluarProgreso(this.datos) || [];
+      if (eventos.length > 0) {
+        this.datos.eventosPendientes = [...(this.datos.eventosPendientes || []), ...eventos];
+      }
 
       // Verificación de guardados automáticos trimestrales e hitos
       this.verificarSnapshotsTrimestrales();
 
       this.guardar();
+      return true;
     }
+    return false;
   }
 
   async guardar() {
@@ -194,7 +218,7 @@ export class EstadoApp {
       tipoFrecuencia: frecuencia,
       frecuencia,
       horarioObjetivo,
-      fechaCreacion: new Date().toISOString().split('T')[0],
+      fechaCreacion: fechaLocal(),
       diasTotales: 0,
       diasCumplidos: 0,
       diasFallados: 0,
@@ -217,7 +241,7 @@ export class EstadoApp {
     const nuevaCadena = {
       id: `cadena_${Date.now()}`,
       nombre,
-      fechaCreacion: new Date().toISOString().split('T')[0],
+      fechaCreacion: fechaLocal(),
       diasRegistrados: 0,
       diasLimpiosConsecutivos: 0,
       recaidasConsecutivas: 0,
@@ -246,7 +270,7 @@ export class EstadoApp {
     const blob = new Blob([jsonStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const nombreLimpio = (this.datos.perfil?.nombre || 'prota').toLowerCase().replace(/\s+/g, '_');
-    const fecha = new Date().toISOString().split('T')[0];
+    const fecha = fechaLocal();
     const nombreArchivo = `uprota_refugio_${nombreLimpio}_${fecha}.json`;
 
     const a = document.createElement('a');
@@ -304,7 +328,7 @@ export class EstadoApp {
   crearSnapshotAutomatico(motivo = 'Respaldo Automático del Refugio', tipo = 'trimestral') {
     if (!this.datos.respaldosAutomaticos) this.datos.respaldosAutomaticos = [];
     const dia = this.datos.perfil?.diaSupervivencia || 1;
-    const fecha = new Date().toISOString().split('T')[0];
+    const fecha = fechaLocal();
 
     const snapshot = {
       id: `snap_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`,
@@ -353,7 +377,7 @@ export class EstadoApp {
 
   async guardarEntradaDiario(disparadorId, texto, pilar = 'mente') {
     if (!this.datos.diarioNaufrago) this.datos.diarioNaufrago = [];
-    const fecha = new Date().toISOString().split('T')[0];
+    const fecha = fechaLocal();
     const entrada = {
       id: `diario_${Date.now()}`,
       fecha,
@@ -378,7 +402,7 @@ export class EstadoApp {
       id: `capsula_${Date.now()}`,
       tipo,
       metaDias,
-      fechaCreacion: new Date().toISOString().split('T')[0],
+      fechaCreacion: fechaLocal(),
       diaCreacion: this.datos.perfil?.diaSupervivencia || 1,
       diaObjetivo: (this.datos.perfil?.diaSupervivencia || 1) + metaDias,
       texto,
@@ -397,7 +421,7 @@ export class EstadoApp {
     if (capsula) {
       capsula.sellada = false;
       capsula.leida = true;
-      capsula.fechaApertura = new Date().toISOString().split('T')[0];
+      capsula.fechaApertura = fechaLocal();
       await this.guardar();
     }
     return capsula;

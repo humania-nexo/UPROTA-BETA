@@ -4,6 +4,7 @@
  * Modalidad 1: Faro por Tiempo (24 Semanas / 168 Días por ciclo, 5%-10% ingreso fijo).
  * Modalidad 2: Faro por Monto (Proyectos materiales específicos con barra de progreso %).
  */
+import { fechaLocal } from './fecha.js';
 
 export class FarosEngine {
   /**
@@ -36,7 +37,7 @@ export class FarosEngine {
       porcentajeAhorro: ciclo === 1 ? 5 : 10,
       cicloActual: ciclo,
       frecuenciaCobro, // 'semanal', 'quincenal', 'mensual'
-      fechaInicio: new Date().toISOString().split('T')[0],
+      fechaInicio: fechaLocal(),
       checkpointsTotales,
       checkpointsRegistrados: 0,
       checkpointsLogrados: 0,
@@ -57,7 +58,7 @@ export class FarosEngine {
       ciclo: f.cicloActual,
       nombre: f.nombre,
       porcentajeAhorro: f.porcentajeAhorro,
-      fechaFin: new Date().toISOString().split('T')[0],
+      fechaFin: fechaLocal(),
       checkpointsLogrados: f.checkpointsLogrados,
       checkpointsSinIngreso: f.checkpointsSinIngreso,
       checkpointsCompromiso: f.checkpointsCompromiso
@@ -95,7 +96,7 @@ export class FarosEngine {
     f.montoAcumulado += aporte;
     f.aportesHistorial = f.aportesHistorial || [];
     f.aportesHistorial.push({
-      fecha: new Date().toISOString().split('T')[0],
+      fecha: fechaLocal(),
       monto: aporte,
       nota
     });

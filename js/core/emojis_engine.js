@@ -120,7 +120,7 @@ export class ModalSelectorGlifos {
             cursor: pointer;
           ">
             <img src="${item.png}" alt="${item.name}" class="emoji-pixel" style="width: 18px; height: 18px;">
-            <span style="font-size: 0.55rem; color: var(--text-muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44px;">${item.name}</span>
+            <span style="font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44px;">${item.name}</span>
           </button>
         `).join('')}
       </div>

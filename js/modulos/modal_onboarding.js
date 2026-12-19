@@ -12,7 +12,9 @@ export class ModalOnboarding {
     const estado = estadoApp.datos;
     if (!estado.perfil.onboardingCompletado && estado.sendas.length === 0) {
       this.abrirPaso1();
+      return true;
     }
+    return false;
   }
 
   static abrirPaso1() {
