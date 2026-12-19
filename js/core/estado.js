@@ -12,6 +12,7 @@ import { OBJETOS_SABIDURIA } from '../data/sabiduria_textos.js';
 import { RELIQUIAS_BODEGA } from '../data/reliquias_bodega.js';
 import { fechaLocal, diasEntre } from './fecha.js';
 import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
+import { normalizarDesbloqueos } from './desbloqueos.js';
 
 export class EstadoApp {
   static CLAVE_ESTADO = 'uprota_estado_v1';
@@ -29,6 +30,7 @@ export class EstadoApp {
         fechaInicio: fechaLocal(),
         diaSupervivencia: 1,
         onboardingCompletado: false
+        // modulosPresentados lo crea normalizarDesbloqueos() al cargar (ver js/core/desbloqueos.js)
       },
       nivelRefugio: 0,
       recursos: {
@@ -101,6 +103,21 @@ export class EstadoApp {
           }
         });
         SabiduriaDiariaEngine.normalizarEstado(this.datos);
+        normalizarDesbloqueos(this.datos);
+        // Íconos de cadenas que apuntaban a archivos inexistentes (se veían como imagen rota)
+        const ICONOS_RENOMBRADOS = {
+          emoji_celular_alerta: 'emoji_cadena_celular',
+          emoji_reloj_arena: 'emoji_cadena_reloj_arena',
+          emoji_cigarro_apagado: 'emoji_cadena_cigarro',
+          emoji_copa_licor: 'emoji_cadena_copa',
+          emoji_dulce_procesado: 'emoji_cadena_dulce'
+        };
+        (this.datos.cadenas || []).forEach(c => {
+          if (typeof c.icono !== 'string') return;
+          Object.entries(ICONOS_RENOMBRADOS).forEach(([viejo, nuevo]) => {
+            c.icono = c.icono.replace(`/${viejo}.png`, `/${nuevo}.png`);
+          });
+        });
       } else {
         await this.guardar();
       }

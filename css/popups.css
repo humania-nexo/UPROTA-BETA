@@ -10,6 +10,8 @@
   justify-content: center;
   z-index: 100;
   padding: 16px;
+  /* Respetar muescas y la barra de botones del celular */
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) 12px;
 }
 
 .modal-card {
@@ -19,7 +21,12 @@
   width: 100%;
   max-width: 460px;
   max-height: 90vh;
+  /* En el celular 90vh incluye la barra del navegador y el botón final quedaba oculto:
+     dvh mide solo lo que se ve. */
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding: 20px;
   box-shadow: var(--shadow-card);
   position: relative;
@@ -72,8 +79,10 @@
 
 .tour-tooltip-card {
   position: fixed;
-  width: 90%;
-  max-width: 340px;
+  width: 92%;
+  max-width: 360px;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
   background: var(--bg-surface);
   border: 1px solid var(--oro-torta);
   border-radius: var(--radius-md);
@@ -119,6 +128,108 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+}
+
+/* Cuando no cabe arriba ni abajo del elemento: fija al pie, sobre la barra del celular */
+.tour-tooltip-card.tour-tooltip-fija {
+  top: auto !important;
+  bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+}
+
+.tour-btn-saltar {
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Botón grande y fácil de tocar con el pulgar */
+.tour-btn-siguiente {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+}
+
+/* Elementos que recorre la guía: al desplazarse, que no queden tapados por la cabecera fija */
+.torta-container,
+.sendas-list,
+.cadenas-list {
+  scroll-margin-top: 170px;
+}
+
+.onboarding-wrap > .btn-yermo-primary:last-child,
+#btn-onb-ir-paso-2, #btn-onb-ir-paso-3, #btn-onb-guardar-todo {
+  /* El botón para seguir queda siempre a la vista al pie de la ventana, aunque el texto sea largo */
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 6px;
+  box-shadow: 0 -14px 18px 4px var(--bg-surface-elevated), 0 4px 0 #78350f;
+}
+
+/* Ventana de "zona nueva" (Refugio, Misiones, El Hogar) */
+.modulo-nuevo-wrap {
+  text-align: center;
+  padding: 6px 2px 2px;
+}
+
+.modulo-nuevo-etiqueta {
+  display: inline-block;
+  background: #451a03;
+  border: 1px dashed var(--oro-torta);
+  color: var(--oro-torta-glow);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.modulo-nuevo-icono {
+  display: block;
+  margin: 0 auto 10px;
+  width: 48px;
+  height: 48px;
+}
+
+.modulo-nuevo-titulo {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.modulo-nuevo-texto {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  text-align: left;
+}
+
+.modulo-nuevo-acciones > button {
+  flex: 1;
+  min-height: 44px;
+}
+
+/* Aviso breve flotante */
+.aviso-breve {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--nav-height) + 14px + env(safe-area-inset-bottom));
+  width: calc(100% - 32px);
+  max-width: 420px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--oro-torta);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+  z-index: 60;
+  text-align: center;
 }
 
 .sabiduria-avatar {

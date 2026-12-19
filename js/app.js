@@ -14,6 +14,7 @@ import { ColaModales } from './modulos/cola_modales.js';
 import { ModalOnboarding } from './modulos/modal_onboarding.js';
 import { ModalCentroAyuda } from './modulos/modal_centro_ayuda.js';
 import { SplashScreen } from './modulos/splash_screen.js';
+import { moduloDisponible, diaDeApertura, presentacionPendiente, moduloSinVisitar } from './core/desbloqueos.js';
 
 class App {
   constructor() {
@@ -74,12 +75,13 @@ class App {
 
   /**
    * Ventanas al abrir la app, una por una (antes se abrían todas a la vez y se pisaban).
-   * Orden: onboarding → bitácora de ayer → informe de expedición → visitas de NPC → lecturas del día.
+   * Orden: onboarding → bitácora de ayer → módulo nuevo del día → informe de expedición → visitas de NPC → lecturas del día.
    */
   secuenciaDeApertura() {
     return ColaModales.ejecutar([
       () => ModalOnboarding.mostrarSiEsNecesario(),
       () => ModalBitacoraMatutina.mostrarSiCorresponde(),
+      () => this.presentarModuloNuevo(),
       () => {
         const informe = estadoApp.datos.informeMisionPendiente;
         const vistaMisiones = this.vistas.misiones;
@@ -90,6 +92,59 @@ class App {
       () => ModalEventoHistoria.mostrarSiCorresponde(),
       () => ModalSabiduria.mostrarSiCorresponde()
     ]);
+  }
+
+  /**
+   * Presenta, con una ventana corta, el módulo que se abrió hoy (Refugio, Misiones o El Hogar).
+   * Uno por apertura, para no abrumar.
+   */
+  presentarModuloNuevo() {
+    const estado = estadoApp.datos;
+    const mod = presentacionPendiente(estado);
+    const modalContainer = document.getElementById('modal-container');
+    const modalContent = document.getElementById('modal-content');
+    if (!mod || !modalContainer || !modalContent) return false;
+
+    const marcar = async () => {
+      const vistos = estado.perfil.modulosPresentados || [];
+      if (!vistos.includes(mod.tab)) estado.perfil.modulosPresentados = [...vistos, mod.tab];
+      await estadoApp.guardar();
+    };
+
+    modalContent.innerHTML = `
+      <div class="modulo-nuevo-wrap">
+        <div class="modulo-nuevo-etiqueta">DÍA ${estado.perfil.diaSupervivencia || mod.dia} &bull; ZONA NUEVA</div>
+        <img src="${mod.icono}" alt="" class="pixel-icon icon-48 modulo-nuevo-icono">
+        <h2 class="modulo-nuevo-titulo">${mod.titulo}</h2>
+        <p class="modulo-nuevo-texto">${mod.texto}</p>
+        <div class="modal-actions modulo-nuevo-acciones">
+          <button id="btn-modulo-luego" class="btn-yermo-secondary">Más tarde</button>
+          <button id="btn-modulo-ir" class="btn-yermo-primary">${mod.accion}</button>
+        </div>
+      </div>
+    `;
+
+    modalContent.querySelector('#btn-modulo-ir').addEventListener('click', async () => {
+      await marcar();
+      modalContainer.classList.add('hidden');
+      this.cambiarTab(mod.tab);
+    });
+    modalContent.querySelector('#btn-modulo-luego').addEventListener('click', async () => {
+      await marcar();
+      modalContainer.classList.add('hidden');
+    });
+
+    modalContainer.classList.remove('hidden');
+    return true;
+  }
+
+  mostrarAviso(texto) {
+    const aviso = document.getElementById('aviso-breve');
+    if (!aviso) return;
+    aviso.textContent = texto;
+    aviso.classList.remove('hidden');
+    clearTimeout(this._avisoTimer);
+    this._avisoTimer = setTimeout(() => aviso.classList.add('hidden'), 3200);
   }
 
   revisarCambioDeDia() {
@@ -273,7 +328,19 @@ class App {
   }
 
   cambiarTab(nuevoTab) {
+    // Zonas que aún no se abren: avisar en vez de entrar
+    if (!moduloDisponible(estadoApp.datos, nuevoTab)) {
+      const nombres = { refugio: 'El Refugio', misiones: 'Las Misiones', hogar: 'El Hogar' };
+      this.mostrarAviso(`${nombres[nuevoTab] || 'Esta zona'} se abre el Día ${diaDeApertura(nuevoTab)}. Por hoy, enfócate en tus metas del Tablón.`);
+      return;
+    }
     this.tabActual = nuevoTab;
+    const perfil = estadoApp.datos.perfil;
+    if (moduloSinVisitar(estadoApp.datos, nuevoTab)) {
+      perfil.modulosVisitados = [...(perfil.modulosVisitados || []), nuevoTab];
+      document.querySelector(`.nav-tab-btn[data-tab="${nuevoTab}"]`)?.classList.remove('nav-nuevo');
+      estadoApp.guardar();
+    }
 
     // Actualizar botones inferiores
     document.querySelectorAll('.nav-tab-btn').forEach(btn => {
@@ -317,11 +384,33 @@ class App {
       btnRadio.classList.toggle('hidden', (estado.comunicacion?.fase || 0) < 1);
     }
 
+    // Refugio y Misiones se ven con candado antes de abrirse (se sabe que existen);
+    // El Hogar no aparece hasta que se enciende.
+    ['refugio', 'misiones'].forEach(tab => {
+      const btn = document.getElementById(`nav-btn-${tab}`);
+      if (!btn) return;
+      const abierto = moduloDisponible(estado, tab);
+      btn.classList.toggle('nav-bloqueado', !abierto);
+      btn.setAttribute('aria-disabled', abierto ? 'false' : 'true');
+      btn.title = abierto ? '' : `Se abre el Día ${diaDeApertura(tab)}`;
+    });
+
     const btnHogarTop = document.getElementById('btn-ir-hogar-top');
     const btnHogarNav = document.getElementById('nav-btn-hogar');
-    const mostrarHogar = !!estado.hogarDesbloqueado;
+    const mostrarHogar = moduloDisponible(estado, 'hogar');
     if (btnHogarTop) btnHogarTop.classList.toggle('hidden', !mostrarHogar);
     if (btnHogarNav) btnHogarNav.classList.toggle('hidden', !mostrarHogar);
+
+    // Zona recién abierta y aún sin visitar: su pestaña brilla
+    ['refugio', 'misiones', 'hogar'].forEach(tab => {
+      document.querySelector(`.nav-tab-btn[data-tab="${tab}"]`)?.classList.toggle('nav-nuevo', moduloSinVisitar(estado, tab));
+    });
+
+    // Si la pestaña actual dejó de estar disponible (p. ej. al restaurar un respaldo), volver al Tablón
+    if (!moduloDisponible(estado, this.tabActual)) {
+      this.cambiarTab('tablon');
+      return;
+    }
 
     // Renderizar vista actual activa
     if (this.vistas[this.tabActual]) {

@@ -4,6 +4,14 @@ Todos los cambios relevantes de la arquitectura y desarrollo de UPROTA quedan re
 
 ---
 
+## [3.9.1-apertura-paulatina] - 2026-12-19
+### Cambiado (pedido del Director tras probar en su celular)
+- **Módulos que se abren de a poco** (`js/core/desbloqueos.js`): Día 1 solo Tablón; Día 2 Refugio; Día 3 Misiones; Día 4 El Hogar (o antes si 3 recaídas seguidas lo encienden). Refugio y Misiones se ven con candado y, al tocarlos, avisan qué día se abren; El Hogar no aparece hasta encenderse. Cada zona nueva se presenta con una ventana corta (una por apertura) y su pestaña brilla hasta que la visitas. Las partidas que ya pasaron el Día 1 no reciben presentaciones atrasadas.
+- **Guía inicial en el celular:** la tarjeta se mide y se ubica donde quepa entera (abajo, arriba o fija al pie de la pantalla); antes quedaba debajo del borde y no se veía el botón "Siguiente". Botón más grande para el pulgar. El paso de navegación explica solo las zonas abiertas. Se corrigieron dos pasos que nunca aparecían (selectores `.app-bottom-nav` y `.recursos-strip`).
+- **Ventanas responsive:** alto con `dvh` y márgenes de seguridad del celular (muesca y barra de gestos); los botones para seguir del onboarding quedan fijos al pie de la ventana. La barra inferior respeta la barra de gestos y no deja huecos por pestañas ocultas.
+- **Íconos de cadenas rotos:** 5 rutas apuntaban a archivos inexistentes; corregidas también en partidas guardadas.
+- Caché `uprota-cache-v4.4`.
+
 ## [3.9.0-pulido-testeo-1] - 2026-12-19
 ### Corregido (revisión de código con Claude, pedida por el Director)
 - **Service Worker:** no se instalaba nunca porque `ASSETS` tenía una ruta repetida (`cache.addAll` falla entero). Faltaban `cuaderno_naufrago_textos.js` y `eventos_ruta_24h.js`, sin los cuales la app no arranca sin internet. Ahora usa *stale-while-revalidate*: abre al instante desde caché y baja la versión nueva para la siguiente apertura. Caché `uprota-cache-v4.3`.

@@ -157,17 +157,17 @@
       <section id="vista-hogar" class="vista-panel"></section>
     </main>
 
-    <!-- NAVEGACIÓN INFERIOR (3 TABS BASE + 2 DESBLOQUEABLES) -->
+    <!-- NAVEGACIÓN INFERIOR: Tablón desde el Día 1; Refugio, Misiones y El Hogar se abren de a poco (js/core/desbloqueos.js) -->
     <nav class="app-bottom-nav">
       <button class="nav-tab-btn active" data-tab="tablon">
         <img src="assets/sprites/ui/tab_tablon.png" alt="Tablón" class="pixel-icon icon-24">
         <span class="tab-label">Tablón</span>
       </button>
-      <button class="nav-tab-btn" data-tab="refugio">
+      <button id="nav-btn-refugio" class="nav-tab-btn" data-tab="refugio">
         <img src="assets/sprites/ui/tab_refugio.png" alt="Refugio" class="pixel-icon icon-24">
         <span class="tab-label">Refugio</span>
       </button>
-      <button class="nav-tab-btn" data-tab="misiones">
+      <button id="nav-btn-misiones" class="nav-tab-btn" data-tab="misiones">
         <img src="assets/sprites/ui/tab_misiones.png" alt="Misiones" class="pixel-icon icon-24">
         <span class="tab-label">Misiones</span>
       </button>
@@ -185,6 +185,9 @@
     <div id="modal-container" class="modal-overlay hidden">
       <div id="modal-content" class="modal-card"></div>
     </div>
+
+    <!-- AVISO BREVE (p. ej. "El Refugio se abre el Día 2") -->
+    <div id="aviso-breve" class="aviso-breve hidden" role="status" aria-live="polite"></div>
   </div>
 
   <!-- Entrada JavaScript ES Modules -->
