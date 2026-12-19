@@ -3,11 +3,10 @@
 Lista viva de trabajo pendiente acordado con el Director (David). Actualizada: 2026-12-19.
 
 ## Próximo proyecto grande
-- [ ] **Lector de los 10 libros de sabiduría.** Un apartado para leer cada libro completo, página por página, con el paisaje sonoro de fondo y guardando la página donde ibas.
-  - Usar solo traducciones al español de dominio público (p. ej. Biblia Reina-Valera 1909, Wikisource, Proyecto Gutenberg) y verificarlas libro por libro. Puede que el Hagakure o Los Cinco Anillos no tengan traducción libre.
-  - Descarga **opcional**: la persona elige si quiere bajar un libro para leerlo; la app base sigue ligera y no se infla su peso. Una vez bajado, se lee sin conexión.
-  - Primer paso: buscar con calma qué traducciones libres existen de cada uno de los 10 libros. Si alguno no tiene, el Director propone traducirlo nosotros mismos.
-  - Sacar los mensajes diarios de pasajes reales. Hoy hay de 3 a 7 frases por libro en `js/data/sabiduria_textos.js` y varias parecen paráfrasis presentadas como cita (p. ej. "Aforismo 283" de Nietzsche).
+- [x] **Lector de libros (fase 1).** Lector con descarga opcional por libro, página guardada, tamaño de letra y paisaje sonoro (`js/modulos/lector_libros.js`, textos en `libros/`). Listos: Biblia Reina-Valera 1909, Oráculo manual de Gracián y Cartas a Lucilio (traducción colaborativa de Wikisource, CC BY-SA, 63 cartas).
+- [ ] **Limpiar textos escaneados.** Marco Aurelio (Soliloquios, Díaz de Miranda 1785) y Epicteto (Enquiridión, traductor anónimo del Theatro moral, s. XVII) están en Wikisource pero sin revisar: el OCR mezcla notas al pie con el texto. Nietzsche (Humano, demasiado humano, La España Moderna, Madrid, hacia 1900, traductor sin confirmar) está en PDF escaneado de la UANL.
+- [ ] **Fase 2: traducir del inglés.** El Arte de la Guerra (Lionel Giles, 1910) y Tao Te Ching (James Legge, 1891), ambos de dominio público. Crédito: "Traducción de UPROTA a partir de…".
+- [ ] **Fase 3 y 4: traducir del japonés.** Los Cinco Anillos (1645) y, al final, una selección del Hagakure (1716).
 
 ## Historia y mecánicas
 - [ ] **Eventos semanales.** Existe `docs/diseno/UPROTA_Eventos_Semanales_Refugio.md`, pero en el código solo está el del Día 7 (Rincón Royido). Son los que llenan los huecos de la Cronología.

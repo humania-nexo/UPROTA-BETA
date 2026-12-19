@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v4.9';
+const CACHE_NAME = 'uprota-cache-v5.0';
 const ASSETS = [
   './',
   './index.html',
@@ -99,6 +99,8 @@ const ASSETS = [
   './js/modulos/vista_misiones.js',
   './js/modulos/vista_comunicacion.js',
   './js/modulos/vista_hogar.js',
+  './js/modulos/lector_libros.js',
+  './js/data/biblioteca_lectura.js',
   './js/modulos/modal_sabiduria.js',
   './js/modulos/modal_onboarding.js',
   './js/modulos/modal_info.js',
@@ -204,7 +206,8 @@ self.addEventListener('activate', (e) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((k) => {
-          if (k !== CACHE_NAME) return caches.delete(k);
+          // Los libros descargados viven en su propia caché y no se borran al actualizar la app
+          if (k !== CACHE_NAME && !k.startsWith('uprota-libros')) return caches.delete(k);
         })
       );
     })
@@ -223,6 +226,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Los libros completos se descargan solo si la persona quiere (los maneja el lector)
+  if (url.pathname.includes('/libros/')) return;
 
   e.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
