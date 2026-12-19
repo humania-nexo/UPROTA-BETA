@@ -2,6 +2,8 @@
 
 Versión del 19 de diciembre de 2026 · Director: Anigami Agadni (David)
 
+> Los documentos de diseño originales están archivados en `docs/archivo/` como referencia; donde digan otra cosa, manda esta Biblia.
+>
 > Copia en el repositorio de la Biblia viva (https://claude.ai/artifact/FNmp7Egbh6FMRrmA9JpuyP). Cuando cambie la Biblia viva, se actualiza esta copia.
 
 ## Propósito y principios

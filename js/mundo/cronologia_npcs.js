@@ -1,6 +1,6 @@
 /**
  * Motor de Cronología Maestra de NPCs y Arcos Narrativos (Escala Anual: Días 1 a 365+)
- * Basado en: docs/diseno/UPROTA_Cronologia_Arcos_NPCs.md
+ * Basado en: docs/archivo/diseno/UPROTA_Cronologia_Arcos_NPCs.md
  * Filosofía: El tiempo real como forjador de hábitos. Cero speedrun, acompañamiento diario.
  */
 import { MAX_LIBROS_ACTIVOS } from './sabiduria_diaria.js';
@@ -83,7 +83,7 @@ export class CronologiaEngine {
     }
 
     // 5b. Don Chui llega al refugio y entrega la Biblia (día según DIA_ENTREGA_BIBLIA)
-    // Texto: docs/diseno/UPROTA_Manuales_Don_Chui_Progresion.md §5 "El Cuarto Encuentro".
+    // Texto: docs/archivo/diseno/UPROTA_Manuales_Don_Chui_Progresion.md §5 "El Cuarto Encuentro".
     // Primer Objeto de Sabiduría Diaria: activa los mensajes diarios (botón "Amén").
     if (dia >= DIA_ENTREGA_BIBLIA && !estado.objetosSabiduriaInventario.includes(ID_BIBLIA)) {
       estado.objetosSabiduriaInventario.push(ID_BIBLIA);

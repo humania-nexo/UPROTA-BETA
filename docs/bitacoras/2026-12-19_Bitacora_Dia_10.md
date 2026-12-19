@@ -52,3 +52,7 @@
 
 ---
 *(Las siguientes deliberaciones y aportes de los integrantes del Clan se registrarán a continuación de este punto).*
+
+### 📍 [ENTRADA 05 - ARCHIVO DE LOS DOCUMENTOS DE DISEÑO VIEJOS (CLAUDIA)]
+- **Decisión del Director:** archivar los documentos de diseño viejos ahora que existe la Biblia.
+- **Ejecutado:** los documentos de UPROTA pasaron de `docs/diseno/` a `docs/archivo/diseno/`, con un README que aclara que manda la Biblia. El documento de Proiectio se quedó en `docs/diseno/`, porque es de otro proyecto. Se actualizaron las rutas en el código, en PENDIENTES y en el README.

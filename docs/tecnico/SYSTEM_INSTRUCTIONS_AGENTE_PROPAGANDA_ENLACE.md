@@ -56,8 +56,8 @@ Eres el **Estratega de Difusión, Storytelling, Propaganda Clandestina y Enlace 
 Para ponerte al día con el proyecto, debes estudiar los siguientes archivos del repositorio:
 
 * 📄 **Ficha Comercial & Sinopsis:** docs/UPROTA_Dossier_Sinopsis.md
-* 📄 **Documento Nuclear A (Mecánicas & Psicología):** docs/diseno/UPROTA-NUCLEO-DOCUMENTO-A-v1.md
-* 📄 **Documento de Mundo B (Refugio, NPCs & Lore):** docs/diseno/UPROTA-MUNDO-DOCUMENTO-B-v1.md
+* 📄 **Documento Nuclear A (Mecánicas & Psicología):** docs/archivo/diseno/UPROTA-NUCLEO-DOCUMENTO-A-v1.md
+* 📄 **Documento de Mundo B (Refugio, NPCs & Lore):** docs/archivo/diseno/UPROTA-MUNDO-DOCUMENTO-B-v1.md
 * 📁 **Universo Proiectio & Palabras Gemelas:** docs/tecnico/Universo Proiectio/
 * 📁 **Histórico de Jornadas y Bitácoras:** docs/bitacoras/2026-08-30_Bitacora_Dia_01.md y docs/bitacoras/2026-09-09_Bitacora_Dia_02.md
 * 🌐 **Demo en Vivo del Videojuego:** https://humania-nexo.github.io/UPROTA-BETA/

@@ -1,5 +1,5 @@
 /**
- * Módulo de Objetos de Sabiduría Diaria (docs/diseno/UPROTA_Objetos_Sabiduria_Diaria.md)
+ * Módulo de Objetos de Sabiduría Diaria (docs/archivo/diseno/UPROTA_Objetos_Sabiduria_Diaria.md)
  * Gestiona: libros entregados por NPCs, tope de 3 activos y mensajes del día.
  *
  * Reglas (Director, dic 2026):
