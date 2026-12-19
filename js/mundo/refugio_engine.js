@@ -6,6 +6,7 @@
 
 import { NIVELES_REFUGIO } from '../data/niveles_refugio.js';
 import { ProyectosEngine } from './proyectos_engine.js';
+import { LUCES_REFUGIO } from '../data/luces_refugio.js';
 
 export class RefugioMundoEngine {
   /**
@@ -114,7 +115,7 @@ const MUNDO_H = 176;
 
 /** Planos de cámara: x, y = esquina superior izquierda de lo que se ve; w x h en 16:9. */
 const PLANOS = [
-  { id: 'cerca', desdeNivel: 0, x: 96, y: 68, w: 128, h: 72 },
+  { id: 'cerca', desdeNivel: 0, x: 96, y: 62, w: 128, h: 72 },
   { id: 'patio', desdeNivel: 4, x: 64, y: 48, w: 192, h: 108 },
   { id: 'perimetro', desdeNivel: 8, x: 8, y: 5, w: 304, h: 171 }
 ];
@@ -127,9 +128,9 @@ const PLANOS = [
 const OBJETOS_DIORAMA = [
   { id: 'letrina', img: 'modulo_letrina_alacena.png', titulo: 'Alacena y letrina seca', x: 97, pie: 116, w: 24, h: 16, proyecto: 'proy_alacena_letrina', nivel: 2 },
   { id: 'filtro', img: 'modulo_filtro_agua.png', titulo: 'Filtro de agua con captación de lluvia', x: 204, pie: 118, w: 16, h: 16, proyecto: 'proy_filtro_agua', nivel: 3 },
-  { id: 'horno', img: 'modulo_horno_solar.png', titulo: 'Horno solar', x: 104, pie: 136, w: 20, h: 11, proyecto: 'proy_horno_solar', nivel: 4 },
-  { id: 'fogon', img: 'modulo_fogon_piedras.png', titulo: 'Fogón de piedras', x: 148, pie: 134, w: 24, h: 16, proyecto: 'proy_fogon', nivel: 1, fuego: true },
-  { id: 'mesa', img: 'modulo_mesa_taller.png', titulo: 'Mesa de trabajo', x: 184, pie: 137, w: 32, h: 20, proyecto: 'proy_mesa_trabajo', nivel: 1 },
+  { id: 'horno', img: 'modulo_horno_solar.png', titulo: 'Horno solar', x: 104, pie: 133, w: 20, h: 11, proyecto: 'proy_horno_solar', nivel: 4 },
+  { id: 'fogon', img: 'modulo_fogon_piedras.png', titulo: 'Fogón de piedras', x: 148, pie: 132, w: 24, h: 16, proyecto: 'proy_fogon', nivel: 1, fuego: true },
+  { id: 'mesa', img: 'modulo_mesa_taller.png', titulo: 'Mesa de trabajo', x: 184, pie: 134, w: 32, h: 20, proyecto: 'proy_mesa_trabajo', nivel: 1 },
   // Patio (se ven cuando la cámara se aleja). Aún sin receta propia: los trae el nivel.
   { id: 'gallinero', img: 'modulo_gallinero.png', titulo: 'Gallinero vertical', x: 70, pie: 128, w: 24, h: 32, nivel: 5, gallina: true },
   { id: 'huerto', img: 'modulo_huerto_cajones.png', titulo: 'Cajones de cultivo', x: 68, pie: 150, w: 32, h: 16, nivel: 5 },
@@ -164,17 +165,69 @@ export class DioramaEngine {
     return html;
   }
 
+  /** Punto de luz: % dentro del mundo. */
+  static luzEn(x, y) { return { x: x / MUNDO_W * 100, y: y / MUNDO_H * 100 }; }
+
+  /**
+   * Capas de ambiente según la hora real (idea del Director: si abres la app de noche,
+   * en el refugio es de noche). Detrás del refugio: cielo, estrellas, luna o sol, nubes, ave.
+   * Delante: penumbra con huecos de luz donde hay fuego o ventanas, brillo cálido, luciérnagas.
+   */
+  static capasAmbiente(fase, luces, plano) {
+    // Astros, nubes y ave se acomodan al plano de cámara, para que siempre caigan en el cielo visible.
+    const enX = f => this.pct(plano.x + plano.w * f, MUNDO_W);
+    const enY = dy => this.pct(plano.y + dy, MUNDO_H);
+    const c = 'assets/sprites/refugio/cielo/';
+    const detras = [`<img src="${c}cielo_${fase.id}.png" alt="" class="diorama-cielo">`];
+    if (fase.id === 'noche') {
+      detras.push(`<img src="${c}estrellas_a.png" alt="" class="diorama-cielo diorama-estrellas">`);
+      detras.push(`<img src="${c}estrellas_b.png" alt="" class="diorama-cielo diorama-estrellas diorama-estrellas-b">`);
+      detras.push(`<img src="${c}luna.png" alt="Luna" class="diorama-astro" style="left:${enX(0.8)};top:${enY(3)};width:${this.pct(8, MUNDO_W)};">`);
+    } else {
+      const sol = { amanecer: [0.16, 9], mediodia: [0.74, 2], crepusculo: [0.84, 9] }[fase.id];
+      detras.push(`<img src="${c}sol.png" alt="Sol" class="diorama-astro diorama-sol" style="left:${enX(sol[0])};top:${enY(sol[1])};width:${this.pct(10, MUNDO_W)};">`);
+      detras.push(`<img src="${c}nube.png" alt="" class="diorama-nube" style="top:${enY(1)};width:${this.pct(24, MUNDO_W)};">`);
+      detras.push(`<img src="${c}nube.png" alt="" class="diorama-nube diorama-nube-b" style="top:${enY(7)};width:${this.pct(18, MUNDO_W)};">`);
+      detras.push(`<div class="diorama-ave" style="top:${enY(5)};width:${this.pct(5, MUNDO_W)};"></div>`);
+    }
+
+    const delante = [];
+    const oscuridad = { noche: 0.62, crepusculo: 0.28 }[fase.id] || 0;
+    if (oscuridad) {
+      const huecos = luces.map(l => `radial-gradient(ellipse ${l.r * 1.0}% ${l.r * 1.8}% at ${l.x.toFixed(2)}% ${l.y.toFixed(2)}%, transparent 35%, #000 100%)`);
+      const mascara = huecos.length ? `-webkit-mask-image:${huecos.join(',')};mask-image:${huecos.join(',')};` : '';
+      delante.push(`<div class="diorama-penumbra" style="background:rgba(4,6,22,${oscuridad});${mascara}"></div>`);
+      luces.forEach(l => delante.push(`<div class="diorama-brillo${l.fuego ? ' diorama-brillo-fuego' : ''}" style="left:${(l.x - l.r).toFixed(2)}%;top:${(l.y - l.r * 1.8).toFixed(2)}%;width:${(l.r * 2).toFixed(2)}%;height:${(l.r * 3.6).toFixed(2)}%;"></div>`));
+    }
+    if (fase.id === 'amanecer') delante.push('<div class="diorama-tinte" style="background:rgba(255,150,80,0.10)"></div>');
+    if (fase.id === 'crepusculo') delante.push('<div class="diorama-tinte" style="background:rgba(255,110,50,0.12)"></div>');
+    if (fase.id === 'noche' || fase.id === 'crepusculo') {
+      for (let i = 0; i < 6; i++) delante.push(`<div class="diorama-luciernaga diorama-luciernaga-${i}"></div>`);
+    }
+    return { detras: detras.join(''), delante: delante.join('') };
+  }
+
   static render(estado) {
     const nivel = Math.min(10, Math.max(0, estado.nivelRefugio || 0));
     const plano = this.planoPara(nivel);
     const fase = DioramaEngine.obtenerFaseHoraria();
     const radioActiva = estado.comunicacion?.fase >= 1;
 
-    const objetos = OBJETOS_DIORAMA.filter(o => this.objetoVisible(o, estado, nivel)).map(o => this.sprite(o, estado)).join('');
+    const visibles = OBJETOS_DIORAMA.filter(o => this.objetoVisible(o, estado, nivel));
+    const objetos = visibles.map(o => this.sprite(o, estado)).join('');
     // La antena aparece solo cuando la radio existe en la historia.
     const antena = radioActiva
       ? this.sprite({ id: 'antena', img: 'modulo_antena_mutil.png', titulo: 'Antena de radio (104.5 MHz)', x: 172, pie: 80, w: 16, h: 32 }, estado)
       : '';
+
+    // Humo del fogón: tres motas que suben y se desvanecen.
+    const fogon = visibles.find(o => o.fuego);
+    const humo = fogon ? [0, 1, 2].map(i => `<div class="diorama-humo diorama-humo-${i}" style="left:${this.pct(fogon.x + 11, MUNDO_W)};top:${this.pct(fogon.pie - fogon.h - 8, MUNDO_H)};width:${this.pct(2, MUNDO_W)};"></div>`).join('') : '';
+
+    // Luces: fogón (si está) y ventanas encendidas de la escena.
+    const luces = (LUCES_REFUGIO[nivel] || []).map(([x, y]) => ({ ...this.luzEn(x, y), r: 4 }));
+    if (fogon) luces.push({ ...this.luzEn(fogon.x + 12, fogon.pie - 9), r: 7, fuego: true });
+    const ambiente = this.capasAmbiente(fase, luces, plano);
 
     // El mundo se agranda y se corre para que solo se vea el plano elegido.
     const estiloMundo = `width:${(MUNDO_W / plano.w * 100).toFixed(3)}%;left:${(-plano.x / plano.w * 100).toFixed(3)}%;top:${(-plano.y / plano.h * 100).toFixed(3)}%;`;
@@ -186,9 +239,12 @@ export class DioramaEngine {
           <span>${fase.etiqueta}</span>
         </div>
         <div class="diorama-mundo" style="${estiloMundo}">
+          ${ambiente.detras}
           <img src="assets/sprites/refugio/mundo/mundo_lvl${nivel}.png" alt="Refugio nivel ${nivel}" class="diorama-mundo-fondo">
           ${antena}
           ${objetos}
+          ${humo}
+          ${ambiente.delante}
         </div>
       </div>
     `;

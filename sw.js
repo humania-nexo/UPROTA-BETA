@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v6.2';
+const CACHE_NAME = 'uprota-cache-v6.3';
 const ASSETS = [
   './',
   './index.html',
@@ -84,6 +84,7 @@ const ASSETS = [
   './js/core/db.js',
   './js/core/estado.js',
   './js/core/version.js',
+  './js/data/luces_refugio.js',
   './js/core/audio_procedural.js',
   './js/core/emojis_engine.js',
   './js/core/pilares_engine.js',
@@ -130,6 +131,17 @@ const ASSETS = [
   './assets/sprites/fondos/bg_chapa_oxidada.png',
   './assets/sprites/fondos/bg_madera_tablas.png',
   './assets/sprites/fondos/bg_noche_estrellada.png',
+  './assets/sprites/refugio/cielo/cielo_noche.png',
+  './assets/sprites/refugio/cielo/cielo_amanecer.png',
+  './assets/sprites/refugio/cielo/cielo_mediodia.png',
+  './assets/sprites/refugio/cielo/cielo_crepusculo.png',
+  './assets/sprites/refugio/cielo/estrellas_a.png',
+  './assets/sprites/refugio/cielo/estrellas_b.png',
+  './assets/sprites/refugio/cielo/luna.png',
+  './assets/sprites/refugio/cielo/sol.png',
+  './assets/sprites/refugio/cielo/nube.png',
+  './assets/sprites/refugio/cielo/ave_1.png',
+  './assets/sprites/refugio/cielo/ave_2.png',
   './assets/sprites/refugio/mundo/mundo_lvl0.png',
   './assets/sprites/refugio/mundo/mundo_lvl1.png',
   './assets/sprites/refugio/mundo/mundo_lvl2.png',
