@@ -211,7 +211,7 @@ export class VistaRefugio {
       <li style="display: flex; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border-subtle); align-items: flex-start;">
         <span style="font-size: 0.95rem; line-height: 1.25;">${i.conseguido ? '✅' : '⬜'}</span>
         <span style="flex: 1;">
-          <span style="color: ${i.conseguido ? 'var(--text-muted)' : 'var(--text-primary)'};">${i.tipo === 'herramienta' ? `${i.icono} ` : ''}${i.nombre}</span>
+          <span style="color: ${i.conseguido ? 'var(--text-muted)' : 'var(--text-primary)'}; display: inline-flex; align-items: center; gap: 6px;">${i.img ? `<img src="${i.img}" alt="" class="pixel-icon icon-20" style="image-rendering: pixelated;">` : ''}${i.nombre}</span>
           ${i.conseguido ? '' : `<span style="display: block; font-size: 0.74rem; color: var(--text-muted);">${i.tipo === 'pieza' || i.tipo === 'herramienta' ? 'Dónde buscar: ' : ''}${i.dondeBuscar}</span>`}
         </span>
       </li>`;
@@ -256,7 +256,7 @@ export class VistaRefugio {
         <ul style="list-style: none; padding: 0; margin: 4px 0 0 0; font-size: 0.84rem;">
           ${herramientas.map(h => `
             <li style="padding: 5px 0; border-bottom: 1px dashed var(--border-subtle);">
-              <span style="color: var(--text-primary);">${h.icono} ${h.nombre}</span>
+              <span style="color: var(--text-primary); display: inline-flex; align-items: center; gap: 6px;">${h.img ? `<img src="${h.img}" alt="" class="pixel-icon icon-20" style="image-rendering: pixelated;">` : h.icono} ${h.nombre}</span>
               <span style="display: block; font-size: 0.74rem; color: var(--text-muted);">${h.desc}</span>
             </li>`).join('')}
         </ul>

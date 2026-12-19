@@ -60,12 +60,13 @@ export class ProyectosEngine {
     if (!proyecto) return [];
     const extras = [];
     const NOMBRES = { tablas: 'Tablas', clavos: 'Clavos', provisiones: 'Provisiones', aguaLitros: 'Litros de agua' };
+    const IMG = { tablas: 'recurso_tablas', clavos: 'recurso_clavos', provisiones: 'recurso_provisiones', aguaLitros: 'recurso_agua' };
     Object.entries(proyecto.recursos || {}).forEach(([k, n]) => {
       const tengo = datos.recursos?.[k] || 0;
-      extras.push({ id: `rec_${k}`, tipo: 'recurso', nombre: `${n} ${NOMBRES[k] || k}`, conseguido: tengo >= n, dondeBuscar: `tienes ${tengo}`, lugares: [] });
+      extras.push({ id: `rec_${k}`, tipo: 'recurso', img: `assets/sprites/recursos/${IMG[k]}.png`, nombre: `${NOMBRES[k] || k} ×${n}`, conseguido: tengo >= n, dondeBuscar: `tienes ${tengo}`, lugares: [] });
     });
     if (proyecto.requiereMesa) {
-      extras.push({ id: 'mesa', tipo: 'mesa', nombre: `${MESA_TRABAJO.icono} ${MESA_TRABAJO.nombre}`, conseguido: this.tieneMesa(datos), dondeBuscar: 'constrúyela primero', lugares: [] });
+      extras.push({ id: 'mesa', tipo: 'mesa', img: 'assets/sprites/emojis/habitos/emoji_caja_herramientas.png', nombre: MESA_TRABAJO.nombre, conseguido: this.tieneMesa(datos), dondeBuscar: 'constrúyela primero', lugares: [] });
     }
     return [...extras, ...[...proyecto.piezas, ...proyecto.herramientas].map(id => {
       const info = this.infoItem(id);
