@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v6.1';
+const CACHE_NAME = 'uprota-cache-v6.2';
 const ASSETS = [
   './',
   './index.html',
@@ -130,6 +130,20 @@ const ASSETS = [
   './assets/sprites/fondos/bg_chapa_oxidada.png',
   './assets/sprites/fondos/bg_madera_tablas.png',
   './assets/sprites/fondos/bg_noche_estrellada.png',
+  './assets/sprites/refugio/mundo/mundo_lvl0.png',
+  './assets/sprites/refugio/mundo/mundo_lvl1.png',
+  './assets/sprites/refugio/mundo/mundo_lvl2.png',
+  './assets/sprites/refugio/mundo/mundo_lvl3.png',
+  './assets/sprites/refugio/mundo/mundo_lvl4.png',
+  './assets/sprites/refugio/mundo/mundo_lvl5.png',
+  './assets/sprites/refugio/mundo/mundo_lvl6.png',
+  './assets/sprites/refugio/mundo/mundo_lvl7.png',
+  './assets/sprites/refugio/mundo/mundo_lvl8.png',
+  './assets/sprites/refugio/mundo/mundo_lvl9.png',
+  './assets/sprites/refugio/mundo/mundo_lvl10.png',
+  './assets/sprites/refugio/modulo_letrina_alacena.png',
+  './assets/sprites/refugio/modulo_filtro_agua.png',
+  './assets/sprites/refugio/modulo_horno_solar.png',
   './assets/sprites/refugio/refugio_lvl0_punto_cero.png',
   './assets/sprites/refugio/refugio_lvl1_cajones.png',
   './assets/sprites/refugio/refugio_lvl2_techo.png',
