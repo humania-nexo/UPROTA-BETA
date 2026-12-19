@@ -10,7 +10,9 @@ export const LIBROS_LECTURA = {
   obj_cartas_lucilio_seneca: { archivo: 'libros/obj_cartas_lucilio_seneca.json', pesoMB: 0.3 },
   obj_arte_guerra_sun_tzu: { archivo: 'libros/obj_arte_guerra_sun_tzu.json', pesoMB: 0.06 },
   obj_tao_te_ching: { archivo: 'libros/obj_tao_te_ching.json', pesoMB: 0.06 },
-  obj_dhammapada: { archivo: 'libros/obj_dhammapada.json', pesoMB: 0.07 }
+  obj_dhammapada: { archivo: 'libros/obj_dhammapada.json', pesoMB: 0.07 },
+  obj_humano_demasiado_humano: { archivo: 'libros/obj_humano_demasiado_humano.json', pesoMB: 0.56 },
+  obj_cinco_anillos_musashi: { archivo: 'libros/obj_cinco_anillos_musashi.json', pesoMB: 0.1 }
 };
 
 /** Créditos que se muestran antes de descargar (el archivo trae los mismos). */
@@ -63,5 +65,19 @@ export const CREDITOS_LECTURA = {
     edicion: 'The Dhammapada, Sacred Books of the East, vol. 10, Oxford, 1881',
     fuente: 'Wikisource en inglés',
     licencia: 'Obra original y versión inglesa: dominio público. Traducción al español: CC BY-SA 4.0 (puedes copiarla y compartirla citando a UPROTA)'
+  },
+  obj_humano_demasiado_humano: {
+    autor: 'Federico Nietzsche',
+    traductor: 'Traductor no indicado en la edición (créditos a quien corresponda)',
+    edicion: 'La España Moderna, Madrid (hacia 1900). Escaneo antiguo con limpieza automática: puede tener erratas',
+    fuente: 'Colección digital de la UANL',
+    licencia: 'Dominio público'
+  },
+  obj_cinco_anillos_musashi: {
+    autor: 'Miyamoto Musashi',
+    traductor: 'Traducción de Elejandría (créditos a quien corresponda), a partir de la versión inglesa difundida por Feedbooks',
+    edicion: 'Escrito en 1645. Edición digital de Elejandría (2022)',
+    fuente: 'Elejandría',
+    licencia: 'Obra original de 1645: dominio público. Traducción al español publicada por Elejandría como obra de dominio público. Si alguien con derechos sobre esta traducción lo pide, la retiramos.'
   }
 };
