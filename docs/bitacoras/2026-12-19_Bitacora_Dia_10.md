@@ -108,3 +108,13 @@
   - La antena solo aparece cuando la radio existe en la historia.
   - Los scripts que generan estos gráficos quedan en `tools/graficos/`, para que cualquiera pueda rehacerlos.
 - **Pendiente:** las escenas 5 a 10 todavía traen objetos dibujados de antes. Se limpian cuando lleguemos a esos niveles, junto con las defensas del perímetro (zanja, alambrado, latas, luces, torre vigía).
+
+### 📍 [ENTRADA 11 - EL REFUGIO CON VIDA: CIELO, LUZ Y ANIMALITOS (CLAUDIA)]
+- **Idea del Director (retomada):** «si abres la aplicación de noche, en el refugio va a ser de noche». Pidió que pase una luciérnaga de noche o un ave de día, y darle más detalle al refugio. Los iconos se quedan como están.
+- **Ejecutado por Claudia:**
+  - El cielo de las escenas ahora es transparente y detrás va un cielo propio para cada hora real: noche, amanecer, mediodía y atardecer (`assets/sprites/refugio/cielo/`).
+  - De noche hay estrellas que titilan y luna. Lo demás queda en penumbra, salvo la luz cálida del fogón, que parpadea como brasa, y la de las ventanas encendidas. También vuelan luciérnagas.
+  - De día, sol, nubes que cruzan despacio y un ave que pasa aleteando. El humo del fogón sube.
+  - Se reemplazaron los filtros de color que teñían todo, que es la razón de que de noche se viera azul raro.
+  - Si el celular pide reducir movimiento, las animaciones se detienen.
+  - Scripts: `tools/graficos/cielos_refugio.py`; las ventanas se detectan solas en `generar_mundo_refugio.py`.
