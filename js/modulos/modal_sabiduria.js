@@ -7,6 +7,7 @@ import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
 import { estadoApp } from '../core/estado.js';
 import { CadenasEngine } from '../core/cadenas_engine.js';
 import { fechaLocal } from '../core/fecha.js';
+import { registrarHistorial, fechaMenos } from '../core/sendas_engine.js';
 import { ModulosEngine } from '../mundo/modulos_desbloqueo.js';
 
 export class ModalSabiduria {
@@ -365,7 +366,8 @@ export class ModalBitacoraMatutina {
     // Respuestas temporales
     const respuestasSendas = {};
     sendas.forEach((s, idx) => {
-      respuestasSendas[idx] = false;
+      // Si ya la marcó en el Tablón ayer, viene marcada
+      respuestasSendas[idx] = !!s.cumplidaHoy;
     });
 
     const respuestasCadenas = {};
@@ -402,8 +404,7 @@ export class ModalBitacoraMatutina {
                     ${s.accionReal ? `<div style="font-size: 0.72rem; color: #fed7aa;">${s.accionReal}</div>` : ''}
                   </div>
                 </div>
-                <button type="button" class="btn-check-item btn-toggle-senda-bitacora" data-sidx="${idx}" style="width: 28px; height: 28px;">
-                </button>
+                <button type="button" class="btn-check-item btn-toggle-senda-bitacora ${respuestasSendas[idx] ? 'checked' : ''}" data-sidx="${idx}" style="width: 28px; height: 28px;">${respuestasSendas[idx] ? '<img src="assets/sprites/ui/ico_check_ok.png" alt="OK" class="pixel-icon icon-16">' : ''}</button>
               </div>
             `).join('')}
           </div>
@@ -491,15 +492,26 @@ export class ModalBitacoraMatutina {
     // Sellar Bitácora
     modalContent.querySelector('#btn-sellar-bitacora').addEventListener('click', async () => {
       // 1. Procesar Sendas
+      const ayer = fechaMenos(fechaLocal(), 1);
       sendas.forEach((s, idx) => {
         const cumplida = !!respuestasSendas[idx];
-        if (cumplida) {
+        const yaContada = !!s.cumplidaHoy; // marcada en el Tablón: ya sumó día y tabla
+        registrarHistorial(s, ayer, cumplida);
+        if (cumplida && yaContada) {
+          // Nada que sumar: ya se contó al marcarla
+        } else if (cumplida) {
           s.diasCumplidos = (s.diasCumplidos || 0) + 1;
           s.diasTotales = (s.diasTotales || 0) + 1;
           s.rachaActual = (s.rachaActual || 0) + 1;
           s.fallosSeguidos = 0;
           estadoApp.datos.recursos.tablas = (estadoApp.datos.recursos.tablas || 0) + 1;
         } else {
+          if (yaContada) {
+            // La marcó, pero al final no la hizo: deshacer lo sumado
+            s.diasCumplidos = Math.max(0, (s.diasCumplidos || 1) - 1);
+            s.diasTotales = Math.max(0, (s.diasTotales || 1) - 1);
+            estadoApp.datos.recursos.tablas = Math.max(0, (estadoApp.datos.recursos.tablas || 1) - 1);
+          }
           s.diasFallados = (s.diasFallados || 0) + 1;
           s.diasTotales = (s.diasTotales || 0) + 1;
           s.rachaActual = 0;

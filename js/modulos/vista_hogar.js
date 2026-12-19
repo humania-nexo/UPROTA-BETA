@@ -9,7 +9,7 @@ import { OBJETOS_SABIDURIA } from '../data/sabiduria_textos.js';
 import { RELIQUIAS_BODEGA } from '../data/reliquias_bodega.js';
 import { SabiduriaDiariaEngine, MAX_LIBROS_ACTIVOS } from '../mundo/sabiduria_diaria.js';
 import { audioProcedural } from '../core/audio_procedural.js';
-import { estadoApp } from '../core/estado.js';
+import { estadoApp, RELIQUIAS_ACTIVAS } from '../core/estado.js';
 import { fechaLocal } from '../core/fecha.js';
 
 export class VistaHogar {
@@ -240,6 +240,7 @@ export class VistaHogar {
         </div>
       </div>
 
+      ${RELIQUIAS_ACTIVAS ? `
       <!-- SECCIÓN 4: LA BODEGA DEL CLAN (3 GRANDES RELIQUIAS DE LA TRILOGÍA SAPIENSIA) -->
       <div class="card-yermo" style="border-left: 3px solid var(--oro-torta); background: rgba(245, 158, 11, 0.07); padding: 14px; margin-bottom: 16px;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
@@ -298,6 +299,7 @@ export class VistaHogar {
         </div>
       </div>
 
+      ` : ''}
       <!-- SECCIÓN 5: LAS 4 CAPAS DE VALIDACIÓN HISTÓRICAS -->
       <div class="hogar-wrap">
         <!-- CAPA 1: VALIDACIÓN -->

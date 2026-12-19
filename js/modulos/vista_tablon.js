@@ -3,7 +3,8 @@
  */
 
 import { estadoApp } from '../core/estado.js';
-import { SendasEngine } from '../core/sendas_engine.js';
+import { SendasEngine, registrarHistorial, evaluarSendaTorta } from '../core/sendas_engine.js';
+import { fechaLocal } from '../core/fecha.js';
 import { CadenasEngine } from '../core/cadenas_engine.js';
 import { FarosEngine } from '../core/faros_engine.js';
 import { RefugioMundoEngine } from '../mundo/refugio_engine.js';
@@ -147,7 +148,7 @@ export class VistaTablon {
             <div class="senda-main-info" style="flex: 1;">
               <span class="senda-nombre">${s.nombreLore || s.nombre}</span>
               ${s.accionReal && s.nombreLore ? `<span style="font-size: 0.72rem; color: #fed7aa; display: block; margin-top: 1px;">⚙️ Real: ${s.accionReal}</span>` : ''}
-              <span class="senda-meta">+1 ${s.pilar.toUpperCase()} &bull; Racha: ${s.rachaActual || 0}d &bull; (${s.diasTotales || 0}/66d)</span>
+              <span class="senda-meta">${this.textoTorta(s)} &bull; Racha: ${s.rachaActual || 0}d &bull; (${s.diasTotales || 0}/66d)</span>
             </div>
             <button class="btn-check-item ${s.cumplidaHoy ? 'checked' : ''}" data-senda-idx="${index}">
               ${s.cumplidaHoy ? '<img src="assets/sprites/ui/ico_check_ok.png" alt="OK" class="pixel-icon icon-16">' : ''}
@@ -299,6 +300,15 @@ export class VistaTablon {
     `;
   }
 
+  /** Estado de la senda en la Torta: suma si se cumple el 70% de lo esperado en 21 días. */
+  textoTorta(s) {
+    const t = evaluarSendaTorta(s, fechaLocal());
+    const pilar = s.pilar.toUpperCase();
+    if (t.enGracia) return `+1 ${pilar} (arrancando)`;
+    if (t.suma) return `+1 ${pilar} &#10003;`;
+    return `${pilar} en camino ${t.cumplidos}/${Math.ceil(t.esperados * 0.7)}`;
+  }
+
   vincularEventos(estado) {
     // Check de Sendas (Suma/Resta 1 con seguridad)
     this.contenedor.querySelectorAll('[data-senda-idx]').forEach(btn => {
@@ -310,6 +320,7 @@ export class VistaTablon {
 
         const nuevoEstado = !senda.cumplidaHoy;
         senda.cumplidaHoy = nuevoEstado;
+        registrarHistorial(senda, fechaLocal(), nuevoEstado);
 
         if (nuevoEstado) {
           // Marcar (+1)
