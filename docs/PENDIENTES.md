@@ -9,7 +9,7 @@ Lista viva de trabajo pendiente acordado con el Director (David). Actualizada: 2
 - [x] **Nietzsche:** Humano, demasiado humano publicado en el lector (La España Moderna, UANL, "créditos a quien corresponda"), con limpieza automática del OCR y aviso de erratas (decidido por David). Pendiente: ir corrigiendo erratas que se reporten.
 - [ ] **Entrega por historia:** hoy solo la Biblia (día 60) y el Arte de la Guerra (día 290) tienen momento de entrega. Ver el borrador del modo historia.
 - [x] **Fase 2: traducir del inglés (hecha).** El Arte de la Guerra (Lionel Giles, 1910, sin sus comentarios), Tao Te Ching (James Legge, 1891) y Dhammapada (Max Müller, 1881, 423 versos). Crédito: "Traducción de UPROTA a partir de… Traducido por Claudia (inteligencia artificial del equipo de Sapiencia Clan)". Licencia de nuestras traducciones: CC BY-SA 4.0 (decidido por David).
-- [ ] **Fase 3:** Nietzsche y Los Cinco Anillos listos. Musashi usa la traducción de Elejandría (desde la versión inglesa de Harris 1974, difundida por Feedbooks), con crédito y aviso de retiro (decidido por David). Falta El apoyo mutuo (revisar edición Sempere o traducir del inglés).
+- [x] **Fase 3:** Nietzsche, Los Cinco Anillos y El apoyo mutuo listos (10 de 10). Musashi usa la traducción de Elejandría (desde la versión inglesa de Harris 1974, difundida por Feedbooks), con crédito y aviso de retiro (decidido por David). El apoyo mutuo: traducción de UPROTA desde la inglesa de 1902 (sin notas al pie ni apéndice).
 
 ## Historia y mecánicas
 - [ ] **Eventos semanales.** Existe `docs/diseno/UPROTA_Eventos_Semanales_Refugio.md`, pero en el código solo está el del Día 7 (Rincón Royido). Son los que llenan los huecos de la Cronología.
