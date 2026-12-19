@@ -56,3 +56,23 @@
 ### 📍 [ENTRADA 05 - ARCHIVO DE LOS DOCUMENTOS DE DISEÑO VIEJOS (CLAUDIA)]
 - **Decisión del Director:** archivar los documentos de diseño viejos ahora que existe la Biblia.
 - **Ejecutado:** los documentos de UPROTA pasaron de `docs/diseno/` a `docs/archivo/diseno/`, con un README que aclara que manda la Biblia. El documento de Proiectio se quedó en `docs/diseno/`, porque es de otro proyecto. Se actualizaron las rutas en el código, en PENDIENTES y en el README.
+
+### 📍 [ENTRADA 06 - MODO HISTORIA: EL CAMINO DEL REFUGIO, PLAN Y FASE 1 (CLAUDIA)]
+- **Directiva del Director:** el modo historia va ligado al avance del refugio, que es el crecimiento del Prota. Cada nivel trae tecnología real que se puede hacer (por ejemplo, un generador eólico con un tambo o un horno solar), con misiones para conseguir piezas específicas y un texto legible para aprender a construirla, que más adelante el Director podría grabar como nota de radio. Los libros van entre misiones y los eventos semanales crecen con el nivel. Los Verdes al principio parecen zombis.
+- **Propuesta de Claudia:** plan por nivel en https://claude.ai/artifact/NyU2a9idsZSjb6VFZuuhWH
+- **Decisiones del Director sobre el plan:**
+  - Sí al día mínimo por nivel.
+  - Cada tecnología pide varias piezas en una lista; juntarlas toma 2 o 3 salidas, y se busca con intención.
+  - Sin armas contra los Verdes: fuerzan la pared y se llevan agua, hasta que la persona les deja agua afuera.
+  - La carga se gana con misiones.
+  - Hacen falta herramientas (martillo, serrucho, alicate…).
+  - Mesa de trabajo con recetas tipo Minecraft: «para construir esto necesitas 10 clavos, martillo…». Primero de madera y, más adelante, mejorada.
+  - A futuro, un avatar que muestre lo que lleva.
+- **Ejecutado (fase 1):**
+  - Recetas con recursos, piezas (se gastan) y herramientas (se quedan).
+  - La Mesa de trabajo como primera obra.
+  - Proyectos para los niveles 1 a 4: fogón, alacena con letrina seca, filtro de agua con captación de lluvia y horno solar. Cada uno con su ficha de construcción, sus notas de seguridad para la vida real y su guion de radio.
+  - Día mínimo por nivel.
+  - Búsqueda de piezas en las misiones, con pista de qué hay en cada lugar.
+  - Cuaderno de Taller con las herramientas conseguidas.
+  - La carga ya no cambia con el nivel.

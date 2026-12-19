@@ -28,3 +28,12 @@ Hecho: marcar en el momento, día desde las 4 AM, bitácora "¿se te olvidó alg
 - [ ] Escapar el HTML de los nombres que escribe la persona (sendas, cadenas): un `<` rompe la vista.
 - [ ] Quitar o esconder `window.UPROTA_TEST` en la versión publicada.
 - [ ] Unificar el día de la Biblia en `docs/archivo/diseno/UPROTA_Cronologia_Arcos_NPCs.md`: dice 180 y el código usa 60 por decisión del Director.
+
+## Modo historia (plan: https://claude.ai/artifact/NyU2a9idsZSjb6VFZuuhWH)
+- [x] Fase 1: recetas con piezas y herramientas, Mesa de trabajo, proyectos de los niveles 1 a 4, día mínimo por nivel y búsqueda de piezas en misiones.
+- [ ] Fase 2: motor de eventos semanales por nivel.
+- [ ] Fase 3: entrega de los libros entre misiones.
+- [ ] Fase 4: niveles 5 a 7 (energía, taller, aerogenerador de tambo, primeras incursiones de los Verdes). Mejora de la Mesa de trabajo.
+- [ ] Fase 5: niveles 8 a 10 y carga por misiones (mochila, bicicleta, remolque).
+- [ ] Fase 6: despedida del día 365.
+

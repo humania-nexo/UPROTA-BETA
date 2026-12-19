@@ -111,6 +111,8 @@ Romper el equilibrio nunca quita lo ganado: solo se pierde el bono mientras dure
 - Al inicio caben 4 sendas y 2 cadenas, para no saturar a quien empieza.
 - Las Misiones permiten una salida al día. Al día siguiente el Prota vuelve con el informe y el botín.
 - El agua baja con el tiempo. Los avisos son amables e invitan también a la persona real a tomar agua.
+- **Proyectos y Mesa de trabajo (modo historia, fase 1):** cada nivel del refugio pide, además de recursos, un proyecto de tecnología real y un día mínimo (nivel 1 desde el día 8, nivel 2 desde el 25, nivel 3 desde el 60, nivel 4 desde el 100, y así hasta el nivel 10 desde el día 340). Cada proyecto es una receta, al estilo de los juegos de construir: recursos, piezas (se gastan) y herramientas (se quedan). La primera obra es la Mesa de trabajo de madera, que piden los proyectos desde la alacena. Las piezas se buscan con intención en las misiones de siempre y juntarlas toma varias salidas. Hoy existen el fogón, la mesa, la alacena con letrina, el filtro de agua y el horno solar, cada uno con su ficha y su guion de radio. Plan completo: [Modo historia: el camino del refugio](https://claude.ai/artifact/NyU2a9idsZSjb6VFZuuhWH).
+- **La carga la da la historia**, no el nivel del refugio.
 
 ### Tipos de misión
 
@@ -286,3 +288,4 @@ Propuesta para las fases de los Fitolantros: usar la Cronología como guía y re
 | --- | --- |
 | 19 dic 2026 | Primera versión de la Biblia: reúne los documentos de diseño, las decisiones de David y lo que hoy hace el código. |
 | 19 dic 2026 | Revisión completa de los documentos de diseño: se suman los tipos de misión, el transporte, los eventos semanales, los Tomos de Don Chui, la comunicación y el puente informativo. |
+| 19 dic 2026 | Modo historia, fase 1: proyectos por nivel con receta, Mesa de trabajo, día mínimo por nivel y búsqueda de piezas y herramientas en las misiones. |

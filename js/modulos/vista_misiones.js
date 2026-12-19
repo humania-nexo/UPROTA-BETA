@@ -5,6 +5,7 @@
 import { estadoApp } from '../core/estado.js';
 import { ModalInfo } from './modal_info.js';
 import { fechaLocal } from '../core/fecha.js';
+import { ProyectosEngine } from '../mundo/proyectos_engine.js';
 
 export class VistaMisiones {
   constructor(contenedor) {
@@ -85,6 +86,7 @@ export class VistaMisiones {
             <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.4;">
               Rebusca en cajones, alacenas y armarios abandonados. Suele traer algo de comida y a veces objetos de trueque (café, cables, sal), con riesgo de raspaduras.
             </p>
+${this.pistaProyecto(estado, 'tipo_a')}
             <button class="btn-yermo-primary btn-despachar-mision" style="width: 100%; padding: 8px;" data-mision-tipo="tipo_a" data-mision-destino="Casas del Sector Norte">
               Despachar Expedición (Resultado Mañana)
             </button>
@@ -102,6 +104,7 @@ export class VistaMisiones {
             <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.4;">
               Desarmar maderas y tarimas viejas en el arroyo seco. Trae 3 tablas seguras y leña para el fogón del refugio.
             </p>
+${this.pistaProyecto(estado, 'tipo_b_madera')}
             <button class="btn-yermo-secondary btn-despachar-mision" style="width: 100%; padding: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;" data-mision-tipo="tipo_b_madera" data-mision-destino="Bosquecito tras el cerro">
               <img src="assets/sprites/recursos/recurso_tablas.png" alt="Tablas" class="pixel-icon icon-16">
               <span>Recolectar Madera (Resultado Mañana)</span>
@@ -120,6 +123,7 @@ export class VistaMisiones {
             <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.4;">
               Caminar con garrafones y cubetas hacia el cauce bajo del arroyo. Trae 8L de agua (requiere filtrado y hervor).
             </p>
+${this.pistaProyecto(estado, 'tipo_b_agua')}
             <button class="btn-yermo-secondary btn-despachar-mision" style="width: 100%; padding: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;" data-mision-tipo="tipo_b_agua" data-mision-destino="Riachuelo cercano">
               <img src="assets/sprites/recursos/recurso_agua.png" alt="Agua" class="pixel-icon icon-16">
               <span>Acarrear Agua (Resultado Mañana)</span>
@@ -130,6 +134,16 @@ export class VistaMisiones {
     `;
 
     this.vincularEventos(estado);
+  }
+
+  /** Con un proyecto en marcha, cada misión dice qué piezas o herramientas podrían estar ahí. */
+  pistaProyecto(estado, tipo) {
+    const buscables = ProyectosEngine.buscablesEn(estado, tipo);
+    if (buscables.length === 0) return '';
+    return `
+      <div style="font-size: 0.8rem; color: #fcd34d; background: rgba(217, 119, 6, 0.1); border-radius: var(--radius-sm); padding: 6px 8px; margin-bottom: 8px; line-height: 1.4;">
+        🔎 Para tu proyecto, aquí podrías encontrar: ${buscables.map(b => b.nombre).join(', ')}.
+      </div>`;
   }
 
   vincularEventos(estado) {
@@ -235,6 +249,11 @@ export class VistaMisiones {
         if (informe.recursosGanados.clavos) estadoApp.datos.recursos.clavos += informe.recursosGanados.clavos;
         if (informe.recursosGanados.aguaLitros) estadoApp.datos.recursos.aguaLitros += informe.recursosGanados.aguaLitros;
         if (informe.recursosGanados.provisiones) estadoApp.datos.recursos.provisiones += informe.recursosGanados.provisiones;
+      }
+
+      // Piezas y herramientas del proyecto del refugio
+      if (informe.hallazgosProyecto) {
+        ProyectosEngine.depositarHallazgos(estadoApp.datos, informe.hallazgosProyecto);
       }
 
       // Depositar ítems en bolsa si caben
