@@ -2,6 +2,7 @@
  * Motor de Sendas y Cimientos (Documento A - Secciones 3, 3.1, 4)
  * Gobierna: Asignación de 1 pilar absoluto, Piso 1-1-1-8, Forjado a 66 días y Barra de Integridad.
  */
+import { fechaLocal } from './fecha.js';
 
 export class SendasEngine {
   /**
@@ -74,7 +75,7 @@ export class SendasEngine {
       id: `cimiento_${sendaForjada.id}`,
       nombre: sendaForjada.nombre,
       pilar: sendaForjada.pilar,
-      fechaForjado: new Date().toISOString().split('T')[0],
+      fechaForjado: fechaLocal(),
       integridad: 100, // 0 a 100%
       diasSinPracticar: 0,
       requiereMantenimientoSemanal: 2 // 2x/semana

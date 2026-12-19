@@ -100,7 +100,7 @@
 }
 
 .tour-tooltip-step {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-family: var(--font-mono);
   color: var(--text-muted);
   background: rgba(0, 0, 0, 0.4);
@@ -232,7 +232,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   color: var(--text-muted);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   padding: 2px 7px;
   border-radius: 4px;
   cursor: pointer;
@@ -417,7 +417,7 @@
 .uprota-version-tag {
   margin-top: 24px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   letter-spacing: 0.08em;
 }

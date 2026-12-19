@@ -4,6 +4,17 @@ Todos los cambios relevantes de la arquitectura y desarrollo de UPROTA quedan re
 
 ---
 
+## [3.9.0-pulido-testeo-1] - 2026-12-19
+### Corregido (revisión de código con Claude, pedida por el Director)
+- **Service Worker:** no se instalaba nunca porque `ASSETS` tenía una ruta repetida (`cache.addAll` falla entero). Faltaban `cuaderno_naufrago_textos.js` y `eventos_ruta_24h.js`, sin los cuales la app no arranca sin internet. Ahora usa *stale-while-revalidate*: abre al instante desde caché y baja la versión nueva para la siguiente apertura. Caché `uprota-cache-v4.3`.
+- **Fechas en hora local** (`js/core/fecha.js`): antes se usaba UTC y en América el día cambiaba por la tarde.
+- **Día de Supervivencia por días reales:** suma los días de calendario transcurridos, no las aperturas. El cambio de día también se revisa al volver a la app o cada minuto si queda abierta.
+- **Ventanas de apertura en fila** (`js/modulos/cola_modales.js`): onboarding → bitácora → informe de expedición → visitas de NPC → lecturas del día. Antes se abrían a la vez y se pisaban.
+- **Visitas de NPC visibles:** los eventos de `CronologiaEngine` se guardan en `eventosPendientes` y se muestran (antes se descartaban).
+- **Libros de Sabiduría:** solo aparecen los entregados en la historia; tope de 3 equipados (1 o 2 también es válido); una lectura por libro y por día, una a la vez, con su botón propio ("Amén" en la Biblia) y X para saltar. Ids corregidos (`obj_biblia`, `obj_arte_guerra_sun_tzu`); los libros equipados sin haberse entregado se desequipan al migrar.
+- **Sonido:** botón de silencio general en la cabecera que se guarda; el paisaje activo se ve en el botón Calma; el audio se pausa al minimizar la app; el apagado es inmediato aunque el paisaje esté entrando.
+- **Accesibilidad:** zoom con pellizco permitido (meta viewport), texto base 17px y ningún texto menor a 0.72rem; la cabecera se acomoda en dos filas si no cabe.
+
 ## [3.8.0-reliquias-bodega-clan] - 2026-09-20
 ### Añadido por Nexo (Ingeniero Principal) & Clan SAPIENSIA
 - **La Bodega del Clan (Reliquias de la Trilogía):** Interconexión transmedia de *Los Textos del Poeta* (`reliquia_poeta`), *VELA* (`reliquia_dharma`) y *EUTHANASYS* (`reliquia_euthanasys`).

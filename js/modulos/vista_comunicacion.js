@@ -65,7 +65,7 @@ export class VistaComunicacion {
                 <div style="font-family: var(--font-mono); color: var(--oro-torta-glow); font-size: 1.05rem; font-weight: bold; display: flex; align-items: center; gap: 6px;">
                   104.5 MHz YERMO LIBRE
                 </div>
-                <div style="font-size: 0.7rem; color: #a8a29e;">Sierra-Uno / Estación del Risco</div>
+                <div style="font-size: 0.72rem; color: #a8a29e;">Sierra-Uno / Estación del Risco</div>
               </div>
             </div>
             <span style="font-size: 0.72rem; color: #4ade80; font-weight: bold; display: flex; align-items: center; gap: 4px;">

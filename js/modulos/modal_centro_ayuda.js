@@ -45,7 +45,7 @@ export class ModalCentroAyuda {
           <span style="font-size: 1.3rem;">ℹ️</span>
           <div>
             <h3 style="color: var(--text-primary); font-size: 1.05rem; margin: 0;">Centro de Información & Ayuda</h3>
-            <span style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--oro-torta);">UPROTA v3.8 &bull; Build 2026.09.20</span>
+            <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--oro-torta);">UPROTA v3.8 &bull; Build 2026.09.20</span>
           </div>
         </div>
 
@@ -495,7 +495,7 @@ export class ModalCentroAyuda {
                 <span style="font-size: 1.2rem;">⏱️</span>
                 <h4 style="color: #d8b4fe; font-size: 0.88rem; margin: 0;">Guardados Automáticos del Sistema</h4>
               </div>
-              <button id="btn-crear-snapshot-manual" class="btn-yermo-secondary" style="font-size: 0.70rem; padding: 3px 8px; border-color: #c084fc; color: #e9d5ff; cursor: pointer;" title="Guarda un snapshot del momento actual">
+              <button id="btn-crear-snapshot-manual" class="btn-yermo-secondary" style="font-size: 0.72rem; padding: 3px 8px; border-color: #c084fc; color: #e9d5ff; cursor: pointer;" title="Guarda un snapshot del momento actual">
                 + Crear Punto Ahora
               </button>
             </div>
@@ -516,15 +516,15 @@ export class ModalCentroAyuda {
                       <div style="font-size: 0.78rem; font-weight: bold; color: #fef08a;">
                         ${snap.motivo || `Día ${snap.diaSupervivencia}`}
                       </div>
-                      <div style="font-size: 0.68rem; color: var(--text-muted); font-family: var(--font-mono);">
+                      <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);">
                         ${snap.fecha} &bull; ${snap.resumen || `Día ${snap.diaSupervivencia}`}
                       </div>
                     </div>
                     <div style="display: flex; gap: 6px;">
-                      <button class="btn-descargar-snapshot btn-yermo-secondary" data-snapid="${snap.id}" style="font-size: 0.70rem; padding: 4px 6px; border-color: #38bdf8; color: #38bdf8; cursor: pointer;" title="Descargar este archivo .json">
+                      <button class="btn-descargar-snapshot btn-yermo-secondary" data-snapid="${snap.id}" style="font-size: 0.72rem; padding: 4px 6px; border-color: #38bdf8; color: #38bdf8; cursor: pointer;" title="Descargar este archivo .json">
                         📥 Bajar
                       </button>
-                      <button class="btn-restaurar-snapshot btn-yermo-primary" data-snapid="${snap.id}" style="font-size: 0.70rem; padding: 4px 6px; background: #9333ea; border: none; color: #fff; cursor: pointer;" title="Restaurar el juego a este punto">
+                      <button class="btn-restaurar-snapshot btn-yermo-primary" data-snapid="${snap.id}" style="font-size: 0.72rem; padding: 4px 6px; background: #9333ea; border: none; color: #fff; cursor: pointer;" title="Restaurar el juego a este punto">
                         🔄 Cargar
                       </button>
                     </div>
@@ -815,7 +815,7 @@ export class ModalCentroAyuda {
                 <img src="assets/sprites/avatars/avatar_claudia_anim.gif" alt="Claudia" class="pixel-icon icon-44" style="width: 44px; height: 44px; background: #000; border: 1px solid rgba(245, 158, 11, 0.5); border-radius: var(--radius-sm);">
                 <div>
                   <h4 style="color: #fef08a; font-size: 0.88rem; margin: 0;">Claudia</h4>
-                  <div style="font-size: 0.7rem; color: #fbbf24; font-weight: 600;">Consultoría Técnica, Investigación & Apoyo Literario (IA)</div>
+                  <div style="font-size: 0.72rem; color: #fbbf24; font-weight: 600;">Consultoría Técnica, Investigación & Apoyo Literario (IA)</div>
                   <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">Coautoría en <em>Los Textos del Poeta</em>, <em>VELA</em> y obras en producción.</div>
                 </div>
               </div>
@@ -825,14 +825,14 @@ export class ModalCentroAyuda {
                 <img src="assets/sprites/avatars/avatar_lumen_anim.gif" alt="Lumen" class="pixel-icon icon-44" style="width: 44px; height: 44px; background: #000; border: 1px solid rgba(20, 184, 166, 0.5); border-radius: var(--radius-sm);">
                 <div>
                   <h4 style="color: #ccfbf1; font-size: 0.88rem; margin: 0;">Lumen</h4>
-                  <div style="font-size: 0.7rem; color: #5eead4; font-weight: 600;">Consultoría Técnica, Investigación & Apoyo Gráfico (IA)</div>
+                  <div style="font-size: 0.72rem; color: #5eead4; font-weight: 600;">Consultoría Técnica, Investigación & Apoyo Gráfico (IA)</div>
                   <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">Investigación técnica, exploración visual y síntesis conceptual.</div>
                 </div>
               </div>
             </div>
 
             <!-- INSIGNIA DE SEGURIDAD & INFRAESTRUCTURA -->
-            <div style="margin-top: 14px; padding: 6px 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-sm); text-align: center; font-size: 0.70rem; font-family: var(--font-mono); color: #6ee7b7; display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <div style="margin-top: 14px; padding: 6px 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-sm); text-align: center; font-size: 0.72rem; font-family: var(--font-mono); color: #6ee7b7; display: flex; align-items: center; justify-content: center; gap: 6px;">
               <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10b981; box-shadow: 0 0 6px #10b981;"></span>
               <span>🛡️ SSL 256-bit • Protegido por Cloudflare Anycast • Local-First</span>
             </div>

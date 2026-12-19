@@ -9,7 +9,8 @@ import { VistaRefugio } from './modulos/vista_refugio.js';
 import { VistaMisiones } from './modulos/vista_misiones.js';
 import { VistaComunicacion } from './modulos/vista_comunicacion.js';
 import { VistaHogar } from './modulos/vista_hogar.js';
-import { ModalSabiduria, TourGuiado, ModalBitacoraMatutina } from './modulos/modal_sabiduria.js';
+import { ModalSabiduria, TourGuiado, ModalBitacoraMatutina, ModalEventoHistoria } from './modulos/modal_sabiduria.js';
+import { ColaModales } from './modulos/cola_modales.js';
 import { ModalOnboarding } from './modulos/modal_onboarding.js';
 import { ModalCentroAyuda } from './modulos/modal_centro_ayuda.js';
 import { SplashScreen } from './modulos/splash_screen.js';
@@ -45,23 +46,57 @@ class App {
     await estadoApp.inicializar();
     estadoApp.suscribir((estado) => this.actualizarVistas(estado));
 
+    // Sonido: respetar el silencio guardado y pausar al pasar a segundo plano
+    audioProcedural.setSilenciado(!!estadoApp.datos.audioSilenciado);
+    audioProcedural.vincularVisibilidad();
+    window.addEventListener('uprota-audio-cambio', () => this.actualizarBotonesAudio());
+    this.actualizarBotonesAudio();
+
     // Desplegar Secuencia Cinemática de Apertura (SAPIENSIA Clan + UPROTA)
     SplashScreen.mostrarSiEsNecesario(() => {
-      // 1. Abrir Onboarding si es la primera vez
-      ModalOnboarding.mostrarSiEsNecesario();
-
-      // 2. Abrir Bitácora Matutina si cambió de día real
-      ModalBitacoraMatutina.mostrarSiCorresponde();
-
-      // 3. Abrir Versículo / Sabiduría Diaria
-      ModalSabiduria.mostrarSiCorresponde();
-
-      // 4. Verificar si corresponde el Tour Guiado
-      TourGuiado.verificarYIniciar();
+      this.secuenciaDeApertura().then(() => {
+        // Verificar si corresponde el Tour Guiado (usa su propio overlay)
+        TourGuiado.verificarYIniciar();
+      });
     });
+
+    // Si la app queda abierta (o en segundo plano) y cambia el día, procesarlo al volver
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') this.revisarCambioDeDia();
+    });
+    setInterval(() => {
+      if (document.visibilityState === 'visible') this.revisarCambioDeDia();
+    }, 60 * 1000);
 
     // Registrar Service Worker
     this.registrarServiceWorker();
+  }
+
+  /**
+   * Ventanas al abrir la app, una por una (antes se abrían todas a la vez y se pisaban).
+   * Orden: onboarding → bitácora de ayer → informe de expedición → visitas de NPC → lecturas del día.
+   */
+  secuenciaDeApertura() {
+    return ColaModales.ejecutar([
+      () => ModalOnboarding.mostrarSiEsNecesario(),
+      () => ModalBitacoraMatutina.mostrarSiCorresponde(),
+      () => {
+        const informe = estadoApp.datos.informeMisionPendiente;
+        const vistaMisiones = this.vistas.misiones;
+        if (!informe || !vistaMisiones) return false;
+        vistaMisiones.mostrarModalInforme(informe);
+        return true;
+      },
+      () => ModalEventoHistoria.mostrarSiCorresponde(),
+      () => ModalSabiduria.mostrarSiCorresponde()
+    ]);
+  }
+
+  revisarCambioDeDia() {
+    if (ColaModales.enCurso) return;
+    if (estadoApp.verificarCambioDeDia()) {
+      this.secuenciaDeApertura();
+    }
   }
 
   vincularNavegacion() {
@@ -92,6 +127,16 @@ class App {
       });
     }
 
+    const btnSilencio = document.getElementById('btn-silencio-top');
+    if (btnSilencio) {
+      btnSilencio.addEventListener('click', async () => {
+        const nuevo = !audioProcedural.silenciado;
+        audioProcedural.setSilenciado(nuevo);
+        estadoApp.datos.audioSilenciado = nuevo;
+        await estadoApp.guardar();
+      });
+    }
+
     const btnCentroAyuda = document.getElementById('btn-centro-ayuda');
     if (btnCentroAyuda) {
       btnCentroAyuda.addEventListener('click', () => {
@@ -112,7 +157,7 @@ class App {
     const modalContent = document.getElementById('modal-content');
     if (!modalContainer || !modalContent) return;
 
-    const activo = audioProcedural.isAmbienteActivo();
+    const activo = audioProcedural.getAmbienteActivo();
 
     modalContent.innerHTML = `
       <div class="info-modal-wrap" style="text-align: left; padding: 18px 14px;">
@@ -188,6 +233,12 @@ class App {
     modalContent.querySelectorAll('.btn-ambiente-card').forEach(card => {
       card.addEventListener('click', () => {
         const tipo = card.dataset.tipo;
+        // Elegir un paisaje es pedir sonido: si estaba silenciado, se reactiva
+        if (audioProcedural.silenciado) {
+          audioProcedural.setSilenciado(false);
+          estadoApp.datos.audioSilenciado = false;
+          estadoApp.guardar();
+        }
         audioProcedural.startAmbienteProcedural(tipo, duracionSeleccionada);
         modalContainer.classList.add('hidden');
         audioProcedural.playClick();
@@ -203,6 +254,22 @@ class App {
       modalContainer.classList.add('hidden');
       audioProcedural.playClick();
     });
+  }
+
+  actualizarBotonesAudio() {
+    const silenciado = audioProcedural.silenciado;
+    const ambiente = audioProcedural.getAmbienteActivo();
+    const ico = document.getElementById('ico-silencio-top');
+    const btn = document.getElementById('btn-silencio-top');
+    if (ico) ico.textContent = silenciado ? '🔇' : '🔊';
+    if (btn) {
+      btn.setAttribute('aria-pressed', silenciado ? 'true' : 'false');
+      btn.title = silenciado ? 'Activar el sonido' : 'Silenciar todo el sonido';
+      btn.setAttribute('aria-label', btn.title);
+    }
+    const nombres = { fogon: 'Fogón', lluvia: 'Lluvia', radio_portadora: 'Radio' };
+    const txt = document.getElementById('txt-ambiente-top');
+    if (txt) txt.textContent = ambiente ? `${nombres[ambiente] || 'Sonando'} ⏹` : 'Calma';
   }
 
   cambiarTab(nuevoTab) {

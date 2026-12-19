@@ -203,6 +203,7 @@ export class ProceduralAudioEngine {
     if (this.silenciado || !this.ctx) return;
 
     this.ambienteActivo = tipo;
+    this._notificarCambio();
     const now = this.ctx.currentTime;
     const config = PAISAJES_AMBIENTALES_ENFOQUE[tipo] || PAISAJES_AMBIENTALES_ENFOQUE.fogon;
     const baseGainVal = config.gananciaSugerida || 0.2;
@@ -322,6 +323,7 @@ export class ProceduralAudioEngine {
    * Detiene el paisaje ambiental con rampa de salida suave y libera los nodos Web Audio
    */
   stopAmbienteProcedural() {
+    const estabaActivo = this.ambienteActivo !== null;
     this.ambienteActivo = null;
 
     if (this.ambientePomodoroTimer) {
@@ -337,6 +339,9 @@ export class ProceduralAudioEngine {
       this.ambienteNodes.forEach(node => {
         try {
           if (node.gain && node.gain.linearRampToValueAtTime) {
+            // Cancelar la rampa de entrada (1.5 s) para que el apagado sea inmediato
+            node.gain.cancelScheduledValues(now);
+            node.gain.setValueAtTime(node.gain.value, now);
             node.gain.linearRampToValueAtTime(0.0001, now + 0.3);
           }
           if (node.stop) {
@@ -351,10 +356,52 @@ export class ProceduralAudioEngine {
       });
     }
     this.ambienteNodes = [];
+    if (estabaActivo) this._notificarCambio();
   }
 
   isAmbienteActivo() {
     return this.ambienteActivo !== null;
+  }
+
+  /** Tipo de paisaje sonando ('fogon' | 'lluvia' | 'radio_portadora') o null. */
+  getAmbienteActivo() {
+    return this.ambienteActivo;
+  }
+
+  /**
+   * Silencio general (efectos, música y paisajes). Lo guarda el estado de la app
+   * (audioSilenciado) para que se respete al volver a abrirla.
+   */
+  setSilenciado(valor) {
+    this.silenciado = !!valor;
+    if (this.silenciado) {
+      this.stopAmbienteProcedural();
+      this.stopChiptuneTrack();
+    }
+    this._notificarCambio();
+  }
+
+  /** Avisar a la interfaz (botones de la cabecera) que cambió el estado del audio. */
+  _notificarCambio() {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('uprota-audio-cambio', {
+        detail: { silenciado: this.silenciado, ambiente: this.ambienteActivo }
+      }));
+    }
+  }
+
+  /** Pausar todo el audio cuando la app pasa a segundo plano y retomarlo al volver. */
+  vincularVisibilidad() {
+    if (typeof document === 'undefined' || this._visibilidadVinculada) return;
+    this._visibilidadVinculada = true;
+    document.addEventListener('visibilitychange', () => {
+      if (!this.ctx) return;
+      if (document.visibilityState === 'hidden') {
+        this.ctx.suspend().catch(() => {});
+      } else if (!this.silenciado && this.ambienteActivo) {
+        this.ctx.resume().catch(() => {});
+      }
+    });
   }
 
   // --- REPRODUCTOR DE PISTAS CHIPTUNE PROCEDURALES ---

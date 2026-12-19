@@ -50,6 +50,14 @@
   --nav-height: 64px;
 }
 
+/* Accesibilidad: base de texto un poco mayor y sin auto-encogido en móviles.
+   El zoom con pellizco vuelve a estar permitido (ver meta viewport en index.html). */
+html {
+  font-size: 106.25%; /* 17px en lugar de 16px: todo lo que usa rem crece ~6% */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -100,13 +108,27 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap; /* con zoom o texto grande, los botones bajan a otra fila en vez de aplastar el nombre */
+  gap: 6px 10px;
   margin-bottom: 8px;
+}
+
+.header-top > div:last-child {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: auto;
 }
 
 .refugio-id {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+.refugio-textos span {
+  white-space: nowrap;
 }
 
 .refugio-avatar {
@@ -213,7 +235,7 @@ body {
 }
 
 .nav-tab-btn .tab-icon { font-size: 1.25rem; }
-.nav-tab-btn .tab-label { font-size: 0.7rem; font-weight: 600; }
+.nav-tab-btn .tab-label { font-size: 0.72rem; font-weight: 600; }
 .nav-tab-btn.active { color: var(--oro-torta-glow); }
 
 /* Helpers y Componentes Globales */

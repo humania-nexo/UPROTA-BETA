@@ -6,79 +6,159 @@
 import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
 import { estadoApp } from '../core/estado.js';
 import { CadenasEngine } from '../core/cadenas_engine.js';
+import { fechaLocal } from '../core/fecha.js';
 
 export class ModalSabiduria {
+  /**
+   * Muestra la lectura del día de cada libro equipado (máx. 3), una por una.
+   * Cada libro se muestra una sola vez por día local. Devuelve true si abrió la ventana.
+   */
   static mostrarSiCorresponde() {
     const estado = estadoApp.datos;
-    if (estado.sabiduriaVistoHoy || !estado.objetosSabiduriaActivos || estado.objetosSabiduriaActivos.length === 0) {
-      return;
-    }
+    const activos = estado.objetosSabiduriaActivos || [];
+    if (activos.length === 0) return false;
 
-    const items = estado.objetosSabiduriaActivos
+    const hoy = fechaLocal();
+    const vistas = estado.sabiduriaVistaPorLibro || {};
+    const items = activos
+      .filter(id => vistas[id] !== hoy)
       .map(id => SabiduriaDiariaEngine.obtenerMensajeDelDia(id))
       .filter(Boolean);
 
-    if (items.length === 0) return;
+    if (items.length === 0) return false;
 
-    this.abrirModal(items);
+    return this.abrirModal(items);
   }
 
   static abrirModal(items) {
     const modalContainer = document.getElementById('modal-container');
     const modalContent = document.getElementById('modal-content');
-    if (!modalContainer || !modalContent) return;
+    if (!modalContainer || !modalContent) return false;
 
-    modalContent.innerHTML = `
-      <div class="sabiduria-modal-wrap" style="max-height: 85vh; overflow-y: auto;">
-        <button class="modal-close-btn" id="btn-cerrar-sabiduria">&times;</button>
-        
-        <div class="sabiduria-header" style="margin-bottom: 12px;">
-          <div style="font-size: 2rem; line-height: 1;">🏛️</div>
-          <div class="sabiduria-titulos">
-            <h2>Sabiduría de la Jornada</h2>
-            <span>${items.length === 1 ? '1 Objeto de Sabiduría Activo' : '2 Objetos de Sabiduría Activos'} &bull; Dosis Diaria de Fortaleza</span>
-          </div>
-        </div>
+    let indice = 0;
 
-        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
-          ${items.map(data => `
-            <div class="card-yermo" style="background: rgba(0,0,0,0.5); border: 1px solid rgba(56, 189, 248, 0.4); padding: 12px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                <div style="display: flex; align-items: center; gap: 6px;">
-                  <span style="font-size: 1.2rem;">${data.icono}</span>
-                  <strong style="color: #38bdf8; font-size: 0.88rem;">${data.nombreObjeto}</strong>
-                </div>
-                <span style="font-size: 0.70rem; color: ${data.pilar === 'espiritu' ? '#c084fc' : '#60a5fa'}; font-weight: bold; background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px;">
-                  +1 PERMANENTE A ${data.pilar.toUpperCase()}
-                </span>
-              </div>
-
-              <div class="sabiduria-referencia" style="font-size: 0.74rem; color: var(--oro-torta); font-family: var(--font-mono); margin-bottom: 4px;">
-                ${data.mensaje.referencia}
-              </div>
-              <div class="sabiduria-texto" style="font-size: 0.82rem; color: #f8fafc; line-height: 1.45; font-style: italic;">
-                "${data.mensaje.texto}"
-              </div>
-            </div>
-          `).join('')}
-        </div>
-
-        <button id="btn-confirmar-sabiduria" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 0.88rem; font-weight: bold;">
-          ✨ Asimilar Sabiduría y Entrar al Refugio
-        </button>
-      </div>
-    `;
-
-    const cerrar = async () => {
+    const marcarVisto = async (objetoId) => {
+      const hoy = fechaLocal();
+      estadoApp.datos.sabiduriaVistaPorLibro = {
+        ...(estadoApp.datos.sabiduriaVistaPorLibro || {}),
+        [objetoId]: hoy
+      };
       estadoApp.datos.sabiduriaVistoHoy = true;
       await estadoApp.guardar();
-      modalContainer.classList.add('hidden');
     };
 
-    modalContent.querySelector('#btn-confirmar-sabiduria')?.addEventListener('click', cerrar);
-    modalContent.querySelector('#btn-cerrar-sabiduria')?.addEventListener('click', cerrar);
+    const cerrarTodo = () => modalContainer.classList.add('hidden');
 
+    const pintar = () => {
+      const data = items[indice];
+      const colorPilar = data.pilar === 'espiritu' ? '#c084fc' : '#60a5fa';
+      const progreso = items.length > 1 ? `Lectura ${indice + 1} de ${items.length}` : 'Lectura de hoy';
+
+      modalContent.innerHTML = `
+        <div class="sabiduria-modal-wrap" style="max-height: 85vh; overflow-y: auto;">
+          <button class="modal-close-btn" id="btn-cerrar-sabiduria" aria-label="Saltar lectura">&times;</button>
+
+          <div class="sabiduria-header" style="margin-bottom: 14px; display: flex; align-items: center; gap: 10px;">
+            <div style="font-size: 2rem; line-height: 1;" aria-hidden="true">${data.icono}</div>
+            <div class="sabiduria-titulos">
+              <h2 style="margin: 0;">${data.nombreObjeto}</h2>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">${progreso}</span>
+            </div>
+          </div>
+
+          <div class="card-yermo" style="background: rgba(0,0,0,0.45); border: 1px solid ${colorPilar}66; padding: 16px; margin-bottom: 16px;">
+            <div class="sabiduria-referencia" style="font-size: 0.85rem; color: var(--oro-torta); font-family: var(--font-mono); margin-bottom: 8px;">
+              ${data.mensaje.referencia}
+            </div>
+            <div class="sabiduria-texto" style="font-size: 1.05rem; color: #f8fafc; line-height: 1.6;">
+              ${data.mensaje.texto}
+            </div>
+          </div>
+
+          <button id="btn-confirmar-sabiduria" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 1rem; font-weight: bold;">
+            ${data.botonTexto}
+          </button>
+          <button id="btn-ajustar-libros" class="btn-yermo-secondary" style="width: 100%; margin-top: 8px; padding: 8px; font-size: 0.85rem; background: transparent;">
+            ⚙️ Elegir qué libros llevo
+          </button>
+        </div>
+      `;
+
+      // Confirmar (Amén / Leído…) y X cierran igual: la diferencia es de ritual, no de mecánica.
+      const siguiente = async () => {
+        await marcarVisto(data.objetoId);
+        indice++;
+        if (indice < items.length) {
+          pintar();
+        } else {
+          cerrarTodo();
+        }
+      };
+
+      modalContent.querySelector('#btn-confirmar-sabiduria')?.addEventListener('click', siguiente);
+      modalContent.querySelector('#btn-cerrar-sabiduria')?.addEventListener('click', siguiente);
+      modalContent.querySelector('#btn-ajustar-libros')?.addEventListener('click', async () => {
+        await marcarVisto(data.objetoId);
+        cerrarTodo();
+        if (window.app && typeof window.app.cambiarTab === 'function' && estadoApp.datos.hogarDesbloqueado) {
+          window.app.cambiarTab('hogar');
+        }
+      });
+    };
+
+    pintar();
     modalContainer.classList.remove('hidden');
+    return true;
+  }
+}
+
+/**
+ * Ventana de visitas de NPC y eventos de la historia (CronologiaEngine).
+ * Antes los eventos se calculaban pero nunca se mostraban.
+ */
+export class ModalEventoHistoria {
+  static mostrarSiCorresponde() {
+    const pendientes = estadoApp.datos.eventosPendientes || [];
+    if (pendientes.length === 0) return false;
+
+    const modalContainer = document.getElementById('modal-container');
+    const modalContent = document.getElementById('modal-content');
+    if (!modalContainer || !modalContent) return false;
+
+    let indice = 0;
+
+    const pintar = () => {
+      const ev = pendientes[indice];
+      modalContent.innerHTML = `
+        <div class="info-modal-wrap" style="max-height: 85vh; overflow-y: auto; text-align: left;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+            ${ev.icono ? `<img src="${ev.icono}" alt="" class="pixel-icon" style="width: 48px; height: 48px;">` : ''}
+            <div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">${ev.npc || 'El Yermo'}</div>
+              <h3 style="color: var(--oro-torta-glow); font-size: 1.1rem; margin: 0;">${ev.titulo}</h3>
+            </div>
+          </div>
+          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 16px;">${ev.desc}</p>
+          <button id="btn-continuar-evento" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 0.95rem; font-weight: bold;">
+            Continuar
+          </button>
+        </div>
+      `;
+      modalContent.querySelector('#btn-continuar-evento')?.addEventListener('click', async () => {
+        indice++;
+        if (indice < pendientes.length) {
+          pintar();
+        } else {
+          estadoApp.datos.eventosPendientes = [];
+          await estadoApp.guardar();
+          modalContainer.classList.add('hidden');
+        }
+      });
+    };
+
+    pintar();
+    modalContainer.classList.remove('hidden');
+    return true;
   }
 }
 
@@ -253,16 +333,16 @@ if (typeof window !== 'undefined') {
 export class ModalBitacoraMatutina {
   static mostrarSiCorresponde() {
     const estado = estadoApp.datos;
-    const hoy = new Date().toISOString().split('T')[0];
+    const hoy = fechaLocal();
 
     // Solo si completó onboarding y hay bitácora pendiente o cambió el día
-    if (!estado.perfil.onboardingCompletado) return;
+    if (!estado.perfil.onboardingCompletado) return false;
 
     if (estado.bitacoraPendienteAyer || (estado.fechaUltimaBitacora && estado.fechaUltimaBitacora < hoy)) {
-      setTimeout(() => {
-        this.abrirModal();
-      }, 500);
+      this.abrirModal();
+      return true;
     }
+    return false;
   }
 
   static abrirModal() {
@@ -311,7 +391,7 @@ export class ModalBitacoraMatutina {
                   <img src="${s.icono || 'assets/sprites/mecanicas/mecanica_senda.png'}" alt="Icono" class="emoji-pixel" style="width: 20px; height: 20px;">
                   <div>
                     <div style="font-size: 0.82rem; color: var(--text-primary); font-weight: 600;">${s.nombreLore || s.nombre}</div>
-                    ${s.accionReal ? `<div style="font-size: 0.7rem; color: #fed7aa;">${s.accionReal}</div>` : ''}
+                    ${s.accionReal ? `<div style="font-size: 0.72rem; color: #fed7aa;">${s.accionReal}</div>` : ''}
                   </div>
                 </div>
                 <button type="button" class="btn-check-item btn-toggle-senda-bitacora" data-sidx="${idx}" style="width: 28px; height: 28px;">
@@ -335,7 +415,7 @@ export class ModalBitacoraMatutina {
                   <img src="${c.icono || 'assets/sprites/mecanicas/cadena_firme.png'}" alt="Icono" class="emoji-pixel" style="width: 20px; height: 20px;">
                   <div>
                     <div style="font-size: 0.82rem; color: var(--text-primary); font-weight: 600;">${c.nombreLore || c.nombre}</div>
-                    ${c.accionReal ? `<div style="font-size: 0.7rem; color: #fca5a5;">${c.accionReal}</div>` : ''}
+                    ${c.accionReal ? `<div style="font-size: 0.72rem; color: #fca5a5;">${c.accionReal}</div>` : ''}
                   </div>
                 </div>
                 <div style="display: flex; gap: 6px;">
@@ -436,7 +516,7 @@ export class ModalBitacoraMatutina {
       }
 
       // 3. Marcar bitácora completada
-      const hoy = new Date().toISOString().split('T')[0];
+      const hoy = fechaLocal();
       estadoApp.datos.bitacoraPendienteAyer = false;
       estadoApp.datos.fechaUltimaBitacora = hoy;
       estadoApp.datos.ultimaFechaAcceso = hoy;
@@ -444,15 +524,7 @@ export class ModalBitacoraMatutina {
       await estadoApp.guardar();
       modalContainer.classList.add('hidden');
 
-      // 4. Si había expedición pendiente, abrir informe de inmediato
-      if (estadoApp.datos.informeMisionPendiente) {
-        setTimeout(() => {
-          const vistaMisiones = window.app?.vistas?.misiones;
-          if (vistaMisiones) {
-            vistaMisiones.mostrarModalInforme(estadoApp.datos.informeMisionPendiente);
-          }
-        }, 300);
-      }
+      // 4. El informe de expedición pendiente lo abre la cola de apertura (app.js) después de esta ventana.
     });
 
     modalContainer.classList.remove('hidden');

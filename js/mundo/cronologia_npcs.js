@@ -3,6 +3,13 @@
  * Basado en: docs/diseno/UPROTA_Cronologia_Arcos_NPCs.md
  * Filosofía: El tiempo real como forjador de hábitos. Cero speedrun, acompañamiento diario.
  */
+import { MAX_LIBROS_ACTIVOS } from './sabiduria_diaria.js';
+
+const ID_BIBLIA = 'obj_biblia';
+// Día en que Don Chui entrega la Biblia. Cronología anual (UPROTA_Cronologia_Arcos_NPCs.md): Día 180.
+// El documento de Manuales de Don Chui (versión previa a la escala anual) decía Día 60.
+const DIA_ENTREGA_BIBLIA = 180;
+
 export class CronologiaEngine {
   static evaluarProgreso(estado) {
     const dia = estado.perfil.diaSupervivencia || 1;
@@ -136,19 +143,35 @@ export class CronologiaEngine {
       });
     }
 
-    // 9. DÍA 180 (Mes 6 — Gran Hito del Semestre): La Biblia de Don Chui y Radio Onda Corta (104.5 MHz)
-    if (dia >= 180 && !estado.objetosSabiduriaInventario.includes('obj_biblia_chui')) {
-      estado.objetosSabiduriaInventario.push('obj_biblia_chui');
-      if (estado.objetosSabiduriaActivos.length < 3 && !estado.objetosSabiduriaActivos.includes('obj_biblia_chui')) {
-        estado.objetosSabiduriaActivos.push('obj_biblia_chui');
+    // 5b. Don Chui llega al refugio y entrega la Biblia (día según DIA_ENTREGA_BIBLIA)
+    // Texto: docs/diseno/UPROTA_Manuales_Don_Chui_Progresion.md §5 "El Cuarto Encuentro".
+    // Primer Objeto de Sabiduría Diaria: activa los mensajes diarios (botón "Amén").
+    if (dia >= DIA_ENTREGA_BIBLIA && !estado.objetosSabiduriaInventario.includes(ID_BIBLIA)) {
+      estado.objetosSabiduriaInventario.push(ID_BIBLIA);
+      if (estado.objetosSabiduriaActivos.length < MAX_LIBROS_ACTIVOS && !estado.objetosSabiduriaActivos.includes(ID_BIBLIA)) {
+        estado.objetosSabiduriaActivos.push(ID_BIBLIA);
       }
-      if (estado.comunicacion.fase < 1) estado.comunicacion.fase = 1;
       eventosActivados.push({
         id: 'evento_don_chui_biblia',
-        titulo: '6 Meses de Constancia: La Biblia de Don Chui',
+        titulo: 'El Manual que de Verdad Salva: La Biblia de Don Chui',
         npc: 'Don Chui',
         icono: 'assets/sprites/npcs/don_chui_hablando.png',
-        desc: 'Don Chui premia tu medio año de disciplina entregándote su Biblia (+1 Espíritu). Se sintoniza la Radio 104.5 MHz.'
+        desc: 'Don Chui se sienta junto a tu fogón y saca de su morral una Biblia de tapas de cuero gastadas: "Este es el manual que de verdad me salvó la vida. Léelo despacio cada mañana." (+1 Espíritu). Cada mañana te dejará una lectura breve. Puedes tener hasta 3 libros equipados; uno o dos también está bien.'
+      });
+    }
+
+    // 9. DÍA 180 (Mes 6 — Gran Hito del Semestre): Radio Onda Corta (104.5 MHz)
+    // (La Biblia se entrega en el bloque 5b, justo arriba.)
+    if (dia >= 180 && !estado.eventosCumplidos?.includes('radio_onda_corta')) {
+      if (!estado.eventosCumplidos) estado.eventosCumplidos = [];
+      estado.eventosCumplidos.push('radio_onda_corta');
+      if (estado.comunicacion.fase < 1) estado.comunicacion.fase = 1;
+      eventosActivados.push({
+        id: 'evento_radio_onda_corta',
+        titulo: '6 Meses de Constancia: La Radio Despierta',
+        npc: 'Don Chui',
+        icono: 'assets/sprites/npcs/don_chui_hablando.png',
+        desc: 'Medio año de disciplina. Entre la estática se sintoniza por fin la Radio 104.5 MHz.'
       });
     }
 
@@ -190,8 +213,8 @@ export class CronologiaEngine {
     // ==========================================
 
     // 12. DÍA 290 (Mes 10): Elena (Radio) y "El Arte de la Guerra" de Sun Tzu
-    if (dia >= 290 && !estado.objetosSabiduriaInventario.includes('obj_arte_guerra_elena')) {
-      estado.objetosSabiduriaInventario.push('obj_arte_guerra_elena');
+    if (dia >= 290 && !estado.objetosSabiduriaInventario.includes('obj_arte_guerra_sun_tzu')) {
+      estado.objetosSabiduriaInventario.push('obj_arte_guerra_sun_tzu');
       if (estado.comunicacion.fase < 2) estado.comunicacion.fase = 2;
       eventosActivados.push({
         id: 'evento_elena_arte_guerra',

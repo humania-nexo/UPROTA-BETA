@@ -32,7 +32,7 @@ export class VistaRefugio {
         </div>
 
         <!-- RESIDUO DE CÓDIGO TRANSMEDIA (UNIVERSO PROIECTIO) -->
-        <div class="diorama-transmedia-tag" style="font-family: var(--font-mono); font-size: 0.62rem; color: rgba(255,255,255,0.22); letter-spacing: 0.5px; text-align: center; margin-top: -2px; margin-bottom: 6px; user-select: text;" title="Inscripción de sector">
+        <div class="diorama-transmedia-tag" style="font-family: var(--font-mono); font-size: 0.72rem; color: rgba(255,255,255,0.22); letter-spacing: 0.5px; text-align: center; margin-top: -2px; margin-bottom: 6px; user-select: text;" title="Inscripción de sector">
           ${DioramaEngine.obtenerCodigoTransmedia(estado.nivelRefugio)}
         </div>
 

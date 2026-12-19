@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v4.2';
+const CACHE_NAME = 'uprota-cache-v4.3';
 const ASSETS = [
   './',
   './index.html',
@@ -64,7 +64,6 @@ const ASSETS = [
   './assets/sprites/items/item_arnes_carmen.png',
   './assets/sprites/previews/preview_reliquias_trilogia_sapiensia_4x.png',
   './assets/sprites/items/ui_capsula_tiempo_sellada.png',
-  './assets/sprites/items/item_trailer_remolque.png',
   './assets/sprites/ui/ui_transporte_bici_trailer_combo.png',
   './assets/sprites/ui/ui_trofeo_festival_farol.png',
   './assets/sprites/ui/ui_emblema_cadena_rota_fiesta.png',
@@ -113,6 +112,10 @@ const ASSETS = [
   './js/data/dialogos_lutier.js',
   './js/data/frases_estoicas.js',
   './js/data/niveles_refugio.js',
+  './js/data/cuaderno_naufrago_textos.js',
+  './js/data/eventos_ruta_24h.js',
+  './js/core/fecha.js',
+  './js/modulos/cola_modales.js',
   './assets/sprites/emojis/emojis_manifest.json',
   './assets/sprites/fondos/bg_yermo_polvo.png',
   './assets/sprites/fondos/bg_chapa_oxidada.png',
@@ -183,7 +186,11 @@ const ASSETS = [
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      // cache: 'reload' evita guardar copias viejas de la caché HTTP del navegador
+      // Set: addAll falla entero si hay una ruta repetida (eso impedía instalar el SW)
+      cache.addAll([...new Set(ASSETS)].map((url) => new Request(url, { cache: 'reload' })))
+    )
   );
   self.skipWaiting();
 });
@@ -201,8 +208,40 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 
+/**
+ * Estrategia "stale-while-revalidate" para archivos propios:
+ * responde al instante desde caché (funciona offline) y en segundo plano
+ * descarga la versión nueva para la próxima apertura. Antes la caché nunca se
+ * actualizaba hasta cambiar CACHE_NAME a mano.
+ */
 self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
   e.respondWith(
-    caches.match(e.request).then((res) => res || fetch(e.request))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const enCache = await cache.match(req, { ignoreSearch: true });
+      const deRed = fetch(req)
+        .then((res) => {
+          if (res && res.ok) cache.put(req, res.clone());
+          return res;
+        })
+        .catch(() => null);
+
+      if (enCache) {
+        e.waitUntil(deRed);
+        return enCache;
+      }
+      const res = await deRed;
+      if (res) return res;
+      // Sin red y sin caché: para navegación, devolver la app
+      if (req.mode === 'navigate') {
+        const index = await cache.match('./index.html');
+        if (index) return index;
+      }
+      return new Response('', { status: 504, statusText: 'Sin conexión' });
+    })
   );
 });

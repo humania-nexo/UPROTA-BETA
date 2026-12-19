@@ -1,7 +1,8 @@
 /**
  * Catálogo Maestro de Objetos de Sabiduría Universal (Dominio Público)
  * 10 Grandes Obras de Filosofía, Espiritualidad y Estrategia Humana
- * Regla: Máximo 2 libros activos simultáneamente (+1 Mente o +1 Espíritu por libro).
+ * Regla: Máximo 3 libros activos simultáneamente (+1 Mente o +1 Espíritu por libro).
+ * Se desbloquean por historia (objetosSabiduriaInventario); ver js/mundo/sabiduria_diaria.js.
  */
 
 export const OBJETOS_SABIDURIA = {

@@ -7,9 +7,10 @@ import { FRASES_HOGAR } from '../data/frases_estoicas.js';
 import { DISPARADORES_MICRO_JOURNALING, PLANTILLAS_CAPSULAS_TIEMPO } from '../data/cuaderno_naufrago_textos.js';
 import { OBJETOS_SABIDURIA } from '../data/sabiduria_textos.js';
 import { RELIQUIAS_BODEGA } from '../data/reliquias_bodega.js';
-import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
+import { SabiduriaDiariaEngine, MAX_LIBROS_ACTIVOS } from '../mundo/sabiduria_diaria.js';
 import { audioProcedural } from '../core/audio_procedural.js';
 import { estadoApp } from '../core/estado.js';
+import { fechaLocal } from '../core/fecha.js';
 
 export class VistaHogar {
   constructor(contenedor) {
@@ -26,7 +27,7 @@ export class VistaHogar {
     const luz = FRASES_HOGAR.LUZ_PRESTADA[luzIndex];
     const sabiduria = FRASES_HOGAR.SABIDURIA_ESTOICA[sabIndex];
 
-    const fechaHoy = new Date().toISOString().split('T')[0];
+    const fechaHoy = fechaLocal();
     const diaNum = estado.perfil?.diaSupervivencia || 1;
     const dispIndex = (diaNum - 1) % DISPARADORES_MICRO_JOURNALING.length;
     const disparador = DISPARADORES_MICRO_JOURNALING[dispIndex] || DISPARADORES_MICRO_JOURNALING[0];
@@ -52,7 +53,7 @@ export class VistaHogar {
             <img src="assets/sprites/items/item_cuaderno_naufrago.png" alt="Cuaderno" class="pixel-icon icon-24" style="width: 24px; height: 24px;">
             <div>
               <h3 style="color: var(--oro-torta-glow); font-size: 0.95rem; margin: 0;">El Cuaderno del Náufrago</h3>
-              <span style="font-size: 0.70rem; color: var(--text-muted); font-family: var(--font-mono);">Micro-Journaling Nocturno &bull; Día ${diaNum}</span>
+              <span style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);">Micro-Journaling Nocturno &bull; Día ${diaNum}</span>
             </div>
           </div>
           ${entradasDiario.length > 0 ? `
@@ -87,7 +88,7 @@ export class VistaHogar {
           <div style="margin-top: 12px; border-top: 1px dashed rgba(245, 158, 11, 0.3); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto;">
             ${entradasDiario.map(e => `
               <div style="background: rgba(0,0,0,0.5); padding: 8px; border-radius: var(--radius-sm); border-left: 2px solid var(--oro-torta);">
-                <div style="display: flex; justify-content: space-between; font-size: 0.70rem; color: var(--oro-torta); font-family: var(--font-mono); margin-bottom: 4px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--oro-torta); font-family: var(--font-mono); margin-bottom: 4px;">
                   <span>Día ${e.diaSupervivencia}</span>
                   <span>${e.fecha}</span>
                 </div>
@@ -105,7 +106,7 @@ export class VistaHogar {
             <img src="assets/sprites/items/ui_capsula_tiempo_sellada.png" alt="Cápsula" class="pixel-icon icon-24" style="width: 24px; height: 24px;">
             <div>
               <h3 style="color: #d8b4fe; font-size: 0.95rem; margin: 0;">Cápsulas de Tiempo</h3>
-              <span style="font-size: 0.70rem; color: var(--text-muted);">Cartas selladas para tus futuros triunfos</span>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">Cartas selladas para tus futuros triunfos</span>
             </div>
           </div>
           <button id="btn-nueva-capsula" class="btn-yermo-primary" style="font-size: 0.72rem; padding: 4px 8px; background: #9333ea; border: none; color: #fff; font-weight: bold; cursor: pointer;">
@@ -135,7 +136,7 @@ export class VistaHogar {
                         ${c.tipo === 'cimiento' ? 'Carta de Cimiento (66 Días)' : c.tipo === 'faro' ? 'Pacto de Faro (180 Días)' : 'Promesa Personal'}
                       </strong>
                     </div>
-                    <span style="font-size: 0.70rem; font-family: var(--font-mono); color: var(--text-muted);">
+                    <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-muted);">
                       ${c.sellada ? `Abre en Día ${c.diaObjetivo}` : 'Desellada'}
                     </span>
                   </div>
@@ -154,7 +155,7 @@ export class VistaHogar {
                       <p style="font-size: 0.78rem; color: #fef08a; line-height: 1.4; margin: 0 0 6px 0; font-style: italic;">
                         "${c.texto}"
                       </p>
-                      <span style="font-size: 0.70rem; color: var(--text-muted); display: block;">
+                      <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">
                         ${c.tipo === 'cimiento' ? PLANTILLAS_CAPSULAS_TIEMPO.CIMIENTO_66D.mensajeAperturaDonChui : PLANTILLAS_CAPSULAS_TIEMPO.FARO_180D.mensajeAperturaElena}
                       </span>
                     </div>
@@ -173,8 +174,8 @@ export class VistaHogar {
             <span style="font-size: 1.4rem;">📚</span>
             <div>
               <h3 style="color: #bae6fd; font-size: 0.95rem; margin: 0;">Biblioteca de Sabiduría Universal</h3>
-              <span style="font-size: 0.70rem; color: var(--text-muted); font-family: var(--font-mono);">
-                Equipados: ${(estado.objetosSabiduriaActivos || []).length} / 2 Libros (+1 Permanente c/u)
+              <span style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);">
+                Equipados: ${(estado.objetosSabiduriaActivos || []).length} / ${MAX_LIBROS_ACTIVOS} Libros &bull; Descubiertos: ${SabiduriaDiariaEngine.librosEnInventario(estado).length} / ${Object.keys(OBJETOS_SABIDURIA).length}
               </span>
             </div>
           </div>
@@ -184,12 +185,12 @@ export class VistaHogar {
         </div>
 
         <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 10px;">
-          Equipa hasta <strong>2 libros activos</strong>. Cada uno otorga un <strong>+1 permanente a su Pilar</strong> mientras esté equipado, impactando directamente tu <strong>Torta de Equilibrio</strong> y brindándote su aforismo al amanecer.
+          Los libros llegan a tus manos a lo largo de la historia. Equipa <strong>hasta ${MAX_LIBROS_ACTIVOS}</strong> (uno o dos también está bien): cada uno da <strong>+1 a su Pilar</strong> mientras esté equipado y te deja una lectura breve al amanecer.
         </p>
 
-        <!-- GRID DE LOS 10 LIBROS -->
+        <!-- LIBROS DESCUBIERTOS (los demás aparecen como estantes vacíos, sin spoilers) -->
         <div style="display: flex; flex-direction: column; gap: 8px;">
-          ${Object.values(OBJETOS_SABIDURIA).map(libro => {
+          ${SabiduriaDiariaEngine.librosEnInventario(estado).map(libro => {
             const activo = (estado.objetosSabiduriaActivos || []).includes(libro.id);
             const esMente = libro.pilar === 'mente';
             const bgBadge = esMente ? 'rgba(3, 105, 161, 0.25)' : 'rgba(126, 34, 206, 0.25)';
@@ -205,9 +206,9 @@ export class VistaHogar {
                     <div>
                       <div style="display: flex; align-items: center; gap: 6px;">
                         <strong style="color: #fff; font-size: 0.86rem;">${libro.nombre}</strong>
-                        ${activo ? '<span style="background: #0284c7; color: #fff; font-size: 0.62rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono);">EQUIPADO</span>' : ''}
+                        ${activo ? '<span style="background: #0284c7; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono);">EQUIPADO</span>' : ''}
                       </div>
-                      <span style="font-size: 0.70rem; color: var(--text-muted); font-style: italic;">${libro.autor}</span>
+                      <span style="font-size: 0.72rem; color: var(--text-muted); font-style: italic;">${libro.autor}</span>
                     </div>
                   </div>
                   <button class="btn-toggle-libro-sabiduria ${activo ? 'btn-yermo-secondary' : 'btn-yermo-primary'}" data-id="${libro.id}" style="font-size: 0.72rem; padding: 4px 10px; white-space: nowrap; ${activo ? 'background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444; color: #fca5a5;' : 'background: #0284c7; border: 1px solid #38bdf8; color: #fff; font-weight: bold;'} cursor: pointer;" title="${activo ? 'Toca para desequipar este libro' : 'Toca para equipar este libro'}">
@@ -217,7 +218,7 @@ export class VistaHogar {
 
                 <!-- BADGE EXPLICATIVO DEL PILAR -->
                 <div style="margin-bottom: 6px;">
-                  <span style="display: inline-flex; align-items: center; gap: 4px; background: ${bgBadge}; border: 1px solid ${borderBadge}; color: ${colorBadge}; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; font-family: var(--font-mono);">
+                  <span style="display: inline-flex; align-items: center; gap: 4px; background: ${bgBadge}; border: 1px solid ${borderBadge}; color: ${colorBadge}; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; font-family: var(--font-mono);">
                     ${iconoPilar} +1 PERMANENTE A ${libro.pilar.toUpperCase()} (Afecta Torta)
                   </span>
                 </div>
@@ -228,6 +229,14 @@ export class VistaHogar {
               </div>
             `;
           }).join('')}
+          ${(() => {
+            const faltan = Object.keys(OBJETOS_SABIDURIA).length - SabiduriaDiariaEngine.librosEnInventario(estado).length;
+            if (faltan <= 0) return '';
+            return `
+              <div class="card-yermo" style="background: rgba(0,0,0,0.3); border: 1px dashed var(--border-subtle); padding: 10px; text-align: center;">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">📕 ${faltan} ${faltan === 1 ? 'libro aún no ha llegado' : 'libros aún no han llegado'} a tu refugio. Quienes caminan el Yermo los traerán con el tiempo.</span>
+              </div>`;
+          })()}
         </div>
       </div>
 
@@ -238,10 +247,10 @@ export class VistaHogar {
             <img src="assets/sprites/items/item_hojas_poeta.png" alt="Bodega" class="pixel-icon icon-24" style="width: 24px; height: 24px; image-rendering: pixelated;">
             <div>
               <h3 style="color: var(--oro-torta-glow); font-size: 0.95rem; margin: 0;">La Bodega del Clan: Reliquias del Viejo Mundo</h3>
-              <span style="font-size: 0.70rem; color: var(--text-muted); font-family: var(--font-mono);">Interconexión Transmedia de la Trilogía SAPIENSIA</span>
+              <span style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);">Interconexión Transmedia de la Trilogía SAPIENSIA</span>
             </div>
           </div>
-          <span style="background: rgba(245, 158, 11, 0.2); border: 1px solid var(--oro-torta); color: var(--oro-torta-glow); font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 10px; font-family: var(--font-mono);">
+          <span style="background: rgba(245, 158, 11, 0.2); border: 1px solid var(--oro-torta); color: var(--oro-torta-glow); font-size: 0.72rem; font-weight: 800; padding: 2px 6px; border-radius: 10px; font-family: var(--font-mono);">
             3 / 3 DESCUBIERTAS
           </span>
         </div>
@@ -266,16 +275,16 @@ export class VistaHogar {
                       <div style="display: flex; align-items: center; gap: 6px;">
                         <strong style="color: #fff; font-size: 0.88rem;">${rel.nombre}</strong>
                       </div>
-                      <span style="font-size: 0.70rem; color: #f59e0b; font-style: italic;">${rel.obra}</span>
+                      <span style="font-size: 0.72rem; color: #f59e0b; font-style: italic;">${rel.obra}</span>
                     </div>
                   </div>
-                  <button class="btn-yermo-secondary" style="font-size: 0.68rem; padding: 3px 8px; border-color: rgba(245, 158, 11, 0.4); color: #fef08a; pointer-events: none;">
+                  <button class="btn-yermo-secondary" style="font-size: 0.72rem; padding: 3px 8px; border-color: rgba(245, 158, 11, 0.4); color: #fef08a; pointer-events: none;">
                     🔍 Inspeccionar
                   </button>
                 </div>
 
                 <div style="margin-bottom: 6px;">
-                  <span style="display: inline-flex; align-items: center; gap: 4px; background: ${pilarBg}; border: 1px solid ${pilarColor}; color: ${pilarColor}; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; font-family: var(--font-mono);">
+                  <span style="display: inline-flex; align-items: center; gap: 4px; background: ${pilarBg}; border: 1px solid ${pilarColor}; color: ${pilarColor}; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; font-family: var(--font-mono);">
                     ${pilarIcon} ${rel.bonoTexto}
                   </span>
                 </div>
@@ -388,7 +397,7 @@ export class VistaHogar {
       });
     });
 
-    // 5. Toggle Libros de Sabiduría Activos (máx. 2)
+    // 5. Toggle Libros de Sabiduría Activos (máx. 3)
     this.contenedor.querySelectorAll('.btn-toggle-libro-sabiduria').forEach(btn => {
       btn.addEventListener('click', async () => {
         const libroId = btn.dataset.id;
@@ -400,8 +409,8 @@ export class VistaHogar {
           audioProcedural.playClick();
           this.render(estadoApp.datos);
         } else {
-          // Intentar activar con tope de 2
-          const res = SabiduriaDiariaEngine.intentarActivarObjeto(activos, libroId);
+          // Intentar activar con tope de 3 y solo libros ya entregados
+          const res = SabiduriaDiariaEngine.intentarActivarObjeto(activos, libroId, estadoApp.datos.objetosSabiduriaInventario || []);
           if (!res.exito) {
             alert(res.razon);
             audioProcedural.playError();
@@ -457,14 +466,14 @@ export class VistaHogar {
           <span style="font-size: 1.6rem;">📚</span>
           <div>
             <h3 style="color: #38bdf8; font-size: 1.05rem; margin: 0;">Objetos de Sabiduría & Pilares</h3>
-            <span style="font-size: 0.70rem; color: var(--text-muted); font-family: var(--font-mono);">Guía de Mecánicas del Refugio</span>
+            <span style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);">Guía de Mecánicas del Refugio</span>
           </div>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.78rem; line-height: 1.45; color: var(--text-secondary);">
           <div class="card-yermo" style="background: rgba(56, 189, 248, 0.08); border-left: 3px solid #38bdf8; padding: 10px;">
             <strong style="color: #bae6fd; display: block; margin-bottom: 4px; font-size: 0.82rem;">1. ¿Qué son y cómo funcionan?</strong>
-            Son las 10 grandes obras clásicas de la humanidad (Biblia, Epicteto, Marco Aurelio, Sun Tzu, Nietzsche, Musashi, etc.). Puedes equipar hasta <strong>2 libros activos</strong> en tu baúl.
+            Son 10 obras clásicas que distintos caminantes del Yermo te irán entregando con el tiempo; la primera llega de manos de Don Chui. Puedes equipar hasta <strong>3 libros</strong> a la vez, o solo 1 o 2 si prefieres menos lecturas.
           </div>
 
           <div class="card-yermo" style="background: rgba(168, 85, 247, 0.08); border-left: 3px solid #c084fc; padding: 10px;">
@@ -479,7 +488,7 @@ export class VistaHogar {
 
           <div class="card-yermo" style="background: rgba(34, 197, 94, 0.08); border-left: 3px solid #22c55e; padding: 10px;">
             <strong style="color: #86efac; display: block; margin-bottom: 4px; font-size: 0.82rem;">4. Aforismos Matutinos</strong>
-            Al iniciar cada jornada en el Yermo, tus libros equipados te desplegarán un aforismo, proverbio o versículo seleccionado para darte enfoque, templanza y claridad mental.
+            Al iniciar cada jornada, cada libro equipado te deja una sola lectura breve, una a la vez. Puedes saltarla con la X: el punto del pilar no depende de eso.
           </div>
         </div>
 
@@ -608,7 +617,7 @@ export class VistaHogar {
         </div>
 
         <div class="card-yermo" style="background: rgba(0,0,0,0.5); text-align: left; padding: 12px; border-left: 3px solid var(--oro-torta); margin-bottom: 12px;">
-          <div style="font-size: 0.70rem; color: var(--oro-torta); font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">
+          <div style="font-size: 0.72rem; color: var(--oro-torta); font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">
             TESTIMONIO DE INVENTARIO:
           </div>
           <p style="font-size: 0.80rem; color: #e7e5e4; line-height: 1.45; margin: 0;">
@@ -617,7 +626,7 @@ export class VistaHogar {
         </div>
 
         <div class="card-yermo" style="background: rgba(0,0,0,0.5); text-align: left; padding: 12px; border-left: 3px solid #38bdf8; margin-bottom: 14px;">
-          <div style="font-size: 0.70rem; color: #38bdf8; font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">
+          <div style="font-size: 0.72rem; color: #38bdf8; font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">
             REFLEXIÓN DE DON CHUI:
           </div>
           <p style="font-size: 0.78rem; color: #fef08a; line-height: 1.45; margin: 0; font-style: italic;">

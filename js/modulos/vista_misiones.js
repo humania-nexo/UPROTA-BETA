@@ -4,6 +4,7 @@
 
 import { estadoApp } from '../core/estado.js';
 import { ModalInfo } from './modal_info.js';
+import { fechaLocal } from '../core/fecha.js';
 
 export class VistaMisiones {
   constructor(contenedor) {
@@ -143,7 +144,7 @@ export class VistaMisiones {
         estadoApp.datos.misionDespachadaHoy = {
           tipo,
           destino,
-          fechaDespacho: new Date().toISOString().split('T')[0]
+          fechaDespacho: fechaLocal()
         };
 
         await estadoApp.guardar();
