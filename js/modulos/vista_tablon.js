@@ -7,6 +7,9 @@ import { SendasEngine, registrarHistorial, evaluarSendaTorta } from '../core/sen
 import { fechaLocal } from '../core/fecha.js';
 import { CadenasEngine } from '../core/cadenas_engine.js';
 import { FarosEngine } from '../core/faros_engine.js';
+import { FuncionesTablonEngine } from '../mundo/funciones_tablon.js';
+import { LazosEngine } from '../mundo/lazos.js';
+import { ModalFuncionNueva } from './modal_funcion_nueva.js';
 import { RefugioMundoEngine } from '../mundo/refugio_engine.js';
 import { ModalInfo } from './modal_info.js';
 import { ModalSelectorGlifos } from '../core/emojis_engine.js';
@@ -52,9 +55,15 @@ export class VistaTablon {
     const pilares = estadoApp.infoPilares;
     const infoRefugio = estadoApp.infoNivelRefugio;
     const piso = SendasEngine.verificarPisoMinimo(estado.sendas);
+    // Tablón limpio: al principio solo Sendas; lo demás surge con la constancia (funciones_tablon.js)
+    FuncionesTablonEngine.normalizarEstado(estado);
+    const verTorta = FuncionesTablonEngine.visible(estado, 'torta');
+    const verCadenas = FuncionesTablonEngine.visible(estado, 'cadenas');
+    const verFaros = FuncionesTablonEngine.visible(estado, 'faros');
 
     this.contenedor.innerHTML = `
-      <!-- TORTA DE EQUILIBRIO DE 21 DÍAS -->
+      <!-- TORTA DE EQUILIBRIO DE 21 DÍAS (aparece con 3 días de constancia) -->
+      ${verTorta ? `
       <div class="torta-container ${pilares.esDorado ? 'es-dorada' : ''}">
         <div class="torta-header">
           <div class="torta-titulo">
@@ -117,6 +126,8 @@ export class VistaTablon {
         ` : ''}
       </div>
 
+      ` : ''}
+
       <!-- AVISO DE PISO MÍNIMO 1-1-1-8 SI FALTA ALGÚN PILAR -->
       ${!piso.cumplePiso ? `
         <div style="background: rgba(180, 83, 9, 0.15); border: 1px solid var(--accent-rust); border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 12px; font-size: 0.78rem; color: #fed7aa; display: flex; align-items: center; gap: 8px;">
@@ -169,7 +180,8 @@ export class VistaTablon {
         </div>
       `}
 
-      <!-- SECCIÓN: CADENAS (MALOS HÁBITOS A ROMPER) -->
+      <!-- SECCIÓN: CADENAS (aparecen con 7 días de constancia) -->
+      ${verCadenas ? `
       <div class="seccion-tablon-head">
         <div class="seccion-tablon-titulo">
           <img src="assets/sprites/mecanicas/cadena_firme.png" alt="Cadenas" class="pixel-icon icon-20">
@@ -213,7 +225,10 @@ export class VistaTablon {
         </div>
       `}
 
-      <!-- SECCIÓN: FAROS (AHORRO Y PROYECTOS) -->
+      ` : ''}
+
+      <!-- SECCIÓN: FAROS (aparecen después de El Rincón Roído) -->
+      ${verFaros ? `
       <div class="seccion-tablon-head">
         <div class="seccion-tablon-titulo">
           <img src="assets/sprites/mecanicas/faro_encendido.png" alt="Faros" class="pixel-icon icon-20">
@@ -266,6 +281,7 @@ export class VistaTablon {
           <span><strong>Slots de Faros al tope (${estado.faros.length}/${infoRefugio.maxFaros}):</strong> Mejora tu refugio para habilitar más metas.</span>
         </div>
       `}
+      ` : ''}
     `;
 
     this.vincularEventos(estado);
@@ -372,6 +388,9 @@ export class VistaTablon {
         senda.tasaFallos = senda.diasTotales > 0 ? (senda.diasFallados || 0) / senda.diasTotales : 0;
 
         await estadoApp.guardar();
+        // Si con esta senda se ganó una función nueva, se celebra en el momento
+        const modal = document.getElementById('modal-container');
+        if (modal?.classList.contains('hidden')) setTimeout(() => ModalFuncionNueva.mostrarSiCorresponde(), 400);
       });
     });
 
@@ -1034,7 +1053,7 @@ export class VistaTablon {
           <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 10px;">${res.mensaje}</p>
           <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
             Un tropiezo no es una caída. Llevas <strong>${total} días limpios</strong> en total y nadie te los quita.
-            Si puedes, habla hoy con alguien de confianza.
+            ${LazosEngine.fraseTropiezo(estadoApp.datos)}
           </p>
           <button id="btn-ok-tropiezo" class="btn-yermo-primary" style="width: 100%; padding: 10px;">${res.activarHogar ? 'Ir a El Hogar' : 'Seguir adelante'}</button>
         </div>`;

@@ -1,12 +1,13 @@
 /**
  * Catálogo de Las 4 Capas de El Hogar
  * Validación sin juicio + Evidencia de progreso + Luz prestada + Sabiduría estoica de dominio público
+ * {voc} se cambia por ", María" (el nombre de la persona) o se borra si no dio nombre.
  */
 
 export const FRASES_HOGAR = {
   // Capa 1: Validación radical (Reconocimiento sin culpa)
   VALIDACIONES: [
-    "Tiene sentido que hoy costara, Prota. El cansancio no se negocia con la fuerza de voluntad.",
+    "Tiene sentido que hoy costara{voc}. El cansancio no se negocia con la fuerza de voluntad.",
     "El cuerpo avisa cuando el terreno se pone pesado. Escucharlo no es debilidad, es prudencia.",
     "Algunos días el Yermo exige toda la atención solo para respirar y mantenerse en pie.",
     "Marcar con honestidad que hoy no se pudo es el primer paso de un sobreviviente firme.",
@@ -16,7 +17,7 @@ export const FRASES_HOGAR = {
 
   // Capa 3: Luz prestada (Aliento compasivo)
   LUZ_PRESTADA: [
-    "No necesitas hacerlo perfecto hoy, Prota. Solo volver mañana al tablón con la frente en alto.",
+    "No necesitas hacerlo perfecto hoy{voc}. Solo volver mañana al tablón con la frente en alto.",
     "El fuego del refugio no se apaga por una noche de viento frío. Las brasas siguen vivas bajo la ceniza.",
     "Un paso corto sigue siendo un paso adelante. Tu refugio te espera cuando puedas.",
     "La disciplina no es una línea recta sin tropiezos; es el arte de volver siempre al camino.",

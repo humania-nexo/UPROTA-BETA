@@ -14,6 +14,7 @@
  *    texto, accion (botón), costo { recurso: n } (lo que cuesta prepararse)
  *  protege:     id de proyecto que, si ya está construido, cuenta como preparado
  *               (aviso.siProtege es la frase que lo dice).
+ *  protegeCompanero: si vive un compañero en el refugio (lazos.js), también protege.
  *  preparado:   { texto, efecto }  resultado si la persona se preparó (o tiene el proyecto)
  *  sinPreparar: { texto, efecto }  resultado si no; costo chico y una lección
  *  libro:       id de libro que se entrega siempre (nunca se pierde)
@@ -51,13 +52,14 @@ export const EVENTOS_SEMANALES = [
     id: 'ev_zorro', nivel: 1, tipo: 'adversidad',
     titulo: 'El zorro ladronzuelo',
     npc: 'Don Chui', icono: EMO + 'naturaleza/emoji_huella_animal.png',
+    protegeCompanero: true,
     aviso: {
       texto: 'Junto al fogón hay huellas pequeñas, de cuatro dedos. Don Chui las mira y sonríe: «Es un zorro. Esta noche vuelve por los restos».',
       accion: 'Rodear el fogón con piedras y espinas (1 tabla)',
       costo: { tablas: 1 }
     },
     preparado: {
-      texto: 'El zorro llegó, olfateó las ramas espinosas y se fue sin tocar nada. Desde lejos te miró un rato, curioso.',
+      texto: 'El zorro llegó de noche, pero encontró el fogón protegido y se fue sin tocar nada. Desde lejos te miró un rato, curioso.',
       efecto: { moral: 1 }
     },
     sinPreparar: {

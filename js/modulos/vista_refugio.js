@@ -7,6 +7,9 @@ import { RefugioMundoEngine, DioramaEngine } from '../mundo/refugio_engine.js';
 import { NIVELES_REFUGIO } from '../data/niveles_refugio.js';
 import { audioProcedural } from '../core/audio_procedural.js';
 import { ProyectosEngine } from '../mundo/proyectos_engine.js';
+import { LazosEngine } from '../mundo/lazos.js';
+import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
+import { escaparHtml, nombrePersona } from '../core/nombre.js';
 
 export class VistaRefugio {
   constructor(contenedor) {
@@ -40,9 +43,10 @@ export class VistaRefugio {
         <span class="refugio-stage-tag">Nivel ${infoNivel.nivel} &bull; ${infoNivel.nombre}</span>
         <div class="refugio-titulo-row">
           <img src="assets/sprites/ui/tab_refugio.png" alt="Refugio" class="pixel-icon icon-24">
-          <span>Refugio de ${estado.perfil.nombre}</span>
+          <span>${nombrePersona(estado) ? 'Refugio de ' + escaparHtml(nombrePersona(estado)) : 'Tu refugio'}</span>
         </div>
         <p class="refugio-desc">${infoNivel.descripcion}</p>
+        ${LazosEngine.tieneCompanero(estado) ? `<p class="refugio-desc" style="color: #fed7aa;">🐾 ${LazosEngine.lineaCompanero(estado, DioramaEngine.obtenerFaseHoraria().id)}</p>` : ''}
 
         <!-- PANEL DE ENERGÍA (Oculto hasta que se descubran fuentes y almacenamiento) -->
         ${estado.bioenergia?.biciGeneradorConstruido ? `
@@ -67,6 +71,7 @@ export class VistaRefugio {
         ` : this.renderRequisitosNivel(estado, evaluacionSubida)}
       </div>
 
+      ${this.renderAvisoPendiente(estado)}
       ${this.renderProyecto(estado)}
       ${this.renderCuadernoTaller(estado)}
 
@@ -129,6 +134,12 @@ export class VistaRefugio {
     `;
 
     this.vincularProyecto(estado);
+
+    // Prepararse para el evento avisado (si antes tocó "Ahora no")
+    this.contenedor.querySelector('#btn-preparar-aviso-refugio')?.addEventListener('click', async () => {
+      const st = EventosSemanalesEngine.normalizar(estadoApp.datos);
+      if (st.enCurso && EventosSemanalesEngine.preparar(estadoApp.datos, st.enCurso.id)) await estadoApp.guardar();
+    });
 
     const btnSubir = this.contenedor.querySelector('#btn-subir-nivel-refugio');
     if (btnSubir) {
@@ -203,6 +214,31 @@ export class VistaRefugio {
   }
 
   /** Mesa de trabajo: recetas tipo "para construir esto necesitas…" con lo que ya tienes marcado. */
+  /**
+   * Evento semanal avisado y aún sin resolver: si la persona tocó "Ahora no",
+   * aquí puede prepararse hasta el día siguiente (eventos_semanales.js).
+   */
+  renderAvisoPendiente(estado) {
+    const st = EventosSemanalesEngine.normalizar(estado);
+    const ev = st.enCurso ? EventosSemanalesEngine.buscar(st.enCurso.id) : null;
+    if (!ev || !ev.aviso) return '';
+    const protegido = EventosSemanalesEngine.protegido(estado, ev);
+    const listo = st.enCurso.preparado || protegido;
+    const alcanza = EventosSemanalesEngine.alcanza(estado, ev.aviso.costo);
+    return `
+      <div class="card-yermo" style="border-color: var(--accent-rust); margin-bottom: 14px;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+          <img src="${ev.icono}" alt="" class="pixel-icon icon-24">
+          <strong style="color: var(--oro-torta-glow); font-size: 0.95rem;">Se avecina: ${ev.titulo}</strong>
+        </div>
+        <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; margin: 0 0 8px;">${ev.aviso.texto}</p>
+        ${listo
+          ? `<p style="font-size: 0.82rem; color: #86efac; margin: 0;">✅ ${protegido && !st.enCurso.preparado ? 'Lo que ya tienes te protege.' : 'Te preparaste. Mañana verás cómo te fue.'}</p>`
+          : `<button id="btn-preparar-aviso-refugio" class="btn-yermo-primary" style="width: 100%; padding: 10px; font-size: 0.88rem;" ${alcanza ? '' : 'disabled'}>${ev.aviso.accion}</button>
+             ${alcanza ? '' : '<p style="font-size: 0.76rem; color: var(--text-muted); margin: 6px 0 0;">Hoy no te alcanza. No pasa nada: mañana lo enfrentas como puedas.</p>'}`}
+      </div>`;
+  }
+
   renderProyecto(estado) {
     const recetas = ProyectosEngine.recetasActivas(estado);
     if (recetas.length === 0) return '';

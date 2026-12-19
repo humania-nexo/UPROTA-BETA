@@ -7,6 +7,8 @@
 import { NIVELES_REFUGIO } from '../data/niveles_refugio.js';
 import { ProyectosEngine } from './proyectos_engine.js';
 import { LUCES_REFUGIO } from '../data/luces_refugio.js';
+import { LazosEngine } from './lazos.js';
+import { escaparHtml } from '../core/nombre.js';
 
 export class RefugioMundoEngine {
   /**
@@ -214,7 +216,12 @@ export class DioramaEngine {
     const radioActiva = estado.comunicacion?.fase >= 1;
 
     const visibles = OBJETOS_DIORAMA.filter(o => this.objetoVisible(o, estado, nivel));
-    const objetos = visibles.map(o => this.sprite(o, estado)).join('');
+    let objetos = visibles.map(o => this.sprite(o, estado)).join('');
+    // El compañero (si la persona lo adoptó) se echa junto al fogón; sprite de Pix a la mitad
+    if (LazosEngine.tieneCompanero(estado)) {
+      const n = escaparHtml(LazosEngine.nombreCompanero(estado));
+      objetos += this.sprite({ id: 'companero', img: '../npcs/npc_perro_cimarron.png', titulo: n, x: 127, pie: 135, w: 16, h: 12 }, estado);
+    }
     // La antena aparece solo cuando la radio existe en la historia.
     const antena = radioActiva
       ? this.sprite({ id: 'antena', img: 'modulo_antena_mutil.png', titulo: 'Antena de radio (104.5 MHz)', x: 172, pie: 80, w: 16, h: 32 }, estado)

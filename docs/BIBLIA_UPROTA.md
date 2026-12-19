@@ -162,6 +162,14 @@ La comunicación se gana con progreso material:
 
 Todo se dice en el lenguaje del Yermo. Un pequeño ℹ️ junto a cada elemento importante abre una explicación en lenguaje de la vida real (qué es una senda, un faro, El Hogar) y se cierra al instante.
 
+### Lazos: el nombre, el compañero y las personas especiales
+
+Decidido por David el 19 dic 2026 (v3.11.0). La bienvenida pregunta el nombre de la persona (opcional) y desde el día 3 Don Chui la saluda cada día: «Hola, María. ¿Cómo te sientes hoy?», con tres respuestas (bien, más o menos, difícil). El día 20 aparece un cachorro herido: la persona elige darle refugio y ponerle nombre, o dejarlo ir. Si lo adopta, da +1 de ánimo al día con agua para los dos, protege del zorro y se ve junto al fogón. Los días 21 y 45 (como mucho dos veces) Don Chui pregunta por dos personas importantes de su vida real y luego las recuerda en los días difíciles, tras un tropiezo y cada 10 días: «¿Cómo está Ana? ¿Le has escrito?». Todo es opcional y solo se guarda en el teléfono.
+
+### El Tablón que crece
+
+El día 1 el Tablón solo tiene Sendas. La Torta surge con 3 días de constancia, las Cadenas con 7 y los Faros después de El Rincón Roído. No se anuncian ni salen con candado: aparecen con una ventana de «Algo ha surgido por tu constancia».
+
 ### El Hogar
 
 Es un espacio aparte, sin recursos ni números. Tiene cuatro capas: validación, evidencia del progreso real, luz prestada y sabiduría prestada. Ahí viven los libros, el Cuaderno del Náufrago y las cápsulas de tiempo (30, 66 y 180 días). Siempre cierra con algo como “tu refugio te espera cuando puedas”.
@@ -298,3 +306,4 @@ Propuesta para las fases de los Fitolantros: usar la Cronología como guía y re
 | 19 dic 2026 | Revisión completa de los documentos de diseño: se suman los tipos de misión, el transporte, los eventos semanales, los Tomos de Don Chui, la comunicación y el puente informativo. |
 | 19 dic 2026 | Modo historia, fase 1: proyectos por nivel con receta, Mesa de trabajo, día mínimo por nivel y búsqueda de piezas y herramientas en las misiones. |
 | 19 dic 2026 | Guion del año 1 aprobado por David. Modo historia, fase 2: motor de eventos semanales con los niveles 0 a 4 (14 eventos y semanas de calma), con aviso y preparación. Versión 3.10.0. |
+| 19 dic 2026 | Nombre de la persona, saludo diario de Don Chui, cachorro opcional con nombre, dos personas especiales, Tablón que crece con la constancia y aviso de evento en el Refugio. Versión 3.11.0. |

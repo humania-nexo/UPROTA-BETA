@@ -1,7 +1,9 @@
 /**
  * Componente: Onboarding Inicial Guiado (2 Pasos)
- * Paso 1: Prólogo del Colapso y Puente Vida Real.
+ * Paso 1: Prólogo del Colapso, Puente Vida Real y el nombre de la persona.
  * Paso 2: Configuración Inicial de los 4 Pilares (Piso Mínimo 1-1-1-8).
+ * Las Cadenas ya no se piden aquí (Director, 19 dic 2026): el día 1 solo existen las Sendas,
+ * y las Cadenas surgen con la constancia (js/mundo/funciones_tablon.js).
  */
 
 import { estadoApp } from '../core/estado.js';
@@ -63,6 +65,11 @@ export class ModalOnboarding {
           </div>
         </div>
 
+        <!-- El nombre de la persona (Director, 19 dic 2026): Don Chui la saluda por su nombre -->
+        <label for="input-onb-nombre" style="display: block; font-size: 0.88rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">¿Cómo te llamas?</label>
+        <input type="text" id="input-onb-nombre" class="card-yermo" maxlength="24" autocomplete="given-name" style="width: 100%; padding: 8px 10px; color: #fff; background: var(--bg-surface); margin-bottom: 4px; font-size: 0.95rem;" placeholder="Tu nombre o como te gusta que te digan">
+        <div style="font-size: 0.74rem; color: var(--text-muted); margin-bottom: 14px;">Solo se guarda en tu teléfono. Puedes dejarlo en blanco.</div>
+
         <button id="btn-onb-ir-paso-2" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 0.92rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
           <span>Entendido &bull; Trazar Mis 4 Sendas Iniciales</span>
           <img src="assets/sprites/mecanicas/mecanica_senda.png" alt="Sendas" class="pixel-icon icon-16">
@@ -71,7 +78,9 @@ export class ModalOnboarding {
     `;
 
     modalContent.querySelector('#btn-onb-ir-paso-2').addEventListener('click', () => {
-      estadoApp.datos.perfil.nombre = 'Prota';
+      const nombre = (modalContent.querySelector('#input-onb-nombre')?.value || '').trim().slice(0, 24);
+      estadoApp.datos.perfil.nombre = nombre || 'Prota';
+      estadoApp.datos.perfil.nombreElegido = !!nombre; // si es false, el juego no saluda con "Prota"
       estadoApp.datos.perfil.ciudad = 'El Yermo';
       this.abrirPaso2();
     });
@@ -227,8 +236,8 @@ export class ModalOnboarding {
         </div>
 
         <button id="btn-onb-ir-paso-3" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 0.92rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
-          <span>Siguiente: Atar 2 Cadenas Iniciales</span>
-          <img src="assets/sprites/mecanicas/cadena_firme.png" alt="Cadenas" class="pixel-icon icon-16">
+          <img src="assets/sprites/pilares/pilar_espiritu.png" alt="Fuego" class="pixel-icon icon-20">
+          <span>Reclamar Punto Cero y Comenzar</span>
         </button>
       </div>
     `;
@@ -285,173 +294,40 @@ export class ModalOnboarding {
         { nombre: hTaller, pilar: 'taller', frecuencia: frecTaller }
       ];
 
-      this.abrirPaso3(sendasConfig);
+      this.finalizar(sendasConfig);
     });
   }
 
-  static abrirPaso3(sendasConfig) {
+  /** Guarda las 4 sendas iniciales, cierra la bienvenida y lanza la guía. */
+  static async finalizar(sendasConfig) {
     const modalContainer = document.getElementById('modal-container');
-    const modalContent = document.getElementById('modal-content');
-    if (!modalContainer || !modalContent) return;
 
-    modalContent.innerHTML = `
-      <div class="onboarding-wrap">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 2px;">
-          <img src="assets/sprites/mecanicas/cadena_firme.png" alt="Cadenas" class="pixel-icon icon-24">
-          <h3 style="font-size: 1.15rem; color: var(--text-primary); margin: 0;">
-            Atar 2 Cadenas (Malos Hábitos a Romper)
-          </h3>
-        </div>
-        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.4;">
-          Una <strong>Cadena</strong> representa un hábito negativo que drena tu energía y deseas erradicar de tu vida real. Necesitas <strong>21 días continuos</strong> sin recaer para romper cada una.
-        </p>
+    const mapaLoreSendas = {
+      cuerpo: { lore: 'Patrullar perímetro y forjar tracción', icon: 'assets/sprites/emojis/habitos/emoji_correr.png' },
+      mente: { lore: 'Decodificar planos de supervivencia', icon: 'assets/sprites/emojis/habitos/emoji_pergamino.png' },
+      espiritu: { lore: 'Cuidar el fuego interior y la calma', icon: 'assets/sprites/emojis/habitos/emoji_llama_calma.png' },
+      taller: { lore: 'Purificar utensilios y sostener refugio', icon: 'assets/sprites/emojis/habitos/emoji_platos.png' }
+    };
 
-        <!-- CADENA 1 -->
-        <div style="margin-bottom: 14px; border-left: 3px solid #ef4444; padding-left: 10px;">
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <img src="assets/sprites/mecanicas/cadena_firme.png" alt="Cadena" class="pixel-icon icon-16">
-            <label style="font-size: 0.84rem; font-weight: 700; color: #fca5a5;">1. Primera Cadena a Romper:</label>
-          </div>
-          <div style="display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0;">
-            <button type="button" class="chip-sug" data-target="input-cadena-1" data-val="Desvelarme con el teléfono en la cama">Desvelarme con teléfono</button>
-            <button type="button" class="chip-sug" data-target="input-cadena-1" data-val="Fumar cigarrillos o vapear">Fumar / Vapear</button>
-            <button type="button" class="chip-sug" data-target="input-cadena-1" data-val="Tomar refrescos dulces / gaseosas">Tomar refrescos</button>
-            <button type="button" class="btn-toggle-mas" data-target-extra="extra-cadena-1">+ Más</button>
-          </div>
-          <div id="extra-cadena-1" class="extra-chips-box hidden" style="display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px;">
-            <button type="button" class="chip-sug" data-target="input-cadena-1" data-val="Comer comida chatarra / ultraprocesados">Comida chatarra</button>
-            <button type="button" class="chip-sug" data-target="input-cadena-1" data-val="Consumir pornografía / dopamina rápida">Pornografía</button>
-            <button type="button" class="chip-sug" data-target="input-cadena-1" data-val="Alcohol / Bebidas embriagantes">Consumir alcohol</button>
-          </div>
-          <input type="text" id="input-cadena-1" class="card-yermo" style="width: 100%; padding: 6px 8px; color: #fff; background: var(--bg-surface); margin-bottom: 0;" placeholder="Escribe tu mal hábito...">
-        </div>
-
-        <!-- CADENA 2 -->
-        <div style="margin-bottom: 18px; border-left: 3px solid #f97316; padding-left: 10px;">
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <img src="assets/sprites/mecanicas/cadena_tiembla.png" alt="Cadena" class="pixel-icon icon-16">
-            <label style="font-size: 0.84rem; font-weight: 700; color: #fdba74;">2. Segunda Cadena a Romper:</label>
-          </div>
-          <div style="display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0;">
-            <button type="button" class="chip-sug" data-target="input-cadena-2" data-val="Procrastinar y aplazar tareas difíciles">Procrastinar tareas</button>
-            <button type="button" class="chip-sug" data-target="input-cadena-2" data-val="Ver redes sociales al despertar">Redes al despertar</button>
-            <button type="button" class="chip-sug" data-target="input-cadena-2" data-val="Gastos impulsivos innecesarios">Gastos impulsivos</button>
-            <button type="button" class="btn-toggle-mas" data-target-extra="extra-cadena-2">+ Más</button>
-          </div>
-          <div id="extra-cadena-2" class="extra-chips-box hidden" style="display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px;">
-            <button type="button" class="chip-sug" data-target="input-cadena-2" data-val="Comer por ansiedad sin hambre">Comer por ansiedad</button>
-            <button type="button" class="chip-sug" data-target="input-cadena-2" data-val="Quejarme sin proponer soluciones">Quejas continuas</button>
-            <button type="button" class="chip-sug" data-target="input-cadena-2" data-val="Quedarme sentado más de 2 horas">Sedentarismo largo</button>
-          </div>
-          <input type="text" id="input-cadena-2" class="card-yermo" style="width: 100%; padding: 6px 8px; color: #fff; background: var(--bg-surface); margin-bottom: 0;" placeholder="Escribe tu segundo mal hábito...">
-        </div>
-
-        <button id="btn-onb-guardar-todo" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 0.92rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
-          <img src="assets/sprites/pilares/pilar_espiritu.png" alt="Fuego" class="pixel-icon icon-20">
-          <span>Reclamar Punto Cero y Comenzar</span>
-        </button>
-      </div>
-    `;
-
-    // Vincular chips de sugerencias
-    modalContent.querySelectorAll('.chip-sug').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-target');
-        const val = btn.getAttribute('data-val');
-        const input = modalContent.querySelector(`#${targetId}`);
-        if (input) {
-          input.value = val;
-          input.focus();
-        }
-      });
-    });
-
-    // Botones + Más
-    modalContent.querySelectorAll('.btn-toggle-mas').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const extraId = btn.getAttribute('data-target-extra');
-        const box = modalContent.querySelector(`#${extraId}`);
-        if (box) {
-          box.classList.toggle('hidden');
-          btn.textContent = box.classList.contains('hidden') ? '+ Más' : '− Menos';
-        }
-      });
-    });
-
-    modalContent.querySelector('#btn-onb-guardar-todo').addEventListener('click', async () => {
-      const c1 = modalContent.querySelector('#input-cadena-1').value.trim() || 'Desvelarme con el teléfono en la cama';
-      const c2 = modalContent.querySelector('#input-cadena-2').value.trim() || 'Procrastinar y aplazar tareas difíciles';
-
-      const mapaLoreSendas = {
-        cuerpo: { lore: 'Patrullar perímetro y forjar tracción', icon: 'assets/sprites/emojis/habitos/emoji_correr.png' },
-        mente: { lore: 'Decodificar planos de supervivencia', icon: 'assets/sprites/emojis/habitos/emoji_pergamino.png' },
-        espiritu: { lore: 'Cuidar el fuego interior y la calma', icon: 'assets/sprites/emojis/habitos/emoji_llama_calma.png' },
-        taller: { lore: 'Purificar utensilios y sostener refugio', icon: 'assets/sprites/emojis/habitos/emoji_platos.png' }
-      };
-
-      // Agregar las 4 sendas con su frecuencia y dualidad Lore/Real
-      for (const s of sendasConfig) {
-        await estadoApp.agregarSenda(s.nombre, s.pilar, s.frecuencia || 'diario');
-        const nueva = estadoApp.datos.sendas[estadoApp.datos.sendas.length - 1];
-        if (nueva) {
-          nueva.nombreLore = mapaLoreSendas[s.pilar]?.lore || s.nombre;
-          nueva.accionReal = s.nombre;
-          nueva.icono = mapaLoreSendas[s.pilar]?.icon || 'assets/sprites/mecanicas/mecanica_senda.png';
-        }
+    // Agregar las 4 sendas con su frecuencia y dualidad Lore/Real
+    for (const s of sendasConfig) {
+      await estadoApp.agregarSenda(s.nombre, s.pilar, s.frecuencia || 'diario');
+      const nueva = estadoApp.datos.sendas[estadoApp.datos.sendas.length - 1];
+      if (nueva) {
+        nueva.nombreLore = mapaLoreSendas[s.pilar]?.lore || s.nombre;
+        nueva.accionReal = s.nombre;
+        nueva.icono = mapaLoreSendas[s.pilar]?.icon || 'assets/sprites/mecanicas/mecanica_senda.png';
       }
+    }
 
-      // Helper para detectar Lore e Icono según texto de Cadena
-      const obtenerLoreCadena = (texto) => {
-        const t = (texto || '').toLowerCase();
-        if (t.includes('fumar') || t.includes('vapear') || t.includes('cigarro') || t.includes('tabaco')) {
-          return { lore: 'Inhalar polvo rojo y vapores tóxicos', icon: 'assets/sprites/emojis/habitos/emoji_cadena_cigarro.png' };
-        }
-        if (t.includes('teléfono') || t.includes('celular') || t.includes('redes') || t.includes('pantalla') || t.includes('desvelar')) {
-          return { lore: 'Atadura a la pantalla lumínica', icon: 'assets/sprites/emojis/habitos/emoji_cadena_celular.png' };
-        }
-        if (t.includes('procrastinar') || t.includes('aplazar') || t.includes('postergar') || t.includes('inercia')) {
-          return { lore: 'Trampa de la inercia y desidia', icon: 'assets/sprites/emojis/habitos/emoji_cadena_reloj_arena.png' };
-        }
-        if (t.includes('chatarra') || t.includes('dulce') || t.includes('azúcar') || t.includes('refresco') || t.includes('gaseosa') || t.includes('comida')) {
-          return { lore: 'Consumo de raciones adulteradas', icon: 'assets/sprites/emojis/habitos/emoji_cadena_dulce.png' };
-        }
-        if (t.includes('alcohol') || t.includes('beber') || t.includes('cerveza') || t.includes('licor')) {
-          return { lore: 'Trago embriagante del desierto', icon: 'assets/sprites/emojis/habitos/emoji_cadena_copa.png' };
-        }
-        if (t.includes('gasto') || t.includes('comprar') || t.includes('dinero')) {
-          return { lore: 'Fuga de recursos y chatarra', icon: 'assets/sprites/emojis/habitos/emoji_alcancia.png' };
-        }
-        return { lore: texto, icon: 'assets/sprites/mecanicas/cadena_firme.png' };
-      };
+    estadoApp.datos.perfil.onboardingCompletado = true;
+    await estadoApp.guardar();
 
-      // Agregar las 2 cadenas con Lore y figuras dinámicas
-      await estadoApp.agregarCadena(c1);
-      const cad1 = estadoApp.datos.cadenas[estadoApp.datos.cadenas.length - 1];
-      if (cad1) {
-        const info1 = obtenerLoreCadena(c1);
-        cad1.nombreLore = info1.lore;
-        cad1.accionReal = c1;
-        cad1.icono = info1.icon;
-      }
+    modalContainer?.classList.add('hidden');
 
-      await estadoApp.agregarCadena(c2);
-      const cad2 = estadoApp.datos.cadenas[estadoApp.datos.cadenas.length - 1];
-      if (cad2) {
-        const info2 = obtenerLoreCadena(c2);
-        cad2.nombreLore = info2.lore;
-        cad2.accionReal = c2;
-        cad2.icono = info2.icon;
-      }
-
-      estadoApp.datos.perfil.onboardingCompletado = true;
-      await estadoApp.guardar();
-
-      modalContainer.classList.add('hidden');
-
-      // Lanzar el Tour Guiado interactivo de reconocimiento
-      setTimeout(() => {
-        TourGuiado.iniciar();
-      }, 300);
-    });
+    // Lanzar el Tour Guiado interactivo de reconocimiento
+    setTimeout(() => {
+      TourGuiado.iniciar();
+    }, 300);
   }
 }

@@ -11,6 +11,8 @@ import { VistaMisiones } from './modulos/vista_misiones.js';
 import { VistaComunicacion } from './modulos/vista_comunicacion.js';
 import { VistaHogar } from './modulos/vista_hogar.js';
 import { ModalSabiduria, TourGuiado, ModalBitacoraMatutina, ModalEventoHistoria } from './modulos/modal_sabiduria.js';
+import { ModalSaludo, ModalCachorro, ModalPersonasEspeciales } from './modulos/modal_lazos.js';
+import { ModalFuncionNueva } from './modulos/modal_funcion_nueva.js';
 import { ColaModales } from './modulos/cola_modales.js';
 import { ModalModuloNuevo } from './modulos/modal_modulo_nuevo.js';
 import { ModalHidratacion } from './modulos/modal_hidratacion.js';
@@ -79,11 +81,13 @@ class App {
 
   /**
    * Ventanas al abrir la app, una por una (antes se abrían todas a la vez y se pisaban).
-   * Orden: onboarding → bitácora de ayer → informe de expedición → visitas de NPC → lecturas del día.
+   * Orden: onboarding → saludo de Don Chui → bitácora de ayer → informe de expedición → visitas de NPC
+   * → cachorro → personas especiales → pestaña nueva → función nueva → agua → lecturas del día.
    */
   secuenciaDeApertura() {
     return ColaModales.ejecutar([
       () => ModalOnboarding.mostrarSiEsNecesario(),
+      () => ModalSaludo.mostrarSiCorresponde(),
       () => ModalBitacoraMatutina.mostrarSiCorresponde(),
       () => {
         const informe = estadoApp.datos.informeMisionPendiente;
@@ -93,7 +97,10 @@ class App {
         return true;
       },
       () => ModalEventoHistoria.mostrarSiCorresponde(),
+      () => ModalCachorro.mostrarSiCorresponde(),
+      () => ModalPersonasEspeciales.mostrarSiCorresponde(),
       () => ModalModuloNuevo.mostrarSiCorresponde(),
+      () => ModalFuncionNueva.mostrarSiCorresponde(),
       () => ModalHidratacion.mostrarSiCorresponde(),
       () => ModalSabiduria.mostrarSiCorresponde()
     ]);
