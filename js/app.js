@@ -11,6 +11,8 @@ import { VistaComunicacion } from './modulos/vista_comunicacion.js';
 import { VistaHogar } from './modulos/vista_hogar.js';
 import { ModalSabiduria, TourGuiado, ModalBitacoraMatutina, ModalEventoHistoria } from './modulos/modal_sabiduria.js';
 import { ColaModales } from './modulos/cola_modales.js';
+import { ModalModuloNuevo } from './modulos/modal_modulo_nuevo.js';
+import { ModulosEngine } from './mundo/modulos_desbloqueo.js';
 import { ModalOnboarding } from './modulos/modal_onboarding.js';
 import { ModalCentroAyuda } from './modulos/modal_centro_ayuda.js';
 import { SplashScreen } from './modulos/splash_screen.js';
@@ -88,6 +90,7 @@ class App {
         return true;
       },
       () => ModalEventoHistoria.mostrarSiCorresponde(),
+      () => ModalModuloNuevo.mostrarSiCorresponde(),
       () => ModalSabiduria.mostrarSiCorresponde()
     ]);
   }
@@ -127,16 +130,6 @@ class App {
       });
     }
 
-    const btnSilencio = document.getElementById('btn-silencio-top');
-    if (btnSilencio) {
-      btnSilencio.addEventListener('click', async () => {
-        const nuevo = !audioProcedural.silenciado;
-        audioProcedural.setSilenciado(nuevo);
-        estadoApp.datos.audioSilenciado = nuevo;
-        await estadoApp.guardar();
-      });
-    }
-
     const btnCentroAyuda = document.getElementById('btn-centro-ayuda');
     if (btnCentroAyuda) {
       btnCentroAyuda.addEventListener('click', () => {
@@ -165,7 +158,7 @@ class App {
         
         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
           <img src="assets/sprites/emojis/emociones/emoji_fuego_ardiente.png" alt="Ambiente" class="pixel-icon icon-24">
-          <h3 style="color: var(--oro-torta-glow); font-size: 1.05rem; margin: 0;">Paisajes Sonoros de Enfoque (0 KB)</h3>
+          <h3 style="color: var(--oro-torta-glow); font-size: 1.05rem; margin: 0;">Sonido y Paisajes de Calma</h3>
         </div>
         <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 12px;">
           Sintetizados en tiempo real mediante Web Audio API para aislarte del ruido, concentrarte al estudiar/trabajar o calmar la mente antes de dormir.
@@ -210,6 +203,10 @@ class App {
           </div>
         </div>
 
+        <button id="btn-silencio-general" class="btn-yermo-secondary" style="width: 100%; padding: 10px; font-size: 0.9rem; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; border-radius: var(--radius-sm);" aria-pressed="${audioProcedural.silenciado ? 'true' : 'false'}">
+          ${audioProcedural.silenciado ? '🔊 Activar el sonido de la app' : '🔇 Silenciar todo (efectos y paisajes)'}
+        </button>
+
         ${activo ? `
           <button id="btn-detener-ambiente" class="btn-yermo-secondary" style="width: 100%; padding: 10px; font-size: 0.82rem; border-color: #ef4444; color: #fca5a5; font-weight: bold; cursor: pointer; border-radius: var(--radius-sm);">
             ⏹️ Detener Paisaje Sonoro
@@ -234,15 +231,16 @@ class App {
       card.addEventListener('click', () => {
         const tipo = card.dataset.tipo;
         // Elegir un paisaje es pedir sonido: si estaba silenciado, se reactiva
-        if (audioProcedural.silenciado) {
-          audioProcedural.setSilenciado(false);
-          estadoApp.datos.audioSilenciado = false;
-          estadoApp.guardar();
-        }
+        if (audioProcedural.silenciado) this.alternarSilencio(false);
         audioProcedural.startAmbienteProcedural(tipo, duracionSeleccionada);
         modalContainer.classList.add('hidden');
         audioProcedural.playClick();
       });
+    });
+
+    modalContent.querySelector('#btn-silencio-general')?.addEventListener('click', async () => {
+      await this.alternarSilencio(!audioProcedural.silenciado);
+      modalContainer.classList.add('hidden');
     });
 
     modalContent.querySelector('#btn-detener-ambiente')?.addEventListener('click', () => {
@@ -259,20 +257,28 @@ class App {
   actualizarBotonesAudio() {
     const silenciado = audioProcedural.silenciado;
     const ambiente = audioProcedural.getAmbienteActivo();
-    const ico = document.getElementById('ico-silencio-top');
-    const btn = document.getElementById('btn-silencio-top');
+    const ico = document.getElementById('ico-sonido-top');
     if (ico) ico.textContent = silenciado ? '🔇' : '🔊';
-    if (btn) {
-      btn.setAttribute('aria-pressed', silenciado ? 'true' : 'false');
-      btn.title = silenciado ? 'Activar el sonido' : 'Silenciar todo el sonido';
-      btn.setAttribute('aria-label', btn.title);
-    }
     const nombres = { fogon: 'Fogón', lluvia: 'Lluvia', radio_portadora: 'Radio' };
     const txt = document.getElementById('txt-ambiente-top');
-    if (txt) txt.textContent = ambiente ? `${nombres[ambiente] || 'Sonando'} ⏹` : 'Calma';
+    if (txt) txt.textContent = ambiente ? `${nombres[ambiente] || 'Sonando'} ⏹` : (silenciado ? 'Silencio' : 'Calma');
+  }
+
+  async alternarSilencio(valor) {
+    audioProcedural.setSilenciado(valor);
+    estadoApp.datos.audioSilenciado = valor;
+    await estadoApp.guardar();
+  }
+
+  /** Resalta una pestaña recién abierta hasta que la persona la visite. */
+  marcarTabNueva(tab) {
+    document.querySelector(`.nav-tab-btn[data-tab="${tab}"]`)?.classList.add('tab-nueva');
   }
 
   cambiarTab(nuevoTab) {
+    // Pestañas aún no abiertas por la historia: quedarse en el Tablón
+    if (!ModulosEngine.disponible(estadoApp.datos, nuevoTab)) nuevoTab = 'tablon';
+    document.querySelector(`.nav-tab-btn[data-tab="${nuevoTab}"]`)?.classList.remove('tab-nueva');
     this.tabActual = nuevoTab;
 
     // Actualizar botones inferiores
@@ -311,17 +317,17 @@ class App {
     if (resProv) resProv.textContent = estado.recursos.provisiones;
     if (resAgua) resAgua.textContent = `${estado.recursos.aguaLitros}L`;
 
-    // Visibilidad dinámica de pestañas (Sin spoilers)
-    const btnRadio = document.getElementById('nav-btn-radio');
-    if (btnRadio) {
-      btnRadio.classList.toggle('hidden', (estado.comunicacion?.fase || 0) < 1);
-    }
-
+    // Visibilidad paulatina de pestañas (sin spoilers): ver js/mundo/modulos_desbloqueo.js
+    document.querySelectorAll('.app-bottom-nav .nav-tab-btn[data-tab]').forEach(btn => {
+      btn.classList.toggle('hidden', !ModulosEngine.disponible(estado, btn.getAttribute('data-tab')));
+    });
     const btnHogarTop = document.getElementById('btn-ir-hogar-top');
-    const btnHogarNav = document.getElementById('nav-btn-hogar');
-    const mostrarHogar = !!estado.hogarDesbloqueado;
-    if (btnHogarTop) btnHogarTop.classList.toggle('hidden', !mostrarHogar);
-    if (btnHogarNav) btnHogarNav.classList.toggle('hidden', !mostrarHogar);
+    if (btnHogarTop) btnHogarTop.classList.toggle('hidden', !ModulosEngine.disponible(estado, 'hogar'));
+    // La barra de pestañas solo aparece cuando hay más de una
+    const nav = document.querySelector('.app-bottom-nav');
+    const abiertas = document.querySelectorAll('.app-bottom-nav .nav-tab-btn:not(.hidden)').length;
+    if (nav) nav.classList.toggle('nav-una-sola', abiertas <= 1);
+    if (!ModulosEngine.disponible(estado, this.tabActual)) this.tabActual = 'tablon';
 
     // Renderizar vista actual activa
     if (this.vistas[this.tabActual]) {

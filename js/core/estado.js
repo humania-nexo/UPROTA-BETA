@@ -12,6 +12,7 @@ import { OBJETOS_SABIDURIA } from '../data/sabiduria_textos.js';
 import { RELIQUIAS_BODEGA } from '../data/reliquias_bodega.js';
 import { fechaLocal, diasEntre } from './fecha.js';
 import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
+import { ModulosEngine } from '../mundo/modulos_desbloqueo.js';
 
 export class EstadoApp {
   static CLAVE_ESTADO = 'uprota_estado_v1';
@@ -76,6 +77,7 @@ export class EstadoApp {
       objetosSabiduriaInventario: [], // Libros entregados por NPCs a lo largo de la historia
       sabiduriaVistaPorLibro: {}, // { objetoId: 'YYYY-MM-DD' } última lectura mostrada
       eventosPendientes: [], // Visitas de NPC por mostrar al abrir la app
+      modulosPresentados: ['tablon'], // Pestañas ya presentadas (desbloqueo paulatino)
       audioSilenciado: false,
       reliquiasBodegaDesbloqueadas: ['reliquia_poeta', 'reliquia_dharma', 'reliquia_euthanasys'],
       sabiduriaVistoHoy: false,
@@ -101,6 +103,19 @@ export class EstadoApp {
           }
         });
         SabiduriaDiariaEngine.normalizarEstado(this.datos);
+        ModulosEngine.normalizarEstado(this.datos);
+        // Íconos de cadenas que apuntaban a archivos inexistentes (versiones anteriores)
+        const ICONOS_CORREGIDOS = {
+          emoji_celular_alerta: 'emoji_cadena_celular', emoji_reloj_arena: 'emoji_cadena_reloj_arena',
+          emoji_cigarro_apagado: 'emoji_cadena_cigarro', emoji_dulce_procesado: 'emoji_cadena_dulce',
+          emoji_copa_licor: 'emoji_cadena_copa'
+        };
+        [...(this.datos.cadenas || []), ...(this.datos.sendas || [])].forEach(item => {
+          if (typeof item.icono !== 'string') return;
+          Object.entries(ICONOS_CORREGIDOS).forEach(([viejo, nuevo]) => {
+            item.icono = item.icono.replace(`/${viejo}.png`, `/${nuevo}.png`);
+          });
+        });
       } else {
         await this.guardar();
       }

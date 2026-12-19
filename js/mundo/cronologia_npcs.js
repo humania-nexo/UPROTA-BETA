@@ -151,6 +151,8 @@ export class CronologiaEngine {
       if (estado.objetosSabiduriaActivos.length < MAX_LIBROS_ACTIVOS && !estado.objetosSabiduriaActivos.includes(ID_BIBLIA)) {
         estado.objetosSabiduriaActivos.push(ID_BIBLIA);
       }
+      // La biblioteca vive en El Hogar: con el primer libro se abre esa pestaña
+      estado.hogarDesbloqueado = true;
       eventosActivados.push({
         id: 'evento_don_chui_biblia',
         titulo: 'El Manual que de Verdad Salva: La Biblia de Don Chui',

@@ -39,11 +39,11 @@ export class VistaTablon {
   obtenerIconoDefaultCadena(c) {
     if (c.icono) return c.icono;
     const n = (c.nombreLore || c.nombre || '').toLowerCase();
-    if (n.includes('celular') || n.includes('telefono') || n.includes('pantalla') || n.includes('redes')) return 'assets/sprites/emojis/habitos/emoji_celular_alerta.png';
-    if (n.includes('fumar') || n.includes('cigarro') || n.includes('vapear') || n.includes('polvo rojo')) return 'assets/sprites/emojis/habitos/emoji_cigarro_apagado.png';
-    if (n.includes('procrastinar') || n.includes('desidia') || n.includes('inercia')) return 'assets/sprites/emojis/habitos/emoji_reloj_arena.png';
-    if (n.includes('azucar') || n.includes('refresco') || n.includes('dulce')) return 'assets/sprites/emojis/habitos/emoji_dulce_procesado.png';
-    if (n.includes('alcohol') || n.includes('bebida') || n.includes('copa')) return 'assets/sprites/emojis/habitos/emoji_copa_licor.png';
+    if (n.includes('celular') || n.includes('telefono') || n.includes('pantalla') || n.includes('redes')) return 'assets/sprites/emojis/habitos/emoji_cadena_celular.png';
+    if (n.includes('fumar') || n.includes('cigarro') || n.includes('vapear') || n.includes('polvo rojo')) return 'assets/sprites/emojis/habitos/emoji_cadena_cigarro.png';
+    if (n.includes('procrastinar') || n.includes('desidia') || n.includes('inercia')) return 'assets/sprites/emojis/habitos/emoji_cadena_reloj_arena.png';
+    if (n.includes('azucar') || n.includes('refresco') || n.includes('dulce')) return 'assets/sprites/emojis/habitos/emoji_cadena_dulce.png';
+    if (n.includes('alcohol') || n.includes('bebida') || n.includes('copa')) return 'assets/sprites/emojis/habitos/emoji_cadena_copa.png';
     return 'assets/sprites/mecanicas/cadena_firme.png';
   }
 
@@ -667,7 +667,7 @@ export class VistaTablon {
     const modalContent = document.getElementById('modal-content');
     if (!modalContainer || !modalContent) return;
 
-    let iconoSeleccionado = 'assets/sprites/emojis/habitos/emoji_cigarro_apagado.png';
+    let iconoSeleccionado = 'assets/sprites/emojis/habitos/emoji_cadena_cigarro.png';
 
     modalContent.innerHTML = `
       <div class="modal-crear-wrap">

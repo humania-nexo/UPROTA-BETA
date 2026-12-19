@@ -7,6 +7,7 @@ import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
 import { estadoApp } from '../core/estado.js';
 import { CadenasEngine } from '../core/cadenas_engine.js';
 import { fechaLocal } from '../core/fecha.js';
+import { ModulosEngine } from '../mundo/modulos_desbloqueo.js';
 
 export class ModalSabiduria {
   /**
@@ -186,16 +187,16 @@ export class TourGuiado {
       texto: 'Los malos hábitos a erradicar en 21 días. Toca la tarjeta cada noche para tu reporte sincero: día limpio o recaída con puente que tiembla.'
     },
     {
-      selector: '.bottom-nav',
-      titulo: 'Navegación del Yermo',
-      icono: 'assets/sprites/ui/tab_misiones.png',
-      texto: 'Viaja entre el Tablón de hábitos, tu Refugio evolutivo, las Expediciones diarias de 24h, la Radio de Don Chui y el resguardo de El Hogar.'
-    },
-    {
-      selector: '.recursos-grid',
+      selector: '.recursos-strip',
       titulo: 'Almacén de Recursos',
       icono: 'assets/sprites/recursos/recurso_tablas.png',
       texto: 'Tus tablas, clavos, provisiones y agua pura. Úsalos para mejorar tu base y no desfallecer ante el desgaste en el Yermo.'
+    },
+    {
+      selector: '.app-bottom-nav',
+      titulo: 'Un Paso a la Vez',
+      icono: 'assets/sprites/ui/tab_refugio.png',
+      texto: () => ModulosEngine.textoGuiaNavegacion(estadoApp.datos)
     }
   ];
 
@@ -258,37 +259,44 @@ export class TourGuiado {
     }
 
     try {
-      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Salto inmediato (no "smooth"): así la medición de abajo ya ve la posición final
+      targetEl.scrollIntoView({ behavior: 'auto', block: 'center' });
     } catch (e) {}
 
     setTimeout(() => {
       const rect = targetEl.getBoundingClientRect();
       const padding = 8;
+      const altoVisible = window.visualViewport ? window.visualViewport.height : window.innerHeight;
 
-      spotlight.style.top = `${Math.max(0, rect.top - padding)}px`;
-      spotlight.style.left = `${Math.max(0, rect.left - padding)}px`;
-      spotlight.style.width = `${rect.width + padding * 2}px`;
-      spotlight.style.height = `${rect.height + padding * 2}px`;
+      // Recortar el recuadro a la pantalla (hay elementos más altos que el celular)
+      const top = Math.max(4, rect.top - padding);
+      const bottom = Math.min(altoVisible - 4, rect.bottom + padding);
+      spotlight.style.top = `${top}px`;
+      spotlight.style.left = `${Math.max(4, rect.left - padding)}px`;
+      spotlight.style.width = `${Math.min(window.innerWidth - 8, rect.width + padding * 2)}px`;
+      spotlight.style.height = `${Math.max(0, bottom - top)}px`;
 
-      const espacioAbajo = window.innerHeight - rect.bottom;
-      const tooltipArriba = espacioAbajo < 220 && rect.top > 200;
+      // La tarjeta se ancla arriba o abajo de la pantalla, del lado contrario al elemento,
+      // respetando las barras del sistema. Nunca queda fuera de la vista.
+      const centroElemento = (top + bottom) / 2;
+      const tooltipArriba = centroElemento > altoVisible / 2;
       const esUltimo = index === this.pasos.length - 1;
 
       tooltip.innerHTML = `
         <div class="tour-tooltip-header">
           <div class="tour-tooltip-title">
-            <img src="${paso.icono}" alt="Paso" class="pixel-icon icon-20">
+            <img src="${paso.icono}" alt="" class="pixel-icon icon-20">
             <span>${paso.titulo}</span>
           </div>
           <span class="tour-tooltip-step">${index + 1} / ${this.pasos.length}</span>
         </div>
-        <p class="tour-tooltip-body">${paso.texto}</p>
+        <p class="tour-tooltip-body">${typeof paso.texto === 'function' ? paso.texto() : paso.texto}</p>
         <div class="tour-tooltip-actions">
-          <button id="btn-tour-saltar" class="btn-yermo-secondary" style="padding: 4px 10px; font-size: 0.74rem; color: var(--text-muted);">
-            Saltar Guía
+          <button id="btn-tour-saltar" class="btn-yermo-secondary" style="padding: 8px 12px; font-size: 0.8rem; color: var(--text-muted);">
+            Saltar guía
           </button>
-          <button id="btn-tour-siguiente" class="btn-yermo-primary" style="padding: 6px 14px; font-size: 0.8rem;">
-            ${esUltimo ? '¡Comenzar Supervivencia! ➔' : 'Siguiente ➔'}
+          <button id="btn-tour-siguiente" class="btn-yermo-primary" style="padding: 10px 16px; font-size: 0.9rem;">
+            ${esUltimo ? '¡Comenzar! ➔' : 'Siguiente ➔'}
           </button>
         </div>
       `;
@@ -297,11 +305,11 @@ export class TourGuiado {
       tooltip.style.transform = 'translateX(-50%)';
 
       if (tooltipArriba) {
-        tooltip.style.top = 'auto';
-        tooltip.style.bottom = `${Math.max(10, window.innerHeight - rect.top + 14)}px`;
-      } else {
         tooltip.style.bottom = 'auto';
-        tooltip.style.top = `${Math.max(10, rect.bottom + 14)}px`;
+        tooltip.style.top = 'calc(env(safe-area-inset-top) + 12px)';
+      } else {
+        tooltip.style.top = 'auto';
+        tooltip.style.bottom = 'calc(env(safe-area-inset-bottom) + 12px)';
       }
 
       tooltip.querySelector('#btn-tour-saltar').addEventListener('click', () => this.finalizar());
@@ -309,7 +317,7 @@ export class TourGuiado {
         this.pasoActual++;
         this.mostrarPaso(this.pasoActual);
       });
-    }, 280);
+    }, 60);
   }
 
   static async finalizar() {
