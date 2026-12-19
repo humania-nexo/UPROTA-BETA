@@ -48,20 +48,20 @@ export const CREDITOS_LECTURA = {
     traductor: 'Traducción de UPROTA a partir de la versión inglesa de Lionel Giles (1910). Traducido por Claudia (inteligencia artificial del equipo de Sapiencia Clan)',
     edicion: 'Sun Tzu on the Art of War, Londres, 1910 (sin los comentarios de Giles)',
     fuente: 'Wikisource en inglés',
-    licencia: 'Obra original y versión inglesa: dominio público'
+    licencia: 'Obra original y versión inglesa: dominio público. Traducción al español: CC BY-SA 4.0 (puedes copiarla y compartirla citando a UPROTA)'
   },
   obj_tao_te_ching: {
     autor: 'Lao Tse',
     traductor: 'Traducción de UPROTA a partir de la versión inglesa de James Legge (1891). Traducido por Claudia (inteligencia artificial del equipo de Sapiencia Clan)',
     edicion: 'The Tâo Teh King, Sacred Books of the East, vol. 39, Oxford, 1891',
     fuente: 'Wikisource en inglés',
-    licencia: 'Obra original y versión inglesa: dominio público'
+    licencia: 'Obra original y versión inglesa: dominio público. Traducción al español: CC BY-SA 4.0 (puedes copiarla y compartirla citando a UPROTA)'
   },
   obj_dhammapada: {
     autor: 'Tradición budista (atribuido al Buda)',
     traductor: 'Traducción de UPROTA a partir de la versión inglesa de Friedrich Max Müller (1881). Traducido por Claudia (inteligencia artificial del equipo de Sapiencia Clan)',
     edicion: 'The Dhammapada, Sacred Books of the East, vol. 10, Oxford, 1881',
     fuente: 'Wikisource en inglés',
-    licencia: 'Obra original y versión inglesa: dominio público'
+    licencia: 'Obra original y versión inglesa: dominio público. Traducción al español: CC BY-SA 4.0 (puedes copiarla y compartirla citando a UPROTA)'
   }
 };

@@ -8,7 +8,7 @@ Lista viva de trabajo pendiente acordado con el Director (David). Actualizada: 2
 - [x] **Lista de libros actualizada (decisión de David).** Salen Marco Aurelio y el Hagakure; entran el Dhammapada (traducir de Max Müller, 1881) y El apoyo mutuo de Kropotkin (1902). Falta unificar `docs/diseno/UPROTA_Objetos_Sabiduria_Diaria.md` y la Cronología.
 - [ ] **Nietzsche:** Humano, demasiado humano (La España Moderna, Madrid, hacia 1900, traductor sin confirmar: "créditos a quien corresponda") en PDF escaneado de la UANL; hay que corregir el OCR.
 - [ ] **Entrega por historia:** hoy solo la Biblia (día 60) y el Arte de la Guerra (día 290) tienen momento de entrega. Ver el borrador del modo historia.
-- [x] **Fase 2: traducir del inglés (hecha).** El Arte de la Guerra (Lionel Giles, 1910, sin sus comentarios), Tao Te Ching (James Legge, 1891) y Dhammapada (Max Müller, 1881, 423 versos). Crédito: "Traducción de UPROTA a partir de… Traducido por Claudia (inteligencia artificial del equipo de Sapiencia Clan)". Falta que David decida la licencia de nuestras traducciones.
+- [x] **Fase 2: traducir del inglés (hecha).** El Arte de la Guerra (Lionel Giles, 1910, sin sus comentarios), Tao Te Ching (James Legge, 1891) y Dhammapada (Max Müller, 1881, 423 versos). Crédito: "Traducción de UPROTA a partir de… Traducido por Claudia (inteligencia artificial del equipo de Sapiencia Clan)". Licencia de nuestras traducciones: CC BY-SA 4.0 (decidido por David).
 - [ ] **Fase 3:** Los Cinco Anillos (japonés, 1645), El apoyo mutuo (largo; edición española de traductor desconocido o traducir del inglés) y Nietzsche.
 
 ## Historia y mecánicas
