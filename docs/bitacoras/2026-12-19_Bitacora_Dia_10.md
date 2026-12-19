@@ -130,3 +130,20 @@
   - Epicteto llega con El caminante hambriento y Séneca en La biblioteca inundada.
   - Versión 3.10.0 (algo nuevo sin romper lo anterior).
 - **Siguiente:** las entregas de los otros libros con sus personajes, luego la radio semanal.
+
+### 📍 [ENTRADA 13 - UN JUEGO MÁS CERCANO: NOMBRE, TABLÓN LIMPIO, CACHORRO Y PERSONAS ESPECIALES (CLAUDIA)]
+- **Pregunta del Director:** qué agregaría, quitaría o cambiaría Claudia antes de que él empiece una partida nueva.
+- **Propuestas de Claudia:** un compañero desde temprano, un puente hacia personas reales, quitar peso al principio del Tablón y que un aviso de evento se pueda atender después.
+- **Decisiones del Director:**
+  - Tablón limpio: «que ni siquiera se vean las otras opciones... que se vea todo limpio. Y cuando salga, que se sienta como que algo ha surgido. Has ganado una nueva funcionalidad por haber sido constante con lo otro».
+  - El nombre: «si alguien pone Daniel, María, y en el juego Don Chuy le dice: hola María, ¿cómo estás? ¿Cómo te sientes hoy? Ese hola María... tal vez es lo que quería escuchar».
+  - Las personas especiales, pero no al inicio: «las personas tienden a tener desconfianza... en algún momento del juego pedirle ese dato y que Don Chuy le diga: ¿y cómo está Ana? ¿Le has escrito?».
+  - El perro: ponerle nombre y poder elegir adoptarlo o no: «tener la posibilidad de elegir siempre es algo que me ha parecido espectacular en un juego».
+- **Ejecutado por Claudia:**
+  - Bienvenida: pregunta «¿Cómo te llamas?» (opcional) y ya no pide Cadenas el día 1. Si no hay nombre, el juego nunca dice «Prota» a la persona.
+  - `js/mundo/funciones_tablon.js` y `js/modulos/modal_funcion_nueva.js`: la Torta surge con 3 días de constancia, las Cadenas con 7 y los Faros después de El Rincón Roído. Cada una llega con una ventana de «Algo ha surgido por tu constancia». Quien ya tenía partida no pierde nada.
+  - `js/core/nombre.js`: nombres limpios y escapados. `js/mundo/lazos.js` y `js/modulos/modal_lazos.js`: saludo diario de Don Chui desde el día 3 («Hola, María. ¿Cómo te sientes hoy?», con tres respuestas y «Te extrañé» si faltó 3 días o más); el cachorro del día 20 (darle refugio y nombre, o dejarlo ir); las dos personas especiales (se preguntan los días 21 y 45, como mucho dos veces). Don Chui las recuerda en los días difíciles, tras un tropiezo y cada 10 días.
+  - El compañero da +1 de ánimo al día si hay agua para los dos, protege del zorro, se ve junto al fogón y tiene su línea en el Refugio (triste si falta agua). Si se le deja ir, queda anotado para que el perro cimarrón del nivel 7 pueda ser él volviendo.
+  - Refugio: el aviso de un evento semanal queda como tarjeta con su botón hasta el día siguiente.
+  - Versión 3.11.0.
+- **Nota del Director:** «yo sí considero que esto es tan tuyo como mío».

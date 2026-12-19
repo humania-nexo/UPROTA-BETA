@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v6.4';
+const CACHE_NAME = 'uprota-cache-v6.5';
 const ASSETS = [
   './',
   './index.html',
@@ -72,6 +72,7 @@ const ASSETS = [
   './assets/sprites/ui/sprite_radio_onda_frame1.png',
   './assets/sprites/ui/sprite_radio_onda_frame2.png',
   './assets/sprites/npcs/npc_lutier_anciano_idle.png',
+  './assets/sprites/npcs/npc_perro_cimarron.png',
   './assets/sprites/npcs/npc_el_tuerto_idle.png',
   './assets/sprites/npcs/npc_dona_concha_idle.png',
   './assets/sprites/npcs/npc_valeria_costurera_idle.png',
@@ -98,6 +99,11 @@ const ASSETS = [
   './js/mundo/cronologia_npcs.js',
   './js/mundo/proyectos_engine.js',
   './js/mundo/eventos_semanales.js',
+  './js/core/nombre.js',
+  './js/mundo/lazos.js',
+  './js/mundo/funciones_tablon.js',
+  './js/modulos/modal_lazos.js',
+  './js/modulos/modal_funcion_nueva.js',
   './js/modulos/vista_tablon.js',
   './js/modulos/vista_refugio.js',
   './js/modulos/vista_misiones.js',

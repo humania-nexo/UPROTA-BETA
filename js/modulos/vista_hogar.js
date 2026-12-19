@@ -4,6 +4,7 @@
  */
 
 import { FRASES_HOGAR } from '../data/frases_estoicas.js';
+import { vocativo } from '../core/nombre.js';
 import { DISPARADORES_MICRO_JOURNALING, PLANTILLAS_CAPSULAS_TIEMPO } from '../data/cuaderno_naufrago_textos.js';
 import { OBJETOS_SABIDURIA } from '../data/sabiduria_textos.js';
 import { RELIQUIAS_BODEGA } from '../data/reliquias_bodega.js';
@@ -24,8 +25,9 @@ export class VistaHogar {
     const luzIndex = Math.floor(Math.random() * FRASES_HOGAR.LUZ_PRESTADA.length);
     const sabIndex = Math.floor(Math.random() * FRASES_HOGAR.SABIDURIA_ESTOICA.length);
 
-    const validacion = FRASES_HOGAR.VALIDACIONES[valIndex];
-    const luz = FRASES_HOGAR.LUZ_PRESTADA[luzIndex];
+    const voc = vocativo(estado);
+    const validacion = FRASES_HOGAR.VALIDACIONES[valIndex].replace('{voc}', voc);
+    const luz = FRASES_HOGAR.LUZ_PRESTADA[luzIndex].replace('{voc}', voc);
     const sabiduria = FRASES_HOGAR.SABIDURIA_ESTOICA[sabIndex];
 
     const fechaHoy = fechaLocal();

@@ -15,6 +15,8 @@
  * El día 7 lo ocupa "El Rincón Roído" (cronologia_npcs.js); el motor empieza en el día 13.
  */
 import { EVENTOS_SEMANALES, SEMANAS_DE_CALMA } from '../data/eventos_semanales.js';
+import { LazosEngine } from './lazos.js';
+import { escaparHtml } from '../core/nombre.js';
 
 const PRIMER_DIA_AVISO = 13;
 const RECURSOS = ['aguaLitros', 'provisiones', 'moral', 'tablas', 'clavos'];
@@ -54,6 +56,11 @@ export class EventosSemanalesEngine {
     return !!idProyecto && (datos.taller?.proyectosCompletados || []).includes(idProyecto);
   }
 
+  /** ¿Lo construido (o el compañero) ya protege de este evento? */
+  static protegido(datos, ev) {
+    return this.proyectoListo(datos, ev?.protege) || (!!ev?.protegeCompanero && LazosEngine.tieneCompanero(datos));
+  }
+
   /**
    * Se llama una vez por cambio de día (EstadoApp.verificarCambioDeDia).
    * Devuelve ventanas para la cola de eventos de la historia (ModalEventoHistoria).
@@ -86,13 +93,16 @@ export class EventosSemanalesEngine {
 
   /** Ventana del aviso, con el botón de preparación si alcanza. */
   static ventanaAviso(datos, ev) {
-    const protegido = this.proyectoListo(datos, ev.protege);
+    const protegido = this.protegido(datos, ev);
+    const frase = ev.protegeCompanero && LazosEngine.tieneCompanero(datos) && !this.proyectoListo(datos, ev.protege)
+      ? `${escaparHtml(LazosEngine.nombreCompanero(datos))} ya olfateó el rastro y esta noche va a vigilar.`
+      : (ev.aviso.siProtege || 'Por suerte, lo que ya construiste te protege.');
     return {
       id: 'aviso_' + ev.id,
       titulo: 'Se avecina: ' + ev.titulo,
       npc: ev.npc,
       icono: ev.icono,
-      desc: ev.aviso.texto + (protegido ? ' ' + (ev.aviso.siProtege || 'Por suerte, lo que ya construiste te protege.') : ''),
+      desc: ev.aviso.texto + (protegido ? ' ' + frase : ''),
       // Lo lee ModalEventoHistoria para pintar el botón de preparación
       preparacion: protegido ? null : {
         eventoId: ev.id,
@@ -122,7 +132,7 @@ export class EventosSemanalesEngine {
   static resolver(datos) {
     const st = this.normalizar(datos);
     const ev = this.buscar(st.enCurso.id);
-    const preparado = st.enCurso.preparado || this.proyectoListo(datos, ev?.protege);
+    const preparado = st.enCurso.preparado || this.protegido(datos, ev);
     st.enCurso = null;
     if (!ev) return this.semanaDeCalma(datos);
 

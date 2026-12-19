@@ -11,6 +11,8 @@ import { CronologiaEngine } from '../mundo/cronologia_npcs.js';
 import { OBJETOS_SABIDURIA } from '../data/sabiduria_textos.js';
 import { RELIQUIAS_BODEGA } from '../data/reliquias_bodega.js';
 import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
+import { FuncionesTablonEngine } from '../mundo/funciones_tablon.js';
+import { LazosEngine } from '../mundo/lazos.js';
 import { ProyectosEngine } from '../mundo/proyectos_engine.js';
 import { fechaLocal, diasEntre } from './fecha.js';
 import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
@@ -29,6 +31,8 @@ export class EstadoApp {
     this.datos = this.generarEstadoInicial();
     ProyectosEngine.normalizarEstado(this.datos);
     EventosSemanalesEngine.normalizar(this.datos);
+    FuncionesTablonEngine.normalizarEstado(this.datos);
+    LazosEngine.normalizar(this.datos);
   }
 
   generarEstadoInicial() {
@@ -88,6 +92,9 @@ export class EstadoApp {
       sabiduriaVistaPorLibro: {}, // { objetoId: 'YYYY-MM-DD' } última lectura mostrada
       eventosPendientes: [], // Visitas de NPC por mostrar al abrir la app
       eventosSemanales: null, // Motor de eventos semanales (ver EventosSemanalesEngine.normalizar)
+      lazos: null, // Saludo, cachorro y personas especiales (ver LazosEngine.normalizar)
+      funcionesDesbloqueadas: null, // Torta, Cadenas y Faros surgen con la constancia (funciones_tablon.js)
+      funcionesPresentadas: null,
       modulosPresentados: ['tablon'], // Pestañas ya presentadas (desbloqueo paulatino)
       audioSilenciado: false,
       avisoAguaFecha: null, // Último día en que se mostró el aviso amable de agua baja
@@ -118,6 +125,8 @@ export class EstadoApp {
         ModulosEngine.normalizarEstado(this.datos);
         ProyectosEngine.normalizarEstado(this.datos);
         EventosSemanalesEngine.normalizar(this.datos);
+        FuncionesTablonEngine.normalizarEstado(this.datos);
+        LazosEngine.normalizar(this.datos);
         // Sendas anteriores al historial diario: empiezan a medirse desde hoy (con días de gracia)
         (this.datos.sendas || []).forEach(s => {
           if (!s.historial) { s.historial = {}; s.historialDesde = fechaLocal(); }
@@ -137,6 +146,8 @@ export class EstadoApp {
       } else {
         ProyectosEngine.normalizarEstado(this.datos);
         EventosSemanalesEngine.normalizar(this.datos);
+        FuncionesTablonEngine.normalizarEstado(this.datos);
+        LazosEngine.normalizar(this.datos);
         await this.guardar();
       }
       this.verificarCambioDeDia();
@@ -161,6 +172,8 @@ export class EstadoApp {
       this.datos.ultimaFechaAcceso = hoy;
       this.datos.perfil.diaSupervivencia = (this.datos.perfil.diaSupervivencia || 1) + diasPasados;
       this.datos.sabiduriaVistoHoy = false;
+      // Lazos: cuántos días faltó (Don Chui lo nota en el saludo) y la compañía del cachorro
+      LazosEngine.normalizar(this.datos).diasAusente = diasPasados;
 
       // Si había una misión enviada ayer, resolverla y crear el informe de expedición
       if (this.datos.misionDespachadaHoy) {
@@ -194,6 +207,8 @@ export class EstadoApp {
         this.datos.recursos.provisiones = 0;
         this.datos.recursos.moral = Math.max(0, this.datos.recursos.moral - 2);
       }
+
+      LazosEngine.beneficioDiario(this.datos);
 
       // Evaluación de triggers y eventos cronológicos (Días 1 a 90+)
       const eventos = CronologiaEngine.evaluarProgreso(this.datos) || [];
@@ -360,6 +375,8 @@ export class EstadoApp {
     this.datos = estadoRestaurado;
     ProyectosEngine.normalizarEstado(this.datos);
     EventosSemanalesEngine.normalizar(this.datos);
+    FuncionesTablonEngine.normalizarEstado(this.datos);
+    LazosEngine.normalizar(this.datos);
     await this.guardar();
     return true;
   }

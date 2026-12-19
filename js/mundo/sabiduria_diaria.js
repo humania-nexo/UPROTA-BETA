@@ -84,7 +84,7 @@ export class SabiduriaDiariaEngine {
     if (objetosActivos.length >= MAX_LIBROS_ACTIVOS) {
       return {
         exito: false,
-        razon: `Ya llevas ${MAX_LIBROS_ACTIVOS} libros contigo, Prota. Pocas lecturas bien leídas valen más que muchas a medias. Guarda uno en el estante para equipar este.`
+        razon: `Ya llevas ${MAX_LIBROS_ACTIVOS} libros contigo. Pocas lecturas bien leídas valen más que muchas a medias. Guarda uno en el estante para equipar este.`
       };
     }
 

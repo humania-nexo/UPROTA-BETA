@@ -4,12 +4,14 @@
  * que se hidrate. Cada día bajo de agua se muestra un solo aviso, con texto que rota.
  */
 
+import { vocativo } from '../core/nombre.js';
+
 export const UMBRAL_AGUA_BAJA = 2; // litros: lo que se consume en un día
 
 const MENSAJES_BAJA = [
-  'Te quedan pocos litros en el bidón. El cuerpo es casi todo agua: el del Prota y el tuyo. ¿Ya tomaste un vaso hoy?',
+  'Te quedan pocos litros en el bidón. El cuerpo es casi todo agua: el del refugio y el tuyo. ¿Ya tomaste un vaso hoy?',
   'El agua se está acabando en el refugio. Antes de seguir, sírvete un vaso de agua de verdad. Tu cuerpo lo agradece.',
-  'Don Chui siempre dice: "Primero el agua, luego todo lo demás." Hidrátate tú también, Prota.',
+  'Don Chui siempre dice: "Primero el agua, luego todo lo demás." Hidrátate tú también{voc}.',
   'Quedan pocas reservas. Un sorbo ahora vale más que cualquier botín. ¿Cuánta agua llevas hoy?'
 ];
 
@@ -30,6 +32,6 @@ export class HidratacionEngine {
   static mensaje(estado, fechaISO) {
     const lista = this.nivel(estado) === 'vacio' ? MENSAJES_SIN_AGUA : MENSAJES_BAJA;
     const n = (fechaISO || '').split('-').reduce((a, x) => a + Number(x || 0), 0);
-    return lista[n % lista.length];
+    return lista[n % lista.length].replace('{voc}', vocativo(estado));
   }
 }
