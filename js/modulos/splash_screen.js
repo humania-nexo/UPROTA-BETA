@@ -6,6 +6,7 @@
  * Desarrollado con Pixel Art de Pix y Audio Procedural a 0 KB de Hertz.
  */
 
+import { UPROTA_VERSION } from '../core/version.js';
 import { audioProcedural } from '../core/audio_procedural.js';
 
 export class SplashScreen {
@@ -41,7 +42,7 @@ export class SplashScreen {
               <span>ENTRAR AL REFUGIO</span>
               <span class="btn-arrow">➔</span>
             </button>
-            <div class="uprota-version-tag">v3.8 • SAPIENSIA Clan</div>
+            <div class="uprota-version-tag">v${UPROTA_VERSION} • SAPIENSIA Clan</div>
           </div>
         </div>
       </div>

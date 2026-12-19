@@ -1,8 +1,9 @@
 /**
- * Archivo Principal de Entrada (Bootstrap y Orquestación) — UPROTA v3.8
+ * Archivo Principal de Entrada (Bootstrap y Orquestación) — UPROTA (versión en js/core/version.js)
  */
 
 import { estadoApp } from './core/estado.js';
+import { UPROTA_VERSION } from './core/version.js';
 import { audioProcedural } from './core/audio_procedural.js';
 import { VistaTablon } from './modulos/vista_tablon.js';
 import { VistaRefugio } from './modulos/vista_refugio.js';
@@ -26,7 +27,7 @@ class App {
   }
 
   async iniciar() {
-    console.log('Iniciando UPROTA v3.8 (SAPIENSIA Clan)...');
+    console.log(`Iniciando UPROTA v${UPROTA_VERSION} (SAPIENSIA Clan)...`);
 
     // Inicializar listener de instalación PWA
     ModalCentroAyuda.init();
