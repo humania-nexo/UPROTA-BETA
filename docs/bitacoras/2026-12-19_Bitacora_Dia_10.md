@@ -86,3 +86,8 @@
   - Todos van en el manifiesto con la autoría de Claudia, para distinguirlos de los de Pix. Total: 252 emojis.
 - **Aprobación del Director:** «Muy bien» (tanda 1) y «Pues para mí están geniales» (tanda 2).
 - **Siguiente:** hábitos y cadenas que faltan, en tandas que se muestran antes de entrar al juego.
+
+### 📍 [ENTRADA 08 - TANDA 3: HÁBITOS Y CADENAS (CLAUDIA)]
+- **Ejecutado por Claudia:** 35 emojis nuevos en la categoría de hábitos. Son 29 hábitos (cocinar, lavar ropa, planchar, tender la cama, sacar la basura, regar plantas, llamar a alguien, escribir una carta, perro, gato, meditar, rezar, idioma, estudiar, diario, calendario, lista de tareas, trabajo, billetera, música, guitarra, pintar, cantar, ensalada, vitaminas, arreglarse, regalo, familia y nadar) y 6 cadenas (apuestas, comida chatarra, refresco, drogas, videojuegos y compras). Total: 287 emojis.
+- **Decisión del Director:** no dibujar la hoja de marihuana, porque «es un objeto de culto prácticamente». En su lugar va un concepto general de «Drogas» con un símbolo negativo (jeringa y pastilla dentro de un círculo de prohibido), para no nombrar ni mostrar ninguna sustancia en particular.
+- **Aprobación del Director:** «Muy bien».

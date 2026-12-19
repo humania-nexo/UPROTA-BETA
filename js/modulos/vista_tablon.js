@@ -481,7 +481,7 @@ export class VistaTablon {
             <span style="font-size: 0.8rem; color: var(--text-secondary);">Figura de la Senda</span>
           </div>
           <button type="button" id="btn-cambiar-glifo" class="btn-yermo-secondary" style="padding: 4px 10px; font-size: 0.74rem;">
-            Elegir Figura (200 Emojis)
+            Elegir Figura
           </button>
         </div>
 
@@ -596,7 +596,7 @@ export class VistaTablon {
             <span style="font-size: 0.8rem; color: var(--text-secondary);">Figura Asignada</span>
           </div>
           <button type="button" id="btn-crear-cambiar-glifo" class="btn-yermo-secondary" style="padding: 4px 10px; font-size: 0.74rem;">
-            Elegir Figura (200 Emojis)
+            Elegir Figura
           </button>
         </div>
 
@@ -707,7 +707,7 @@ export class VistaTablon {
             <span style="font-size: 0.8rem; color: var(--text-secondary);">Figura de la Cadena</span>
           </div>
           <button type="button" id="btn-cadena-cambiar-glifo" class="btn-yermo-secondary" style="padding: 4px 10px; font-size: 0.74rem;">
-            Elegir Figura (200 Emojis)
+            Elegir Figura
           </button>
         </div>
 
@@ -867,7 +867,7 @@ export class VistaTablon {
             <span style="font-size: 0.8rem; color: var(--text-secondary);">Figura de la Cadena</span>
           </div>
           <button type="button" id="btn-cambiar-cadena-glifo" class="btn-yermo-secondary" style="padding: 4px 10px; font-size: 0.74rem;">
-            Elegir Figura (200 Emojis)
+            Elegir Figura
           </button>
         </div>
 
