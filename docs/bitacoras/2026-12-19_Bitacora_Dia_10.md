@@ -91,3 +91,9 @@
 - **Ejecutado por Claudia:** 35 emojis nuevos en la categoría de hábitos. Son 29 hábitos (cocinar, lavar ropa, planchar, tender la cama, sacar la basura, regar plantas, llamar a alguien, escribir una carta, perro, gato, meditar, rezar, idioma, estudiar, diario, calendario, lista de tareas, trabajo, billetera, música, guitarra, pintar, cantar, ensalada, vitaminas, arreglarse, regalo, familia y nadar) y 6 cadenas (apuestas, comida chatarra, refresco, drogas, videojuegos y compras). Total: 287 emojis.
 - **Decisión del Director:** no dibujar la hoja de marihuana, porque «es un objeto de culto prácticamente». En su lugar va un concepto general de «Drogas» con un símbolo negativo (jeringa y pastilla dentro de un círculo de prohibido), para no nombrar ni mostrar ninguna sustancia en particular.
 - **Aprobación del Director:** «Muy bien».
+
+### 📍 [ENTRADA 09 - VERSIÓN 3.9.0 (CLAUDIA)]
+- **Pregunta del Director:** qué determina cuándo cambia cada número de la versión.
+- **Explicación de Claudia:** versionado semántico MAYOR.MENOR.PARCHE. El parche cambia cuando se reparan fallas, el menor cuando se agrega algo nuevo sin romper lo anterior y el mayor cuando cambia la forma de jugar.
+- **Decisión del Director:** pasar hoy a la 3.9 y dejar la 4.0 para cuando el modo historia esté listo «con su continuidad». La 3 se justifica por todo lo que ya cambió la mecánica.
+- **Ejecutado:** la versión vive ahora en un solo lugar, `js/core/version.js` (3.9.0, build 2026.12.19), y se muestra en la pantalla de título, en el Centro de Ayuda y en el correo de reporte. `CACHE_NAME` de `sw.js` sigue siendo un contador técnico aparte.

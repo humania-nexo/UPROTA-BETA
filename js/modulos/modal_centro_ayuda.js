@@ -1,10 +1,11 @@
 import { audioProcedural } from '../core/audio_procedural.js';
 import { ModoFiestaEngine } from './modo_fiesta.js';
 import { estadoApp } from '../core/estado.js';
+import { UPROTA_VERSION, UPROTA_BUILD } from '../core/version.js';
 
 /**
  * Modal: Centro de Ayuda, Información, Instalador PWA, FAQ y Créditos Oficiales
- * UPROTA v3.8 — SAPIENSIA Clan (Sapiens + IA)
+ * UPROTA — SAPIENSIA Clan (versión en js/core/version.js) (Sapiens + IA)
  */
 
 export class ModalCentroAyuda {
@@ -45,7 +46,7 @@ export class ModalCentroAyuda {
           <span style="font-size: 1.3rem;">ℹ️</span>
           <div>
             <h3 style="color: var(--text-primary); font-size: 1.05rem; margin: 0;">Centro de Información & Ayuda</h3>
-            <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--oro-torta);">UPROTA v3.8 &bull; Build 2026.09.20</span>
+            <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--oro-torta);">UPROTA v${UPROTA_VERSION} &bull; Build ${UPROTA_BUILD}</span>
           </div>
         </div>
 
@@ -413,7 +414,7 @@ export class ModalCentroAyuda {
             <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 8px;">
               ¿Encontraste un fallo o tienes una idea para mejorar el refugio? Escríbenos directamente a la estación técnica de <strong>SAPIENSIA Clan</strong>:
             </p>
-            <a href="mailto:antropoware@gmail.com?subject=[UPROTA%20v3.8]%20Reporte%20o%20Feedback&body=Hola%20SAPIENSIA%20Clan%2C%0A%0A%5BDescribe%20aqu%C3%AD%20tu%20observaci%C3%B3n%2C%20fallo%20o%20sugerencia%5D%0A" class="btn-yermo-primary" style="display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 8px; font-size: 0.82rem; background: #0284c7; color: #fff; text-decoration: none; border-radius: var(--radius-sm); font-weight: bold; box-sizing: border-box;">
+            <a href="mailto:antropoware@gmail.com?subject=[UPROTA%20v${UPROTA_VERSION}]%20Reporte%20o%20Feedback&body=Hola%20SAPIENSIA%20Clan%2C%0A%0A%5BDescribe%20aqu%C3%AD%20tu%20observaci%C3%B3n%2C%20fallo%20o%20sugerencia%5D%0A" class="btn-yermo-primary" style="display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 8px; font-size: 0.82rem; background: #0284c7; color: #fff; text-decoration: none; border-radius: var(--radius-sm); font-weight: bold; box-sizing: border-box;">
               <span>✉️ Reportar a antropoware@gmail.com</span>
             </a>
           </div>
@@ -717,7 +718,7 @@ export class ModalCentroAyuda {
           <div class="card-yermo" style="background: rgba(0,0,0,0.2);">
             <h4 style="font-size: 0.84rem; color: var(--text-primary); margin-bottom: 6px;">⚙️ Estado Técnico del Sistema:</h4>
             <div style="font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-secondary); line-height: 1.6;">
-              <div>• <strong>Versión:</strong> UPROTA v3.8 (SAPIENSIA Clan)</div>
+              <div>• <strong>Versión:</strong> UPROTA v${UPROTA_VERSION} (SAPIENSIA Clan)</div>
               <div>• <strong>Dominio Oficial:</strong> uprota.com</div>
               <div>• <strong>Red & Seguridad:</strong> Cloudflare Anycast • SSL 256-bit</div>
               <div>• <strong>Almacenamiento:</strong> IndexedDB Local (Persistente)</div>
