@@ -7,7 +7,10 @@ export const LIBROS_LECTURA = {
   obj_biblia: { archivo: 'libros/obj_biblia.json', pesoMB: 4.1 },
   obj_enquiridion_epicteto: { archivo: 'libros/obj_enquiridion_epicteto.json', pesoMB: 0.05 },
   obj_arte_prudencia_gracian: { archivo: 'libros/obj_arte_prudencia_gracian.json', pesoMB: 0.2 },
-  obj_cartas_lucilio_seneca: { archivo: 'libros/obj_cartas_lucilio_seneca.json', pesoMB: 0.3 }
+  obj_cartas_lucilio_seneca: { archivo: 'libros/obj_cartas_lucilio_seneca.json', pesoMB: 0.3 },
+  obj_arte_guerra_sun_tzu: { archivo: 'libros/obj_arte_guerra_sun_tzu.json', pesoMB: 0.06 },
+  obj_tao_te_ching: { archivo: 'libros/obj_tao_te_ching.json', pesoMB: 0.06 },
+  obj_dhammapada: { archivo: 'libros/obj_dhammapada.json', pesoMB: 0.07 }
 };
 
 /** Créditos que se muestran antes de descargar (el archivo trae los mismos). */
@@ -39,5 +42,26 @@ export const CREDITOS_LECTURA = {
     edicion: 'Wikisource en español (traducción en curso: faltan algunas cartas)',
     fuente: 'Wikisource en español',
     licencia: 'CC BY-SA 4.0'
+  },
+  obj_arte_guerra_sun_tzu: {
+    autor: 'Sun Tzu',
+    traductor: 'Traducción de UPROTA a partir de la versión inglesa de Lionel Giles (1910). Traducido por Claudia (inteligencia artificial del equipo de Sapiencia Clan)',
+    edicion: 'Sun Tzu on the Art of War, Londres, 1910 (sin los comentarios de Giles)',
+    fuente: 'Wikisource en inglés',
+    licencia: 'Obra original y versión inglesa: dominio público'
+  },
+  obj_tao_te_ching: {
+    autor: 'Lao Tse',
+    traductor: 'Traducción de UPROTA a partir de la versión inglesa de James Legge (1891). Traducido por Claudia (inteligencia artificial del equipo de Sapiencia Clan)',
+    edicion: 'The Tâo Teh King, Sacred Books of the East, vol. 39, Oxford, 1891',
+    fuente: 'Wikisource en inglés',
+    licencia: 'Obra original y versión inglesa: dominio público'
+  },
+  obj_dhammapada: {
+    autor: 'Tradición budista (atribuido al Buda)',
+    traductor: 'Traducción de UPROTA a partir de la versión inglesa de Friedrich Max Müller (1881). Traducido por Claudia (inteligencia artificial del equipo de Sapiencia Clan)',
+    edicion: 'The Dhammapada, Sacred Books of the East, vol. 10, Oxford, 1881',
+    fuente: 'Wikisource en inglés',
+    licencia: 'Obra original y versión inglesa: dominio público'
   }
 };
