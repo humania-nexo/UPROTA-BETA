@@ -10,6 +10,7 @@ import { RELIQUIAS_BODEGA } from '../data/reliquias_bodega.js';
 import { SabiduriaDiariaEngine, MAX_LIBROS_ACTIVOS } from '../mundo/sabiduria_diaria.js';
 import { audioProcedural } from '../core/audio_procedural.js';
 import { estadoApp, RELIQUIAS_ACTIVAS } from '../core/estado.js';
+import { LectorLibros } from './lector_libros.js';
 import { fechaLocal } from '../core/fecha.js';
 
 export class VistaHogar {
@@ -226,6 +227,11 @@ export class VistaHogar {
                 <p style="font-size: 0.74rem; color: var(--text-secondary); line-height: 1.35; margin: 0;">
                   ${libro.desc}
                 </p>
+                ${LectorLibros.tieneLectura(libro.id) ? `
+                  <button class="btn-leer-libro btn-yermo-secondary" data-id="${libro.id}" style="width: 100%; margin-top: 8px; padding: 8px; font-size: 0.8rem; border-color: #38bdf8; color: #bae6fd; cursor: pointer;">
+                    📖 Leer el libro completo
+                  </button>` : `
+                  <div style="margin-top: 8px; font-size: 0.72rem; color: var(--text-muted); text-align: center;">📖 Lectura completa: en preparación</div>`}
               </div>
             `;
           }).join('')}
@@ -380,6 +386,11 @@ export class VistaHogar {
         audioProcedural.playClick();
       });
     }
+
+    // Leer libro completo (descarga opcional)
+    this.contenedor.querySelectorAll('.btn-leer-libro').forEach(btn => {
+      btn.addEventListener('click', () => LectorLibros.abrir(btn.dataset.id));
+    });
 
     // 3. Crear Nueva Cápsula de Tiempo (Modal)
     const btnNuevaCapsula = this.contenedor.querySelector('#btn-nueva-capsula');
