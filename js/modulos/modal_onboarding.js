@@ -404,19 +404,19 @@ export class ModalOnboarding {
       const obtenerLoreCadena = (texto) => {
         const t = (texto || '').toLowerCase();
         if (t.includes('fumar') || t.includes('vapear') || t.includes('cigarro') || t.includes('tabaco')) {
-          return { lore: 'Inhalar polvo rojo y vapores tóxicos', icon: 'assets/sprites/emojis/habitos/emoji_cigarro_apagado.png' };
+          return { lore: 'Inhalar polvo rojo y vapores tóxicos', icon: 'assets/sprites/emojis/habitos/emoji_cadena_cigarro.png' };
         }
         if (t.includes('teléfono') || t.includes('celular') || t.includes('redes') || t.includes('pantalla') || t.includes('desvelar')) {
-          return { lore: 'Atadura a la pantalla lumínica', icon: 'assets/sprites/emojis/habitos/emoji_celular_alerta.png' };
+          return { lore: 'Atadura a la pantalla lumínica', icon: 'assets/sprites/emojis/habitos/emoji_cadena_celular.png' };
         }
         if (t.includes('procrastinar') || t.includes('aplazar') || t.includes('postergar') || t.includes('inercia')) {
-          return { lore: 'Trampa de la inercia y desidia', icon: 'assets/sprites/emojis/habitos/emoji_reloj_arena.png' };
+          return { lore: 'Trampa de la inercia y desidia', icon: 'assets/sprites/emojis/habitos/emoji_cadena_reloj_arena.png' };
         }
         if (t.includes('chatarra') || t.includes('dulce') || t.includes('azúcar') || t.includes('refresco') || t.includes('gaseosa') || t.includes('comida')) {
-          return { lore: 'Consumo de raciones adulteradas', icon: 'assets/sprites/emojis/habitos/emoji_dulce_procesado.png' };
+          return { lore: 'Consumo de raciones adulteradas', icon: 'assets/sprites/emojis/habitos/emoji_cadena_dulce.png' };
         }
         if (t.includes('alcohol') || t.includes('beber') || t.includes('cerveza') || t.includes('licor')) {
-          return { lore: 'Trago embriagante del desierto', icon: 'assets/sprites/emojis/habitos/emoji_copa_licor.png' };
+          return { lore: 'Trago embriagante del desierto', icon: 'assets/sprites/emojis/habitos/emoji_cadena_copa.png' };
         }
         if (t.includes('gasto') || t.includes('comprar') || t.includes('dinero')) {
           return { lore: 'Fuga de recursos y chatarra', icon: 'assets/sprites/emojis/habitos/emoji_alcancia.png' };

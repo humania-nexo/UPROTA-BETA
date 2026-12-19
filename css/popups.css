@@ -3,13 +3,15 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh; /* alto real visible en móvil (sin barras del navegador/sistema) */
   background-color: rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 100;
-  padding: 16px;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) 12px;
 }
 
 .modal-card {
@@ -19,7 +21,9 @@
   width: 100%;
   max-width: 460px;
   max-height: 90vh;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 20px;
   box-shadow: var(--shadow-card);
   position: relative;
@@ -80,7 +84,10 @@
   padding: 14px 16px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 15px rgba(217, 119, 6, 0.3);
   z-index: 2002;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 45vh;
+  max-height: 45dvh;
+  overflow-y: auto;
+  transition: opacity 0.2s ease;
 }
 
 .tour-tooltip-header {
@@ -109,7 +116,7 @@
 }
 
 .tour-tooltip-body {
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
   line-height: 1.45;
   margin-bottom: 12px;
@@ -439,4 +446,26 @@
 
 .fade-in {
   opacity: 1 !important;
+}
+
+
+/* Móvil: el contenido de las ventanas usa todo el alto visible y el botón principal
+   del final queda siempre a la vista (pegado abajo) aunque el texto sea largo. */
+.modal-card > div[style*="max-height"] {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.modal-card > div > .btn-yermo-primary:last-child,
+.modal-card > div > .modal-actions:last-child {
+  position: sticky;
+  bottom: -20px; /* compensa el padding inferior de .modal-card */
+  z-index: 2;
+  box-shadow: 0 -12px 16px var(--bg-surface-elevated);
+}
+
+@media (max-width: 420px) {
+  .modal-card {
+    padding: 16px 14px 20px 14px;
+  }
 }

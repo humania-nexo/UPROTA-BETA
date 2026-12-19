@@ -4,6 +4,14 @@ Todos los cambios relevantes de la arquitectura y desarrollo de UPROTA quedan re
 
 ---
 
+## [3.9.1-primeros-dias-movil] - 2026-12-19
+### Corregido y añadido (pedido del Director tras probar en Android)
+- **Pestañas paulatinas** (`js/mundo/modulos_desbloqueo.js`): día 1 solo Tablón; día 2 Refugio; día 3 Misiones; El Hogar con el primer libro (o tras 3 recaídas); Radio con la historia. Cada pestaña nueva se presenta con una ventana breve (`js/modulos/modal_modulo_nuevo.js`), una por apertura.
+- **Móvil:** ventanas al alto visible real (`100dvh`) y márgenes de las barras del sistema; el botón principal de cada ventana queda pegado abajo y siempre visible. La barra inferior respeta la barra de gestos.
+- **Guía inicial:** la tarjeta se ancla arriba o abajo y nunca sale de la pantalla; el recuadro se recorta a la pantalla; selectores corregidos (los pasos de recursos y navegación nunca se mostraban).
+- **Sonido en un solo botón:** el botón de la cabecera muestra 🔊/🔇 y abre la ventana de paisajes con "Silenciar todo".
+- **Íconos rotos de Cadenas:** 5 rutas a imágenes inexistentes corregidas (también en datos guardados).
+
 ## [3.9.0-pulido-testeo-1] - 2026-12-19
 ### Corregido (revisión de código con Claude, pedida por el Director)
 - **Service Worker:** no se instalaba nunca porque `ASSETS` tenía una ruta repetida (`cache.addAll` falla entero). Faltaban `cuaderno_naufrago_textos.js` y `eventos_ruta_24h.js`, sin los cuales la app no arranca sin internet. Ahora usa *stale-while-revalidate*: abre al instante desde caché y baja la versión nueva para la siguiente apertura. Caché `uprota-cache-v4.3`.
