@@ -231,7 +231,7 @@ export class LectorLibros {
       texto.style.fontSize = `${pref.fuente}rem`;
       const sec = libro.secciones[s];
       if (p === 0) texto.appendChild(el('h4', 'font-family: inherit; color: var(--oro-torta-glow); font-size: 1.05em; margin: 0 0 10px;', sec.titulo));
-      paginas[p].forEach(par => texto.appendChild(el('p', 'margin: 0 0 0.9em;', par)));
+      paginas[p].forEach(par => texto.appendChild(el('p', 'margin: 0 0 0.9em; white-space: pre-line;', par)));
       // Créditos al final del libro
       if (s === libro.secciones.length - 1 && p === paginas.length - 1) {
         texto.appendChild(el('p', 'text-align: center; color: var(--text-muted); margin-top: 18px;', '— Fin —'));
