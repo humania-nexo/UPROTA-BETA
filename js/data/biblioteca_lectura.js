@@ -12,7 +12,8 @@ export const LIBROS_LECTURA = {
   obj_tao_te_ching: { archivo: 'libros/obj_tao_te_ching.json', pesoMB: 0.06 },
   obj_dhammapada: { archivo: 'libros/obj_dhammapada.json', pesoMB: 0.07 },
   obj_humano_demasiado_humano: { archivo: 'libros/obj_humano_demasiado_humano.json', pesoMB: 0.56 },
-  obj_cinco_anillos_musashi: { archivo: 'libros/obj_cinco_anillos_musashi.json', pesoMB: 0.1 }
+  obj_cinco_anillos_musashi: { archivo: 'libros/obj_cinco_anillos_musashi.json', pesoMB: 0.1 },
+  obj_apoyo_mutuo_kropotkin: { archivo: 'libros/obj_apoyo_mutuo_kropotkin.json', pesoMB: 0.5 }
 };
 
 /** Créditos que se muestran antes de descargar (el archivo trae los mismos). */
@@ -79,5 +80,12 @@ export const CREDITOS_LECTURA = {
     edicion: 'Escrito en 1645. Edición digital de Elejandría (2022)',
     fuente: 'Elejandría',
     licencia: 'Obra original de 1645: dominio público. Traducción al español publicada por Elejandría como obra de dominio público. Si alguien con derechos sobre esta traducción lo pide, la retiramos.'
+  },
+  obj_apoyo_mutuo_kropotkin: {
+    autor: 'Piotr Kropotkin',
+    traductor: 'Traducción de UPROTA a partir de la versión inglesa original del autor (1902). Traducido por Claudia (inteligencia artificial del equipo de Sapiencia Clan)',
+    edicion: 'Mutual Aid: A Factor of Evolution, Londres, Heinemann, 1902. Sin notas al pie ni apéndice',
+    fuente: 'Wikisource en inglés',
+    licencia: 'Obra original y versión inglesa: dominio público. Traducción al español: CC BY-SA 4.0 (puedes copiarla y compartirla citando a UPROTA)'
   }
 };
