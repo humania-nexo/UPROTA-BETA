@@ -525,8 +525,10 @@ export class ModalBitacoraMatutina {
           s.diasCumplidos = (s.diasCumplidos || 0) + 1;
           s.diasTotales = (s.diasTotales || 0) + 1;
           s.rachaActual = (s.rachaActual || 0) + 1;
+          s.mejorRacha = Math.max(s.mejorRacha || 0, s.rachaActual);
+          const regreso = (s.fallosSeguidos || 0) > 0;
           s.fallosSeguidos = 0;
-          estadoApp.datos.recursos.tablas = (estadoApp.datos.recursos.tablas || 0) + 1;
+          estadoApp.datos.recursos.tablas = (estadoApp.datos.recursos.tablas || 0) + (regreso ? 2 : 1);
         } else {
           if (yaContada) {
             // La marcó, pero al final no la hizo: deshacer lo sumado
@@ -536,11 +538,15 @@ export class ModalBitacoraMatutina {
           }
           s.diasFallados = (s.diasFallados || 0) + 1;
           s.diasTotales = (s.diasTotales || 0) + 1;
-          s.rachaActual = 0;
+          // Nunca fallar dos veces: la primera falla se perdona, la segunda seguida reinicia la racha
+          const primeraFalla = (s.fallosSeguidos || 0) === 0;
           s.fallosSeguidos = (s.fallosSeguidos || 0) + 1;
+          if (!primeraFalla) s.rachaActual = 0;
         }
         s.tasaFallos = s.diasTotales > 0 ? (s.diasFallados || 0) / s.diasTotales : 0;
         s.cumplidaHoy = false;
+        s.bonoRegreso = false;
+        delete s.fallosPrevios;
       });
 
       // 2. Procesar Cadenas
