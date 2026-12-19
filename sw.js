@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v5.5';
+const CACHE_NAME = 'uprota-cache-v5.6';
 const ASSETS = [
   './',
   './index.html',

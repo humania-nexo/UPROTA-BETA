@@ -33,3 +33,8 @@ Cada vez que un compañero complete una tarea, añada código, exporte sprites o
 - [Jornada 03 (13 de Septiembre de 2026)](file:///c:/Users/Snow/.gemini/antigravity/scratch/UPROTA/docs/bitacoras/2026-09-13_Bitacora_Dia_03.md)
 - [Jornada 04 (17 de Septiembre de 2026)](file:///c:/Users/Snow/.gemini/antigravity/scratch/UPROTA/docs/bitacoras/2026-09-17_Bitacora_Dia_04.md)
 - [Jornada 05 (20 de Septiembre de 2026)](file:///c:/Users/Snow/.gemini/antigravity/scratch/UPROTA/docs/bitacoras/2026-09-20_Bitacora_Dia_05.md)
+- [Jornada 06 (21 de Septiembre de 2026)](2026-09-21_Bitacora_Dia_06.md) · [Jornada 07 (25 de Septiembre de 2026)](2026-09-25_Bitacora_Dia_07.md) · [Jornada 08 (28 de Septiembre de 2026)](2026-09-28_Bitacora_Dia_08.md)
+- [Jornada 09 (18 de Diciembre de 2026)](2026-12-18_Bitacora_Dia_09.md)
+- [Jornada 10 (19 de Diciembre de 2026)](2026-12-19_Bitacora_Dia_10.md)
+
+> La Biblia unificada del proyecto está en [../BIBLIA_UPROTA.md](../BIBLIA_UPROTA.md).
