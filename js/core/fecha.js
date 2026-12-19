@@ -4,8 +4,15 @@
  * en América el "día nuevo" empezaba por la tarde (p. ej. 18:00 en México).
  */
 
-/** Fecha local en formato YYYY-MM-DD. */
-export function fechaLocal(fecha = new Date()) {
+/**
+ * Hora en que empieza el "día de UPROTA". Lo que marcas antes de las 4 AM cuenta para el día
+ * que estás viviendo (los noctámbulos no pierden su día a medianoche).
+ */
+export const HORA_INICIO_DIA = 4;
+
+/** Fecha local en formato YYYY-MM-DD. Sin argumento: el día de UPROTA (empieza a las 4 AM). */
+export function fechaLocal(fecha) {
+  if (!fecha) fecha = new Date(Date.now() - HORA_INICIO_DIA * 3600000);
   const y = fecha.getFullYear();
   const m = String(fecha.getMonth() + 1).padStart(2, '0');
   const d = String(fecha.getDate()).padStart(2, '0');
