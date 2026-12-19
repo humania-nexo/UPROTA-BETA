@@ -4,9 +4,12 @@ Lista viva de trabajo pendiente acordado con el Director (David). Actualizada: 2
 
 ## Próximo proyecto grande
 - [x] **Lector de libros (fase 1).** Lector con descarga opcional por libro, página guardada, tamaño de letra y paisaje sonoro (`js/modulos/lector_libros.js`, textos en `libros/`). Listos: Biblia Reina-Valera 1909, Oráculo manual de Gracián y Cartas a Lucilio (traducción colaborativa de Wikisource, CC BY-SA, 63 cartas).
-- [ ] **Limpiar textos escaneados.** Marco Aurelio (Soliloquios, Díaz de Miranda 1785) y Epicteto (Enquiridión, traductor anónimo del Theatro moral, s. XVII) están en Wikisource pero sin revisar: el OCR mezcla notas al pie con el texto. Nietzsche (Humano, demasiado humano, La España Moderna, Madrid, hacia 1900, traductor sin confirmar) está en PDF escaneado de la UANL.
-- [ ] **Fase 2: traducir del inglés.** El Arte de la Guerra (Lionel Giles, 1910) y Tao Te Ching (James Legge, 1891), ambos de dominio público. Crédito: "Traducción de UPROTA a partir de…".
-- [ ] **Fase 3 y 4: traducir del japonés.** Los Cinco Anillos (1645) y, al final, una selección del Hagakure (1716).
+- [x] **Epicteto listo para leer.** Enquiridión limpiado a mano (erratas del escaneo y ortografía modernizada), 78 máximas.
+- [x] **Lista de libros actualizada (decisión de David).** Salen Marco Aurelio y el Hagakure; entran el Dhammapada (traducir de Max Müller, 1881) y El apoyo mutuo de Kropotkin (1902). Falta unificar `docs/diseno/UPROTA_Objetos_Sabiduria_Diaria.md` y la Cronología.
+- [ ] **Nietzsche:** Humano, demasiado humano (La España Moderna, Madrid, hacia 1900, traductor sin confirmar: "créditos a quien corresponda") en PDF escaneado de la UANL; hay que corregir el OCR.
+- [ ] **Entrega por historia:** hoy solo la Biblia (día 60) y el Arte de la Guerra (día 290) tienen momento de entrega. Ver el borrador del modo historia.
+- [ ] **Fase 2: traducir del inglés.** El Arte de la Guerra (Lionel Giles, 1910), Tao Te Ching (James Legge, 1891) y Dhammapada (Max Müller, 1881), todos de dominio público. Crédito: "Traducción de UPROTA a partir de…".
+- [ ] **Fase 3:** Los Cinco Anillos (japonés, 1645), El apoyo mutuo (largo; edición española de traductor desconocido o traducir del inglés) y Nietzsche.
 
 ## Historia y mecánicas
 - [ ] **Eventos semanales.** Existe `docs/diseno/UPROTA_Eventos_Semanales_Refugio.md`, pero en el código solo está el del Día 7 (Rincón Royido). Son los que llenan los huecos de la Cronología.

@@ -48,36 +48,28 @@ export const OBJETOS_SABIDURIA = {
     ]
   },
 
-  // 2. MEDITACIONES — MARCO AURELIO (ESPÍRITU)
-  MEDITACIONES_MARCO_AURELIO: {
-    id: 'obj_meditaciones_marco_aurelio',
-    nombre: 'Meditaciones',
-    autor: 'Marco Aurelio',
+  // 2. EL APOYO MUTUO — PIOTR KROPOTKIN (ESPÍRITU). Reemplaza a Marco Aurelio (decisión de David, dic 2026).
+  APOYO_MUTUO_KROPOTKIN: {
+    id: 'obj_apoyo_mutuo_kropotkin',
+    nombre: 'El Apoyo Mutuo',
+    autor: 'Piotr Kropotkin',
     pilar: 'espiritu',
     puntosPilar: 1,
-    icono: '🏛️',
-    botonTexto: 'Asimilado',
-    desc: 'Diario íntimo del emperador filósofo sobre la fortaleza interior, el deber, la impermanencia y la serenidad ante la adversidad.',
+    icono: '🤝',
+    botonTexto: 'Juntos',
+    desc: 'Un naturalista que recorrió Siberia descubre que las especies que sobreviven no son las más feroces, sino las que aprenden a ayudarse. La base de todo refugio.',
     mensajes: [
       {
-        referencia: 'Libro IV, 3',
-        texto: '«En ninguna parte puede hallar el hombre un retiro más apacible y tranquilo que en la intimidad de su propia alma.»'
+        referencia: 'Capítulo I',
+        texto: '«La sociabilidad es tanto una ley de la naturaleza como la lucha mutua.»'
       },
       {
-        referencia: 'Libro VIII, 47',
-        texto: '«Si te afliges por una causa externa, no es ella lo que te perturba, sino tu propio juicio sobre ella; y borrar ese juicio está en tu poder.»'
+        referencia: 'Capítulo I',
+        texto: '«Los animales que adquieren hábitos de apoyo mutuo son, sin duda, los más aptos.»'
       },
       {
-        referencia: 'Libro II, 1',
-        texto: '«Al amanecer, dite a ti mismo: Hoy me toparé con el indiscreto, el ingrato, el insolente. Ninguno puede dañarme porque conozco la naturaleza del bien.»'
-      },
-      {
-        referencia: 'Libro VII, 18',
-        texto: '«¿El pepino es amargo? Tíralo. ¿Hay zarzas en el camino? Desvíate. Basta eso. No añadas: ¿Por qué habrán sido creadas estas cosas en el mundo?»'
-      },
-      {
-        referencia: 'Libro V, 16',
-        texto: '«El alma se tiñe del color de sus propios pensamientos.»'
+        referencia: 'Capítulo I',
+        texto: '«Las hormigas y las termitas han renunciado a la "guerra hobbesiana", y les va mejor así.»'
       }
     ]
   },
@@ -232,28 +224,36 @@ export const OBJETOS_SABIDURIA = {
     ]
   },
 
-  // 8. HAGAKURE: EL CAMINO DEL SAMURÁI — YAMAMOTO TSUNETOMO (ESPÍRITU)
-  HAGAKURE_TSUNETOMO: {
-    id: 'obj_hagakure',
-    nombre: 'Hagakure (El Camino del Samurái)',
-    autor: 'Yamamoto Tsunetomo',
+  // 8. DHAMMAPADA (ESPÍRITU). Reemplaza al Hagakure (decisión de David, dic 2026).
+  DHAMMAPADA: {
+    id: 'obj_dhammapada',
+    nombre: 'Dhammapada',
+    autor: 'Enseñanzas atribuidas a Buda',
     pilar: 'espiritu',
     puntosPilar: 1,
-    icono: '🌸',
-    botonTexto: 'Con Honor',
-    desc: 'Aforismos sobre la rectitud moral, el deber incondicional, la lealtad y la claridad mental de vivir cada jornada con entrega total.',
+    icono: '🪷',
+    botonTexto: 'En calma',
+    desc: 'Versos breves sobre la mente, el deseo y el apego. Un camino para soltar lo que nos ata y cultivar la calma.',
     mensajes: [
       {
-        referencia: 'Capítulo I',
-        texto: '«La rectitud se forja en los detalles cotidianos. No hay nada fuera del momento presente; quien vive con plena entrega ahora, cumple con su deber.»'
+        referencia: 'Verso 1',
+        texto: '«Todo lo que somos es el resultado de lo que hemos pensado: está fundado en nuestros pensamientos, está hecho de nuestros pensamientos.»'
       },
       {
-        referencia: 'Capítulo II',
-        texto: '«La victoria sobre uno mismo es el fundamento de toda excelencia. Si superas tus flaquezas de ayer, hoy serás un hombre más firme.»'
+        referencia: 'Verso 5',
+        texto: '«El odio nunca cesa con el odio; el odio cesa con el amor. Esta es una regla antigua.»'
       },
       {
-        referencia: 'Capítulo V',
-        texto: '«La discreción en el hablar y la sobriedad en el porte son los escudos que protegen la dignidad en tiempos difíciles.»'
+        referencia: 'Verso 25',
+        texto: '«Con esfuerzo, constancia, templanza y dominio de sí, el sabio puede hacerse una isla que ninguna crecida podrá arrasar.»'
+      },
+      {
+        referencia: 'Verso 103',
+        texto: '«Si uno vence en batalla a mil veces mil hombres y otro se vence a sí mismo, este es el mayor de los vencedores.»'
+      },
+      {
+        referencia: 'Verso 183',
+        texto: '«No cometer ningún mal, hacer el bien y purificar la propia mente: esa es la enseñanza de los Despiertos.»'
       }
     ]
   },
