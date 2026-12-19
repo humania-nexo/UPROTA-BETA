@@ -1,11 +1,14 @@
 /**
  * Catálogo Oficial de los 10 Niveles de Refugio y Progresión Make-to-Win
- * Define: Desbloqueos de slots (Sendas, Cadenas, Faros), Capacidad de bolsa y Requisitos
+ * Define: Desbloqueos de slots (Sendas, Cadenas, Faros), requisitos y día mínimo.
+ * La carga (bolsa, mochila, bicicleta) ya no la da el nivel: la da la historia (cronologia_npcs.js).
+ * Además de recursos, cada nivel pide un proyecto real (js/data/proyectos_refugio.js).
  */
 
 export const NIVELES_REFUGIO = [
   {
     nivel: 0,
+    diaMinimo: 0, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Punto Cero",
     icono: "🏕️",
     descripcion: "Un rincón polvoriento bajo una chapa suelta. Solo tú y el inicio de tu camino.",
@@ -20,6 +23,7 @@ export const NIVELES_REFUGIO = [
   },
   {
     nivel: 1,
+    diaMinimo: 8, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Refugio Apuntalado",
     icono: "🛖",
     descripcion: "Palets reforzados, letrina cavada y fogón protegido del viento. Almacén seguro.",
@@ -34,9 +38,10 @@ export const NIVELES_REFUGIO = [
   },
   {
     nivel: 2,
+    diaMinimo: 25, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Puesto Asegurado",
     icono: "📻",
-    descripcion: "Radio de onda corta sintonizada, candado en la alacena y bolso reforzado.",
+    descripcion: "La comida cuelga a salvo de los ratones y hay letrina seca. Ahora toca asegurar el agua limpia.",
     bolsaTipo: "Bolso de tela reforzado (Singer)",
     capacidadBolsaKg: 12.0,
     espaciosBolsa: 10,
@@ -48,6 +53,7 @@ export const NIVELES_REFUGIO = [
   },
   {
     nivel: 3,
+    diaMinimo: 60, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Casilla Fortificada",
     icono: "🧱",
     descripcion: "Muros dobles aislados contra el frío. Los primeros caminantes pasan a comerciar.",
@@ -62,6 +68,7 @@ export const NIVELES_REFUGIO = [
   },
   {
     nivel: 4,
+    diaMinimo: 100, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Bastión de Cimientos",
     icono: "🏛️",
     descripcion: "Tus hábitos forjados sostienen la estructura. Mochila táctica con varillas.",
@@ -76,6 +83,7 @@ export const NIVELES_REFUGIO = [
   },
   {
     nivel: 5,
+    diaMinimo: 150, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Estación de Bioenergía",
     icono: "⚡",
     descripcion: "Bici-generador montado y Bicicleta de Expedición restaurada. Tu esfuerzo genera luz y multiplica tu radio de viaje.",
@@ -90,6 +98,7 @@ export const NIVELES_REFUGIO = [
   },
   {
     nivel: 6,
+    diaMinimo: 190, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Taller de Restauración",
     icono: "🛠️",
     descripcion: "Electrólisis y forja rústica. La bicicleta incorpora parrilla delantera y alforjas dobles de lona impermeable.",
@@ -104,6 +113,7 @@ export const NIVELES_REFUGIO = [
   },
   {
     nivel: 7,
+    diaMinimo: 225, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Enclave Comercial",
     icono: "🐪",
     descripcion: "Parada de la Caravana de la Sal. La bicicleta se blinda con alforjas de cuero y neumáticos antipinchazos reforzados.",
@@ -118,6 +128,7 @@ export const NIVELES_REFUGIO = [
   },
   {
     nivel: 8,
+    diaMinimo: 255, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Complejo Autosustentable",
     icono: "🌱",
     descripcion: "Invernadero y forja avanzada. Se construye el primer Carrito Trailer Remolque de 2 ruedas acoplado al eje trasero.",
@@ -132,6 +143,7 @@ export const NIVELES_REFUGIO = [
   },
   {
     nivel: 9,
+    diaMinimo: 290, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Santuario Comunitario",
     icono: "🏰",
     descripcion: "Cisterna y biofiltro. El remolque trailer evoluciona con suspensión rústica para cargar vigas enteras y bidones de agua.",
@@ -146,6 +158,7 @@ export const NIVELES_REFUGIO = [
   },
   {
     nivel: 10,
+    diaMinimo: 340, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "La Ciudadela Libre",
     icono: "👑",
     descripcion: "Cúspide de la reconstrucción. Carrito Trailer Blindado de Alta Capacidad. El convoy ciclista definitivo del Yermo.",

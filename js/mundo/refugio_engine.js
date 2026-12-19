@@ -5,6 +5,7 @@
  */
 
 import { NIVELES_REFUGIO } from '../data/niveles_refugio.js';
+import { ProyectosEngine } from './proyectos_engine.js';
 
 export class RefugioMundoEngine {
   /**
@@ -19,9 +20,10 @@ export class RefugioMundoEngine {
   }
 
   /**
-   * Valida si el refugio puede subir al siguiente nivel según sus recursos acumulados.
+   * Valida si el refugio puede subir al siguiente nivel: recursos, proyecto construido y día mínimo.
+   * `datos` (el estado completo) es opcional; sin él solo se revisan los recursos.
    */
-  static puedeSubirNivel(nivelActual, recursos) {
+  static puedeSubirNivel(nivelActual, recursos, datos = null) {
     const sigNivel = nivelActual + 1;
     if (sigNivel >= NIVELES_REFUGIO.length) return { posible: false, razon: 'Nivel máximo alcanzado.' };
 
@@ -41,10 +43,22 @@ export class RefugioMundoEngine {
       falta.push(`${req.aguaLitros - (recursos.aguaLitros || 0)}L Agua`);
     }
 
+    let faltaProyecto = null;
+    let faltaDia = null;
+    if (datos) {
+      const proyecto = ProyectosEngine.proyectoSiguiente(datos);
+      if (proyecto && !ProyectosEngine.estaCompletado(datos, proyecto)) faltaProyecto = proyecto;
+      const diaMin = NIVELES_REFUGIO[sigNivel].diaMinimo || 0;
+      const dia = datos.perfil?.diaSupervivencia || 1;
+      if (dia < diaMin) faltaDia = diaMin;
+    }
+
     return {
-      posible: falta.length === 0,
+      posible: falta.length === 0 && !faltaProyecto && !faltaDia,
       siguienteInfo: NIVELES_REFUGIO[sigNivel],
-      faltantes: falta
+      faltantes: falta,
+      faltaProyecto,
+      faltaDia
     };
   }
 
@@ -52,7 +66,7 @@ export class RefugioMundoEngine {
    * Ejecuta la subida de nivel, descuenta los recursos y actualiza beneficios.
    */
   static ejecutarSubidaNivel(estado) {
-    const evaluacion = this.puedeSubirNivel(estado.nivelRefugio, estado.recursos);
+    const evaluacion = this.puedeSubirNivel(estado.nivelRefugio, estado.recursos, estado);
     if (!evaluacion.posible) return null;
 
     const sigNivel = estado.nivelRefugio + 1;
@@ -68,12 +82,7 @@ export class RefugioMundoEngine {
     estado.nivelRefugio = sigNivel;
     const infoNuevoNivel = NIVELES_REFUGIO[sigNivel];
 
-    // Actualizar bolsa y capacidades si el nuevo nivel es superior
-    if (infoNuevoNivel.capacidadBolsaKg > estado.bolsa.capacidadKg) {
-      estado.bolsa.tipo = infoNuevoNivel.bolsaTipo;
-      estado.bolsa.capacidadKg = infoNuevoNivel.capacidadBolsaKg;
-      estado.bolsa.espaciosMax = infoNuevoNivel.espaciosBolsa;
-    }
+    // La carga ya no cambia con el nivel: la entrega la historia (decisión del Director).
 
     // Desbloqueos automáticos de módulos clave
     if (sigNivel >= 5) {

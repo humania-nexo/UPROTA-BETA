@@ -6,6 +6,7 @@ import { estadoApp } from '../core/estado.js';
 import { RefugioMundoEngine, DioramaEngine } from '../mundo/refugio_engine.js';
 import { NIVELES_REFUGIO } from '../data/niveles_refugio.js';
 import { audioProcedural } from '../core/audio_procedural.js';
+import { ProyectosEngine } from '../mundo/proyectos_engine.js';
 
 export class VistaRefugio {
   constructor(contenedor) {
@@ -21,7 +22,7 @@ export class VistaRefugio {
 
   render(estado) {
     const infoNivel = estadoApp.infoNivelRefugio;
-    const evaluacionSubida = RefugioMundoEngine.puedeSubirNivel(estado.nivelRefugio, estado.recursos);
+    const evaluacionSubida = RefugioMundoEngine.puedeSubirNivel(estado.nivelRefugio, estado.recursos, estado);
     const iconoTransporte = this.obtenerIconoTransporte(estado.bolsa.tipo);
 
     this.contenedor.innerHTML = `
@@ -63,12 +64,11 @@ export class VistaRefugio {
           <button id="btn-subir-nivel-refugio" class="btn-yermo-primary" style="width: 100%; margin-top: 8px;">
             🔨 Mejorar Refugio a Nivel ${estado.nivelRefugio + 1} (${evaluacionSubida.siguienteInfo.nombre})
           </button>
-        ` : `
-          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
-            Próximo nivel (${NIVELES_REFUGIO[estado.nivelRefugio + 1]?.nombre || 'Cima'}): Requiere ${NIVELES_REFUGIO[estado.nivelRefugio + 1]?.requisitoTexto || 'Completado'}.
-          </div>
-        `}
+        ` : this.renderRequisitosNivel(estado, evaluacionSubida)}
       </div>
+
+      ${this.renderProyecto(estado)}
+      ${this.renderCuadernoTaller(estado)}
 
       <!-- PANEL DE BOLSA / TRANSPORTE DE PESO REAL -->
       <div class="bolsa-panel">
@@ -77,7 +77,7 @@ export class VistaRefugio {
             <img src="${iconoTransporte}" alt="Transporte" class="pixel-icon icon-24" style="image-rendering: pixelated;">
             <span>${estado.bolsa.tipo}</span>
           </span>
-          <span class="bolsa-peso-badge">${estado.bolsa.pesoActualKg} / ${infoNivel.capacidadBolsaKg} kg</span>
+          <span class="bolsa-peso-badge">${estado.bolsa.pesoActualKg} / ${estado.bolsa.capacidadKg} kg</span>
         </div>
         <div class="bolsa-items-grid">
           ${estado.bolsa.items.map(item => `
@@ -128,6 +128,8 @@ export class VistaRefugio {
       </div>
     `;
 
+    this.vincularProyecto(estado);
+
     const btnSubir = this.contenedor.querySelector('#btn-subir-nivel-refugio');
     if (btnSubir) {
       btnSubir.addEventListener('click', async () => {
@@ -158,7 +160,6 @@ export class VistaRefugio {
                   NUEVAS CAPACIDADES DESBLOQUEADAS:
                 </div>
                 <div style="font-size: 0.8rem; color: #e7e5e4; line-height: 1.6;">
-                  <div>🎒 <strong>Bolsa:</strong> ${nuevoNivelInfo.bolsaTipo} (${nuevoNivelInfo.capacidadBolsaKg} kg / ${nuevoNivelInfo.espaciosBolsa} ranuras)</div>
                   <div>🌿 <strong>Sendas Máximas:</strong> ${nuevoNivelInfo.maxSendas} hábitos simultáneos</div>
                   <div>⛓️ <strong>Cadenas a Romper:</strong> ${nuevoNivelInfo.maxCadenas} vicios a erradicar</div>
                   <div>🌟 <strong>Faros de Propósito:</strong> ${nuevoNivelInfo.maxFaros} metas a largo plazo</div>
@@ -182,5 +183,143 @@ export class VistaRefugio {
         }
       });
     }
+  }
+
+  /** Qué le falta al refugio para crecer: recursos, proyecto y día mínimo. */
+  renderRequisitosNivel(estado, ev) {
+    const sig = NIVELES_REFUGIO[estado.nivelRefugio + 1];
+    if (!sig) return `<div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Tu refugio llegó a la cima.</div>`;
+    const lineas = [];
+    lineas.push(ev.faltantes.length > 0
+      ? `📦 Recursos: faltan ${ev.faltantes.join(', ')}.`
+      : '📦 Recursos: listos.');
+    if (ev.faltaProyecto) lineas.push(`${ev.faltaProyecto.icono} Proyecto: ${ev.faltaProyecto.nombre} (mira la Mesa de trabajo, abajo).`);
+    if (ev.faltaDia) lineas.push(`📅 El refugio podrá crecer desde el día ${ev.faltaDia} (hoy es el día ${estado.perfil.diaSupervivencia || 1}). Lo bueno toma su tiempo.`);
+    return `
+      <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; line-height: 1.5; text-align: left;">
+        <div style="color: var(--text-secondary); font-weight: 600;">Para el nivel ${sig.nivel} (${sig.nombre}):</div>
+        ${lineas.map(l => `<div>${l}</div>`).join('')}
+      </div>`;
+  }
+
+  /** Mesa de trabajo: recetas tipo "para construir esto necesitas…" con lo que ya tienes marcado. */
+  renderProyecto(estado) {
+    const recetas = ProyectosEngine.recetasActivas(estado);
+    if (recetas.length === 0) return '';
+    const tieneMesa = ProyectosEngine.tieneMesa(estado);
+    const fila = (i) => `
+      <li style="display: flex; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border-subtle); align-items: flex-start;">
+        <span style="font-size: 0.95rem; line-height: 1.25;">${i.conseguido ? '✅' : '⬜'}</span>
+        <span style="flex: 1;">
+          <span style="color: ${i.conseguido ? 'var(--text-muted)' : 'var(--text-primary)'};">${i.tipo === 'herramienta' ? `${i.icono} ` : ''}${i.nombre}</span>
+          ${i.conseguido ? '' : `<span style="display: block; font-size: 0.74rem; color: var(--text-muted);">${i.tipo === 'pieza' || i.tipo === 'herramienta' ? 'Dónde buscar: ' : ''}${i.dondeBuscar}</span>`}
+        </span>
+      </li>`;
+    const tarjeta = (r) => {
+      const lista = ProyectosEngine.checklist(estado, r);
+      const hechas = lista.filter(i => i.conseguido).length;
+      const listo = ProyectosEngine.listoParaConstruir(estado, r);
+      const esMesa = r.id === 'proy_mesa_trabajo';
+      return `
+        <div style="background: rgba(0,0,0,0.25); border-radius: var(--radius-sm); padding: 10px; margin-bottom: 10px; border-left: 3px solid ${listo ? 'var(--oro-torta-glow)' : 'var(--oro-torta)'};">
+          <div style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--oro-torta); text-transform: uppercase;">${esMesa ? 'Primera obra del taller' : `Proyecto para el nivel ${estado.nivelRefugio + 1}`} &bull; ${hechas} de ${lista.length}</div>
+          <h4 style="font-size: 0.98rem; color: var(--text-primary); margin: 2px 0 4px 0;">${r.icono} ${r.nombre}</h4>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; margin: 0 0 6px 0;"><em>${r.proponeNpc}:</em> "${r.propuesta}"</p>
+          <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">Para construirlo necesitas:</div>
+          <ul style="list-style: none; padding: 0; margin: 0 0 8px 0; font-size: 0.84rem;">${lista.map(fila).join('')}</ul>
+          <button class="btn-yermo-secondary btn-leer-ficha" data-receta-id="${r.id}" style="width: 100%; padding: 8px; margin-bottom: 6px;">📖 Leer cómo se hace</button>
+          ${listo ? `<button class="btn-yermo-primary btn-construir-receta" data-receta-id="${r.id}" style="width: 100%; padding: 10px;">🔨 ¡Tienes todo! Construir</button>` : ''}
+        </div>`;
+    };
+    return `
+      <div class="card-yermo" style="margin-bottom: 12px;">
+        <h4 style="font-size: 0.95rem; color: var(--text-primary); margin: 0 0 4px 0;">🪚 Mesa de trabajo</h4>
+        <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0 0 10px 0; line-height: 1.4;">${tieneMesa ? 'Aquí ves qué necesita cada obra.' : 'Todavía trabajas en el suelo. Lo primero es una mesa firme.'} Cada salida al Yermo, el Prota busca lo que falta en ese lugar.</p>
+        ${recetas.map(tarjeta).join('')}
+      </div>`;
+  }
+
+  /** Cuaderno de Taller: fichas de lo construido e inventario de herramientas. */
+  renderCuadernoTaller(estado) {
+    const construidos = ProyectosEngine.proyectosConstruidos(estado);
+    const herramientas = ProyectosEngine.herramientasConseguidas(estado);
+    if (construidos.length === 0 && herramientas.length === 0) return '';
+    return `
+      <div class="card-yermo" style="margin-bottom: 12px;">
+        <h4 style="font-size: 0.95rem; color: var(--text-primary); margin: 0 0 8px 0;">📓 Cuaderno de Taller</h4>
+        ${construidos.length > 0 ? `
+          <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);">Lo que ya construiste</div>
+          <div style="display: flex; flex-direction: column; gap: 6px; margin: 4px 0 10px 0;">
+            ${construidos.map(p => `<button class="btn-yermo-secondary btn-leer-ficha" data-receta-id="${p.id}" style="width: 100%; padding: 8px; text-align: left;">${p.icono} ${p.nombre}</button>`).join('')}
+          </div>` : ''}
+        <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);">Tus herramientas</div>
+        <ul style="list-style: none; padding: 0; margin: 4px 0 0 0; font-size: 0.84rem;">
+          ${herramientas.map(h => `
+            <li style="padding: 5px 0; border-bottom: 1px dashed var(--border-subtle);">
+              <span style="color: var(--text-primary);">${h.icono} ${h.nombre}</span>
+              <span style="display: block; font-size: 0.74rem; color: var(--text-muted);">${h.desc}</span>
+            </li>`).join('')}
+        </ul>
+      </div>`;
+  }
+
+  vincularProyecto(estado) {
+    this.contenedor.querySelectorAll('.btn-leer-ficha').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const receta = ProyectosEngine.recetaPorId(btn.getAttribute('data-receta-id'));
+        if (receta) this.abrirFicha(receta, false);
+      });
+    });
+    this.contenedor.querySelectorAll('.btn-construir-receta').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const receta = ProyectosEngine.recetaPorId(btn.getAttribute('data-receta-id'));
+        if (receta) this.abrirFicha(receta, true);
+      });
+    });
+  }
+
+  /** Ficha de construcción: se lee como guía y, si todo está listo, se confirma la obra. */
+  abrirFicha(proyecto, paraConstruir) {
+    const modalContainer = document.getElementById('modal-container');
+    const modalContent = document.getElementById('modal-content');
+    if (!modalContainer || !modalContent) return;
+    const f = proyecto.ficha;
+    const seccion = (titulo, cuerpo) => `
+      <div style="font-size: 0.8rem; font-weight: 700; color: var(--oro-torta-glow); margin: 12px 0 4px 0;">${titulo}</div>${cuerpo}`;
+    const lista = (items, ordenada) => `<${ordenada ? 'ol' : 'ul'} style="margin: 0; padding-left: 20px; font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary);">${items.map(i => `<li style="margin-bottom: 4px;">${i}</li>`).join('')}</${ordenada ? 'ol' : 'ul'}>`;
+    modalContent.innerHTML = `
+      <div class="info-modal-wrap" style="padding: 14px; text-align: left;">
+        <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--oro-torta); text-transform: uppercase;">Ficha de construcción</div>
+        <h3 style="font-size: 1.1rem; color: var(--text-primary); margin: 2px 0 8px 0;">${proyecto.icono} ${proyecto.nombre}</h3>
+        ${seccion('Qué es', `<p style="font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); margin: 0;">${f.queEs}</p>`)}
+        ${seccion('Cómo funciona', `<p style="font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); margin: 0;">${f.comoFunciona}</p>`)}
+        ${seccion('Materiales', lista(f.materiales, false))}
+        ${seccion('Pasos', lista(f.pasos, true))}
+        ${seccion('⚠️ En la vida real', lista(f.vidaReal, false))}
+        ${seccion('📻 Así lo contaría la Radio', `<p style="font-size: 0.84rem; line-height: 1.5; color: var(--text-muted); font-style: italic; margin: 0;">«${f.guionRadio}»</p>`)}
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px;">
+          ${paraConstruir ? `<button id="btn-confirmar-obra" class="btn-yermo-primary" style="width: 100%; padding: 10px;">🔨 Construir ahora</button>` : ''}
+          <button id="btn-cerrar-ficha" class="btn-yermo-secondary" style="width: 100%; padding: 10px;">Cerrar</button>
+        </div>
+      </div>`;
+    modalContainer.classList.remove('hidden');
+    modalContent.scrollTop = 0;
+    modalContent.querySelector('#btn-cerrar-ficha')?.addEventListener('click', () => modalContainer.classList.add('hidden'));
+    modalContent.querySelector('#btn-confirmar-obra')?.addEventListener('click', async () => {
+      const hecho = ProyectosEngine.construir(estadoApp.datos, proyecto.id);
+      if (!hecho) { modalContainer.classList.add('hidden'); return; }
+      audioProcedural.playFanfarriaFaro();
+      modalContent.innerHTML = `
+        <div class="info-modal-wrap" style="text-align: center; padding: 20px 14px;">
+          <div style="font-size: 2.2rem; margin-bottom: 6px;">${hecho.icono}✨</div>
+          <h2 style="color: var(--oro-torta-glow); font-size: 1.2rem; margin-bottom: 6px;">¡Listo: ${hecho.nombre}!</h2>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 8px;">${hecho.beneficio}</p>
+          <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">La ficha quedó guardada en tu Cuaderno de Taller.${proyecto.id === 'proy_mesa_trabajo' ? ' Con la mesa lista, ya puedes armar obras más grandes.' : ' Cuando tengas los recursos (y llegue el día), tu refugio podrá crecer.'}</p>
+          <button id="btn-cerrar-obra" class="btn-yermo-primary" style="width: 100%; padding: 10px;">Continuar</button>
+        </div>`;
+      modalContent.querySelector('#btn-cerrar-obra')?.addEventListener('click', () => modalContainer.classList.add('hidden'));
+      await estadoApp.guardar();
+      estadoApp.notificar();
+    });
   }
 }

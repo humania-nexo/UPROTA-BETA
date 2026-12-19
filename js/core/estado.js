@@ -10,6 +10,7 @@ import { MisionesEngine } from '../mundo/misiones_engine.js';
 import { CronologiaEngine } from '../mundo/cronologia_npcs.js';
 import { OBJETOS_SABIDURIA } from '../data/sabiduria_textos.js';
 import { RELIQUIAS_BODEGA } from '../data/reliquias_bodega.js';
+import { ProyectosEngine } from '../mundo/proyectos_engine.js';
 import { fechaLocal, diasEntre } from './fecha.js';
 import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
 import { ModulosEngine } from '../mundo/modulos_desbloqueo.js';
@@ -25,6 +26,7 @@ export class EstadoApp {
   constructor() {
     this.suscriptores = [];
     this.datos = this.generarEstadoInicial();
+    ProyectosEngine.normalizarEstado(this.datos);
   }
 
   generarEstadoInicial() {
@@ -75,6 +77,7 @@ export class EstadoApp {
       diarioNaufrago: [],
       capsulasTiempo: [],
       respaldosAutomaticos: [], // Snapshots automáticos cada 90 días e hitos clave
+      taller: null, // Piezas, herramientas y proyectos construidos (ver ProyectosEngine.normalizarEstado)
       manualesDonChui: [], // 'tomo_1', 'tomo_2', 'tomo_3'
       donChuiConocido: false,
       hogarDesbloqueado: false,
@@ -110,6 +113,7 @@ export class EstadoApp {
         });
         SabiduriaDiariaEngine.normalizarEstado(this.datos);
         ModulosEngine.normalizarEstado(this.datos);
+        ProyectosEngine.normalizarEstado(this.datos);
         // Sendas anteriores al historial diario: empiezan a medirse desde hoy (con días de gracia)
         (this.datos.sendas || []).forEach(s => {
           if (!s.historial) { s.historial = {}; s.historialDesde = fechaLocal(); }
@@ -127,6 +131,7 @@ export class EstadoApp {
           });
         });
       } else {
+        ProyectosEngine.normalizarEstado(this.datos);
         await this.guardar();
       }
       this.verificarCambioDeDia();
@@ -160,6 +165,12 @@ export class EstadoApp {
           this.datos.bolsa.capacidadKg,
           pilares.esDorado
         );
+        // Modo historia: con un proyecto en mente, el Prota busca piezas y herramientas
+        const busqueda = ProyectosEngine.buscarEnMision(this.datos, this.datos.misionDespachadaHoy);
+        if (busqueda.lineas.length > 0) {
+          informe.logNarrativo = [...(informe.logNarrativo || []), ...busqueda.lineas];
+          informe.hallazgosProyecto = busqueda.hallazgos;
+        }
         this.datos.informeMisionPendiente = informe;
         this.datos.misionDespachadaHoy = null;
       }
@@ -336,6 +347,7 @@ export class EstadoApp {
     };
 
     this.datos = estadoRestaurado;
+    ProyectosEngine.normalizarEstado(this.datos);
     await this.guardar();
     return true;
   }
