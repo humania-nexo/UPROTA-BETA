@@ -5,6 +5,7 @@
  */
 export const LIBROS_LECTURA = {
   obj_biblia: { archivo: 'libros/obj_biblia.json', pesoMB: 4.1 },
+  obj_enquiridion_epicteto: { archivo: 'libros/obj_enquiridion_epicteto.json', pesoMB: 0.05 },
   obj_arte_prudencia_gracian: { archivo: 'libros/obj_arte_prudencia_gracian.json', pesoMB: 0.2 },
   obj_cartas_lucilio_seneca: { archivo: 'libros/obj_cartas_lucilio_seneca.json', pesoMB: 0.3 }
 };
@@ -15,6 +16,13 @@ export const CREDITOS_LECTURA = {
     autor: 'Textos sagrados',
     traductor: 'Casiodoro de Reina (1569) y Cipriano de Valera (1602)',
     edicion: 'Revisión de 1909 (Reina-Valera 1909)',
+    fuente: 'Wikisource en español',
+    licencia: 'Dominio público'
+  },
+  obj_enquiridion_epicteto: {
+    autor: 'Epicteto',
+    traductor: 'Traductor anónimo del «Theatro moral de toda la Philosophía» (siglo XVII)',
+    edicion: 'Biblioteca Clásica, Madrid, 1888. Ortografía modernizada por UPROTA',
     fuente: 'Wikisource en español',
     licencia: 'Dominio público'
   },
