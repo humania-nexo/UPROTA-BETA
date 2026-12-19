@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "author": "Pix (Especialista en Pixel Art & Artista Técnico)",
-  "total_emojis": 217,
+  "total_emojis": 252,
   "base_path": "assets/sprites/emojis/",
   "categories": {
     "habitos": [
@@ -1427,14 +1427,14 @@
       },
       {
         "id": "emoji_arena_grava",
-        "name": "arena grava",
+        "name": "arena_grava",
         "category": "objetos",
         "png": "assets/sprites/emojis/objetos/emoji_arena_grava.png",
         "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
       },
       {
         "id": "emoji_caja_madera",
-        "name": "caja madera",
+        "name": "caja_madera",
         "category": "objetos",
         "png": "assets/sprites/emojis/objetos/emoji_caja_madera.png",
         "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
@@ -1504,7 +1504,7 @@
       },
       {
         "id": "emoji_pintura_negra",
-        "name": "pintura negra",
+        "name": "pintura_negra",
         "category": "objetos",
         "png": "assets/sprites/emojis/objetos/emoji_pintura_negra.png",
         "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
@@ -1528,6 +1528,251 @@
         "name": "tela",
         "category": "objetos",
         "png": "assets/sprites/emojis/objetos/emoji_tela.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_jabon",
+        "name": "jabon",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_jabon.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_lampara_solar",
+        "name": "lampara_solar",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_lampara_solar.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_motor_ventilador",
+        "name": "motor_ventilador",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_motor_ventilador.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_soldadora",
+        "name": "soldadora",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_soldadora.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_manual_auxilios",
+        "name": "manual_auxilios",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_manual_auxilios.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_azucar",
+        "name": "azucar",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_azucar.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_alcohol",
+        "name": "alcohol",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_alcohol.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_pastillas_agua",
+        "name": "pastillas_agua",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_pastillas_agua.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_navaja_suiza",
+        "name": "navaja_suiza",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_navaja_suiza.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_silicon",
+        "name": "silicon",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_silicon.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_tornillo_banco",
+        "name": "tornillo_banco",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_tornillo_banco.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_bateria_auto",
+        "name": "bateria_auto",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_bateria_auto.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_rodamiento",
+        "name": "rodamiento",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_rodamiento.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_varilla",
+        "name": "varilla",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_varilla.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_motor_dc",
+        "name": "motor_dc",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_motor_dc.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_diodo",
+        "name": "diodo",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_diodo.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_sosa",
+        "name": "sosa",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_sosa.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_cargador",
+        "name": "cargador",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_cargador.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_malla_sombra",
+        "name": "malla_sombra",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_malla_sombra.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_plastico",
+        "name": "plastico",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_plastico.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_manguera",
+        "name": "manguera",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_manguera.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_tinaco",
+        "name": "tinaco",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_tinaco.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_antena",
+        "name": "antena",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_antena.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_cable_coaxial",
+        "name": "cable_coaxial",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_cable_coaxial.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_ladrillos",
+        "name": "ladrillos",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_ladrillos.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_estufa_cohete",
+        "name": "estufa_cohete",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_estufa_cohete.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_composta",
+        "name": "composta",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_composta.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_alambre_puas",
+        "name": "alambre_puas",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_alambre_puas.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_latas_alarma",
+        "name": "latas_alarma",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_latas_alarma.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_torre_vigia",
+        "name": "torre_vigia",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_torre_vigia.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_foco_led",
+        "name": "foco_led",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_foco_led.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_semillas",
+        "name": "semillas",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_semillas.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_huerto_cubeta",
+        "name": "huerto_cubeta",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_huerto_cubeta.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_invernadero",
+        "name": "invernadero",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_invernadero.png",
+        "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
+      },
+      {
+        "id": "emoji_aerogenerador",
+        "name": "aerogenerador",
+        "category": "objetos",
+        "png": "assets/sprites/emojis/objetos/emoji_aerogenerador.png",
         "autor": "Claudia (IA del equipo de SAPIENSIA Clan)"
       }
     ]
