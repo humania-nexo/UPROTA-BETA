@@ -13,21 +13,23 @@ export class MisionesEngine {
     const { tipo, destino } = misionEnCurso;
 
     if (tipo === 'tipo_b_madera') {
+      // Las tablas que traes dependen de lo que puedes cargar (tabla de pino ~1.6 kg con amarres)
+      const nTablas = Math.max(3, Math.floor((capacidadBolsaKg || 8) / 1.6));
       // Bayas y hongos del bosque: algo de comer la mitad de las veces (etapa 1, 19 dic 2026)
       const bayas = Math.random() < 0.5 ? 1 : 0;
       return {
         tipo: 'tipo_b',
         nombreDestino: 'Bosquecito tras el cerro',
-        recursosGanados: { tablas: 3, clavos: 2, provisiones: bayas },
+        recursosGanados: { tablas: nTablas, clavos: 2, provisiones: bayas },
         itemsRecogidos: [
-          { id: 'item_008', nombre: 'Tabla de pino suelta', pesoKg: 1.2, cantidad: 3, valorTrueque: 3 }
+          { id: 'item_008', nombre: 'Tabla de pino suelta', pesoKg: 1.2, cantidad: nTablas, valorTrueque: 3 }
         ],
         itemsDejadosPorPeso: [],
-        pesoTotalKg: 3.6,
+        pesoTotalKg: Math.round(nTablas * 1.6 * 10) / 10,
         estadoSalud: 'Ileso',
         logNarrativo: [
           'Saliste antes del mediodía bordeando la quebrada seca.',
-          'Encontraste una tarima de palet rota y lograste desclavar 3 tablas útiles.',
+          `Encontraste tarimas de palet rotas y lograste desclavar ${nTablas} tablas útiles: todas las que podías cargar.`,
           bayas ? 'De regreso juntaste un puño de bayas maduras: +1 provisión.' : 'Buscaste bayas, pero los pájaros llegaron primero.',
           'Regresaste al anochecer con madera firme para las obras del refugio.'
         ]

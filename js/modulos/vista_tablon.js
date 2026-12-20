@@ -2,6 +2,7 @@
  * Vista: Tablón Principal (Torta de 21 Días, Sendas, Cadenas y Faros)
  */
 
+import { AnimoEngine } from '../mundo/animo.js';
 import { estadoApp } from '../core/estado.js';
 import { SendasEngine, registrarHistorial, evaluarSendaTorta } from '../core/sendas_engine.js';
 import { fechaLocal } from '../core/fecha.js';
@@ -349,7 +350,7 @@ export class VistaTablon {
           senda.fallosPrevios = senda.fallosSeguidos || 0;
           if (senda.fallosPrevios > 0) {
             senda.bonoRegreso = true;
-            estado.recursos.tablas = (estado.recursos.tablas || 0) + 1;
+            AnimoEngine.sumar(estado, 1); // volver da un ánimo extra
           }
           senda.fallosSeguidos = 0;
 
@@ -367,7 +368,8 @@ export class VistaTablon {
           if (senda.pilar === 'cuerpo' && estado.bioenergia?.biciGeneradorConstruido) {
             estado.bioenergia = RefugioMundoEngine.recargarBioenergia(estado.bioenergia, 35);
           }
-          estado.recursos.tablas = (estado.recursos.tablas || 0) + 1;
+          // Las sendas dan ánimo, no tablas: las tablas se buscan en el bosque (ver js/mundo/animo.js)
+          AnimoEngine.sumar(estado, 1);
         } else {
           // Desmarcar (-1 seguro)
           senda.diasCumplidos = Math.max(0, (senda.diasCumplidos || 1) - 1);
@@ -376,13 +378,13 @@ export class VistaTablon {
           senda.fallosSeguidos = senda.fallosPrevios || 0;
           if (senda.bonoRegreso) {
             senda.bonoRegreso = false;
-            estado.recursos.tablas = Math.max(0, (estado.recursos.tablas || 1) - 1);
+            AnimoEngine.sumar(estado, -1);
           }
 
           if (senda.pilar === 'cuerpo' && estado.bioenergia?.biciGeneradorConstruido) {
             estado.bioenergia.nivelCarga = Math.max(0, (estado.bioenergia.nivelCarga || 0) - 35);
           }
-          estado.recursos.tablas = Math.max(0, (estado.recursos.tablas || 1) - 1);
+          AnimoEngine.sumar(estado, -1);
         }
 
         senda.tasaFallos = senda.diasTotales > 0 ? (senda.diasFallados || 0) / senda.diasTotales : 0;

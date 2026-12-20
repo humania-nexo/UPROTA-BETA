@@ -327,6 +327,8 @@ class App {
     if (resTablas) resTablas.textContent = estado.recursos.tablas;
     if (resClavos) resClavos.textContent = estado.recursos.clavos;
     if (resProv) resProv.textContent = estado.recursos.provisiones;
+    const resAnimo = document.getElementById('res-animo');
+    if (resAnimo) resAnimo.textContent = estado.recursos.moral || 0;
     if (resAgua) {
       resAgua.textContent = `${estado.recursos.aguaLitros}L`;
       const nivelAgua = HidratacionEngine.nivel(estado);
