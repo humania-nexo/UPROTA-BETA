@@ -198,3 +198,15 @@
 - **Simulación de 130 días:** constante llega a los niveles 1, 2, 3 y 4 los días 11, 26, 60 y 100; con ausencias, 11, 29, 67 y 101; con caídas, 21, 52 y 78. Los materiales ya no se disparan por las sendas; los que sobran los pedirán los niveles 5 a 10.
 - **Idea anotada para después (Director):** el botón 🔊 Calma debe llegar con la radio, con una nota de para qué sirve, y un «Cuaderno del refugio» tipo Pokédex que se llene con lo que consigues, «sin pedirte que pagues una versión pro… simplemente lo estás consiguiendo con tu esfuerzo».
 - Versión 3.13.0.
+
+### 📍 [ENTRADA 18 - CADA SENDA LIGADA A SU PILAR Y DONES CON FUERZA (CLAUDIA)]
+- **Contexto (Director):** «Hay que conseguir una manera inteligente de vincular sendas a… uno de los 4 pilares, para que cada senda que elija la persona pueda evolucionar de alguna manera el desempeño de su personaje… Si tiene un equilibrio, va a tener el empujón, pero más pequeño… Si está más direccionado a algo, pues va a tener mayor beneficio en ese pilar.» Sobre el menú: «no puede avanzar o guardar esa senda si no ha elegido uno de los 4 pilares… Ya lo que haga la persona, bueno, por su parte».
+- **Lo que encontré:** el pilar se elegía en una lista sin ayuda, y de los tres bonos de la Torta solo funcionaba el dorado; «Alerta Perimetral» y «Paso Firme» se mostraban pero nunca se aplicaban.
+- **Lo que se hizo:**
+  - `js/data/sugerencia_pilar.js` (nuevo): mientras escribes la senda, el juego sugiere su pilar («Esto suena a Taller: lo que haces con tus manos y tu casa»), sin internet, con listas de palabras. El menú empieza en «Elige un pilar…» y no se puede guardar sin pilar. Si la persona elige otro, se respeta.
+  - `js/mundo/dones_pilares.js`: cada don se enciende con constancia (3 de 7 días) y su fuerza crece con el peso de su pilar en la Torta (25% = 1, 50% = 2, 75% = 3). Cuerpo: más kilos, menos heridas y, con mucha fuerza, un hallazgo más. Mente: más piezas y más botín raro. Espíritu: comes menos, el hambre no te tumba el ánimo y hay suerte en los eventos que te agarran sin preparar. Taller: hasta 45% menos material.
+  - Torta Dorada: además del botín raro, «Armonía» suma fuerza a los cuatro dones encendidos.
+  - Ahora funcionan «Alerta Perimetral» (adversidades sin preparar con 15% más de salir bien) y «Paso Firme» (20% menos heridas en las ruinas).
+  - Los huertos y despensas dan 3 o 4 raciones (antes 2 o 3): en la simulación, quien tiene caídas se quedaba atrapado buscando agua y comida.
+- **Simulación de 130 días:** constante llega a los niveles 1 a 4 los días 12, 26, 60 y 100; con caídas, nivel 3 entre los días 85 y 91 sin atorarse.
+- Versión 3.14.0.

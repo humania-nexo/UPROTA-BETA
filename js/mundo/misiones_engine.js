@@ -50,7 +50,7 @@ export class MisionesEngine {
     }
 
     if (tipo === 'tipo_comida') {
-      const provisiones = Math.random() < 0.9 ? 2 + Math.floor(Math.random() * 2) : 1;
+      const provisiones = Math.random() < 0.9 ? 3 + Math.floor(Math.random() * 2) : 2;
       const lineaComida = [
         'Entre la maleza de un huerto abandonado quedaban calabazas y chiles.',
         'En la despensa de una tienda saqueada, detrás de un estante caído, había frijol y arroz.',

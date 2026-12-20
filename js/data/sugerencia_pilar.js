@@ -25,7 +25,7 @@ const PALABRAS = {
     'yoga', 'estir', 'flexion', 'abdomin', 'sentadill', 'futbol', 'basquet', 'deport', 'bailar', 'baile',
     'agua', 'hidrat', 'dormir', 'duerm', 'sueno', 'desayun', 'fruta', 'verdura', 'ensalada', 'dieta',
     'comer sano', 'sin azucar', 'refresco', 'banar', 'ducha', 'dientes', 'cepill', 'vitamina', 'medicina',
-    'pastilla', 'caminata', 'subir escaleras', 'salud', 'peso', 'cardio', 'boxeo', 'artes marciales'
+    'pastilla', 'caminata', 'subir escaleras', 'salud', 'bajar de peso', 'cardio', 'boxeo', 'artes marciales'
   ],
   mente: [
     'leer', 'lectur', 'libro', 'estudi', 'aprend', 'idioma', 'ingles', 'frances', 'curso', 'clase',
@@ -42,12 +42,12 @@ const PALABRAS = {
     'psicolog', 'mindfulness', 'devocional', 'salmo', 'ayuno', 'contemplar', 'sin quejarme'
   ],
   taller: [
-    'cocin', 'torta', 'pastel', 'hornear', 'pan', 'receta', 'platos', 'lavar', 'limpi', 'barrer',
+    'cocin', 'torta', 'pastel', 'hornear', 'hacer pan', 'receta', 'platos', 'lavar', 'limpi', 'barrer',
     'trapear', 'ordenar', 'orden', 'tender la cama', 'ropa', 'planchar', 'basura', 'reparar', 'arregl',
     'constru', 'carpinter', 'soldar', 'coser', 'tejer', 'bordar', 'manualidad', 'jardin', 'huerto',
     'sembrar', 'regar', 'plantas', 'ahorr', 'presupuesto', 'gastos', 'finanzas', 'dinero', 'cuentas',
-    'trabajo', 'negocio', 'vender', 'herramienta', 'mecanic', 'auto', 'carro', 'pintar la', 'mueble',
-    'reciclar', 'compost', 'mandado', 'super'
+    'trabajo', 'negocio', 'vender', 'herramienta', 'mecanic', 'lavar el auto', 'carro', 'pintar la', 'mueble',
+    'reciclar', 'compost', 'mandado', 'supermercado'
   ]
 };
 

@@ -631,10 +631,10 @@ export class VistaTablon {
           <label style="font-size: 0.78rem; color: var(--text-muted);">¿A qué pilar pertenece? (obligatorio)</label>
           <select id="select-senda-pilar" class="card-yermo" style="width: 100%; margin-top: 2px; padding: 6px 8px; color: #fff; background: var(--bg-surface);">
             <option value="" selected disabled>Elige un pilar…</option>
-            <option value="cuerpo">💪 Cuerpo: salud, movimiento, deporte, descanso</option>
-            <option value="mente">💡 Mente: lectura, estudio, idiomas, enfoque</option>
-            <option value="espiritu">🕊️ Espíritu: calma, fe, gratitud, tus lazos</option>
-            <option value="taller">🛠️ Taller: manos, cocina, casa, reparar, ahorrar</option>
+            <option value="cuerpo">💪 Cuerpo: salud, deporte, descanso</option>
+            <option value="mente">💡 Mente: leer, estudiar, enfocarte</option>
+            <option value="espiritu">🕊️ Espíritu: calma, fe, tus lazos</option>
+            <option value="taller">🛠️ Taller: manos, cocina, casa, ahorro</option>
           </select>
           <div id="sugerencia-pilar" style="font-size: 0.74rem; color: var(--oro-torta-glow); margin-top: 4px; min-height: 1em;"></div>
           <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; line-height: 1.35;">Cada pilar te da un don en el Yermo: Cuerpo fuerza, Mente ingenio, Espíritu ánimo y Taller destreza.</div>
