@@ -19,14 +19,15 @@ import { LazosEngine } from './lazos.js';
 import { escaparHtml } from '../core/nombre.js';
 
 const PRIMER_DIA_AVISO = 13;
-const RECURSOS = ['aguaLitros', 'provisiones', 'moral', 'tablas', 'clavos'];
+const RECURSOS = ['aguaLitros', 'provisiones', 'moral', 'tablas', 'clavos', 'lena'];
 
 const NOMBRE_RECURSO = {
   aguaLitros: ['litro de agua', 'litros de agua'],
   provisiones: ['ración', 'raciones'],
   moral: ['de ánimo', 'de ánimo'],
   tablas: ['tabla', 'tablas'],
-  clavos: ['clavo', 'clavos']
+  clavos: ['clavo', 'clavos'],
+  lena: ['haz de leña', 'haces de leña']
 };
 
 export class EventosSemanalesEngine {

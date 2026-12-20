@@ -3,6 +3,7 @@
  * Desacoplado, modular y persistente en IndexedDB.
  */
 
+import { DonesEngine } from '../mundo/dones_pilares.js';
 import { MotorDB } from './db.js';
 import { PilaresEngine } from './pilares_engine.js';
 import { NIVELES_REFUGIO } from '../data/niveles_refugio.js';
@@ -14,7 +15,6 @@ import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
 import { FuncionesTablonEngine } from '../mundo/funciones_tablon.js';
 import { LazosEngine } from '../mundo/lazos.js';
 import { ProyectosEngine } from '../mundo/proyectos_engine.js';
-import { AnimoEngine } from '../mundo/animo.js';
 import { SustentoEngine } from '../mundo/sustento.js';
 import { partidaSinRespaldos, aplanarRespaldos } from './respaldos.js';
 import { fechaLocal, diasEntre } from './fecha.js';
@@ -49,8 +49,9 @@ export class EstadoApp {
       },
       nivelRefugio: 0,
       recursos: {
-        tablas: 5,
+        tablas: 5,        // madera procesada (rescatada de ruinas)
         clavos: 10,
+        lena: 0,          // madera natural del bosque (fogata, cercos, mangos)
         provisiones: 3,   // 3 latas comerciales del viejo mundo
         aguaLitros: 4,     // 4 Litros de agua embotellada
         moral: 10
@@ -182,13 +183,15 @@ export class EstadoApp {
       // Si había una misión enviada ayer, resolverla y crear el informe de expedición
       if (this.datos.misionDespachadaHoy) {
         const pilares = this.infoPilares;
+        // La fuerza del Cuerpo (sendas) suma kilos; el hacha permite traer troncos
         const informe = MisionesEngine.resolverMision(
           this.datos.misionDespachadaHoy,
-          this.datos.bolsa.capacidadKg,
+          {
+            capacidadKg: DonesEngine.capacidadCarga(this.datos),
+            tieneHacha: !!this.datos.taller?.herramientas?.her_hacha
+          },
           pilares.esDorado
         );
-        // Con buen ánimo la salida rinde más (el ánimo con que salió, antes de la noche)
-        AnimoEngine.aplicarBono(this.datos, informe, AnimoEngine.valor(this.datos));
         // Modo historia: con un proyecto en mente, el Prota busca piezas y herramientas
         const busqueda = ProyectosEngine.buscarEnMision(this.datos, this.datos.misionDespachadaHoy);
         if (busqueda.lineas.length > 0) {
@@ -202,7 +205,6 @@ export class EstadoApp {
 
       // Agua y comida del día, ausencias racionadas y mejoras de las obras (ver sustento.js)
       this.datos.lineasSustento = SustentoEngine.pasarDias(this.datos, diasPasados);
-      AnimoEngine.descansar(this.datos);
 
       LazosEngine.beneficioDiario(this.datos);
 

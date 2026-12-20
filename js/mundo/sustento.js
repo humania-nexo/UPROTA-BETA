@@ -12,9 +12,12 @@
  * - Las obras dan su mejora real: con el fogón una olla de frijol rinde dos días
  *   (se come una ración cada dos días), el filtro junta agua de lluvia y el horno
  *   solar seca fruta y frijol.
+ * - El ánimo del Espíritu (sendas de ese pilar, ver dones_pilares.js) ahorra una
+ *   ración cada pocos días: el estrés da hambre, la calma no.
  */
 
 import { ProyectosEngine } from './proyectos_engine.js';
+import { DonesEngine } from './dones_pilares.js';
 
 export const DIAS_RACIONADOS = 2;    // Máximo de días que se cobran al volver de una ausencia
 export const AGUA_POR_DIA = 2;
@@ -60,6 +63,11 @@ export class SustentoEngine {
       const medias = (datos.sustento.mediasRaciones || 0) + cobrados;
       comida = Math.floor(medias / 2);
       datos.sustento.mediasRaciones = medias % 2;
+    }
+    const ahorro = Math.min(comida, DonesEngine.racionesAhorradas(datos, cobrados));
+    if (ahorro > 0) {
+      comida -= ahorro;
+      lineas.push('🕊️ Con el ánimo en calma comiste menos: te ahorraste una ración.');
     }
     if (r.provisiones >= comida) {
       r.provisiones -= comida;

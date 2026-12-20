@@ -197,7 +197,7 @@ export class TourGuiado {
       selector: '.sendas-list',
       titulo: 'Sendas Activas',
       icono: 'assets/sprites/mecanicas/mecanica_senda.png',
-      texto: 'Tus hábitos positivos diarios. Toca el botón de check cada día para sumar cumplimiento diario y ganar tablas de madera para tu refugio.'
+      texto: 'Tus hábitos positivos diarios. Toca el botón de check cada día. Cada pilar te da un don en el Yermo: fuerza, ingenio, ánimo o destreza.'
     },
     {
       selector: '.cadenas-list',
@@ -208,8 +208,8 @@ export class TourGuiado {
     {
       selector: '.recursos-strip',
       titulo: 'Almacén de Recursos',
-      icono: 'assets/sprites/recursos/recurso_tablas.png',
-      texto: 'Tus tablas, clavos, provisiones y agua pura. Úsalos para mejorar tu base y no desfallecer ante el desgaste en el Yermo.'
+      icono: 'assets/sprites/recursos/recurso_provisiones.png',
+      texto: 'Arriba ves lo vital: tu agua y tu comida. Los materiales (tablas, clavos, leña) están en el Refugio, y se consiguen saliendo a buscarlos.'
     },
     {
       selector: '.app-bottom-nav',
@@ -535,7 +535,7 @@ export class ModalBitacoraMatutina {
       const ayer = fechaMenos(fechaLocal(), 1);
       sendas.forEach((s, idx) => {
         const cumplida = !!respuestasSendas[idx];
-        const yaContada = !!s.cumplidaHoy; // marcada en el Tablón: ya sumó día y tabla
+        const yaContada = !!s.cumplidaHoy; // marcada en el Tablón: ya sumó su día
         registrarHistorial(s, ayer, cumplida);
         if (cumplida && yaContada) {
           // Nada que sumar: ya se contó al marcarla
@@ -544,15 +544,12 @@ export class ModalBitacoraMatutina {
           s.diasTotales = (s.diasTotales || 0) + 1;
           s.rachaActual = (s.rachaActual || 0) + 1;
           s.mejorRacha = Math.max(s.mejorRacha || 0, s.rachaActual);
-          const regreso = (s.fallosSeguidos || 0) > 0;
-          s.fallosSeguidos = 0;
-          estadoApp.datos.recursos.tablas = (estadoApp.datos.recursos.tablas || 0) + (regreso ? 2 : 1);
+          s.fallosSeguidos = 0; // las sendas ya no regalan materiales (ver js/mundo/dones_pilares.js)
         } else {
           if (yaContada) {
             // La marcó, pero al final no la hizo: deshacer lo sumado
             s.diasCumplidos = Math.max(0, (s.diasCumplidos || 1) - 1);
             s.diasTotales = Math.max(0, (s.diasTotales || 1) - 1);
-            estadoApp.datos.recursos.tablas = Math.max(0, (estadoApp.datos.recursos.tablas || 1) - 1);
           }
           s.diasFallados = (s.diasFallados || 0) + 1;
           s.diasTotales = (s.diasTotales || 0) + 1;

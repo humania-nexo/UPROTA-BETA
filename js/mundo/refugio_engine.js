@@ -75,11 +75,9 @@ export class RefugioMundoEngine {
     const sigNivel = estado.nivelRefugio + 1;
     const req = NIVELES_REFUGIO[sigNivel].requisitos;
 
-    // Descontar recursos
-    if (req.tablas) estado.recursos.tablas -= req.tablas;
-    if (req.clavos) estado.recursos.clavos -= req.clavos;
-    if (req.provisiones) estado.recursos.provisiones -= req.provisiones;
-    if (req.aguaLitros) estado.recursos.aguaLitros -= req.aguaLitros;
+    // Las reservas de agua y comida NO se gastan al subir: solo prueban que el refugio
+    // aguanta. Los materiales ya se gastaron al construir la obra del nivel.
+    void req;
 
     // Aplicar nuevo nivel
     estado.nivelRefugio = sigNivel;

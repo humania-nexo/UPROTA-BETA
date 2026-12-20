@@ -355,7 +355,7 @@ export class ModalCentroAyuda {
               <strong>UPROTA</strong> (<em>Un Propósito Para Toda la Vida</em>) es un videojuego web y sistema de hábitos diseñado bajo una premisa fundamental: <strong>tu vida real es tu fortaleza</strong>.
             </p>
             <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; margin-top: 6px;">
-              Ambientado en un post-colapso sobrio, realista y esperanzador, cada acción que realizas en tu mundo real (hacer ejercicio, leer, orar, reparar algo, vencer un vicio o ahorrar) genera tablas, clavos, energía y moral para reconstruir tu refugio en el Yermo.
+              Ambientado en un post-colapso sobrio, realista y esperanzador, cada acción que realizas en tu mundo real (hacer ejercicio, leer, orar, reparar algo, vencer un vicio o ahorrar) te da fuerza, ingenio, ánimo y destreza para sobrevivir y reconstruir tu refugio en el Yermo.
             </p>
           </div>
 

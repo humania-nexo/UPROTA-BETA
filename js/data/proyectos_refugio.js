@@ -8,17 +8,31 @@
  * Cada proyecto trae su ficha de construcción (texto legible) y un guion para la Radio.
  */
 
-/** Lugares de búsqueda: coinciden con los tipos de misión que ya existen. */
+/**
+ * Lugares de búsqueda, uno por tipo de salida (decisión del Director, 19 dic 2026):
+ * ruinas = materiales (lo que se puede rescatar), despensas = comida,
+ * bosque = madera natural (leña y troncos), riachuelo = agua.
+ * Las claves 'casas' y 'quebrada' se conservan para no romper partidas guardadas.
+ */
 export const LUGARES = {
-  casas: { nombre: 'Casas del Sector Norte', misionTipo: 'tipo_a' },
-  quebrada: { nombre: 'Quebrada de Palets', misionTipo: 'tipo_b_madera' },
+  casas: { nombre: 'Ruinas del Sector Norte', misionTipo: 'tipo_a' },
+  despensas: { nombre: 'Huertos y despensas abandonadas', misionTipo: 'tipo_comida' },
+  quebrada: { nombre: 'Bosquecito tras el cerro', misionTipo: 'tipo_b_madera' },
   riachuelo: { nombre: 'Riachuelo', misionTipo: 'tipo_b_agua' }
 };
 
 export const LUGAR_POR_MISION = {
   tipo_a: 'casas',
+  tipo_comida: 'despensas',
   tipo_b_madera: 'quebrada',
   tipo_b_agua: 'riachuelo'
+};
+
+/** Materiales comunes: se cuentan en el inventario del Taller, no en la barra de arriba. */
+export const MATERIALES = {
+  tablas: { nombre: 'Tablas', img: 'assets/sprites/recursos/recurso_tablas.png', donde: 'en ruinas', desc: 'Madera procesada y plana, rescatada de tarimas, puertas y muebles. En el Yermo no hay cómo cepillar un tronco.' },
+  clavos: { nombre: 'Clavos y tornillos', img: 'assets/sprites/recursos/recurso_clavos.png', donde: 'en ruinas', desc: 'Sacados de tablas viejas y cajones. Se enderezan a martillazos.' },
+  lena: { nombre: 'Leña y troncos', img: 'assets/sprites/emojis/naturaleza/emoji_madera_tronco.png', donde: 'en el bosque', desc: 'Madera natural del bosque: para el fuego, cercos, paredes rústicas y mangos.' }
 };
 
 /** Herramientas: no se gastan; se quedan en el inventario para todas las recetas. */
@@ -27,6 +41,7 @@ export const HERRAMIENTAS = {
   her_martillo: { img: 'assets/sprites/emojis/habitos/emoji_martillo.png', nombre: 'Martillo con mango amarrado', icono: '🔨', lugares: ['casas'], desc: 'Oxidado, pero con el mango apretado con alambre clava bien.' },
   her_alicate: { img: 'assets/sprites/emojis/objetos/emoji_alicate.png', nombre: 'Alicate', icono: '🗜️', lugares: ['casas'], desc: 'Dobla y corta alambre. Se aflojó con un poco de grasa.' },
   her_destornillador: { img: 'assets/sprites/emojis/objetos/emoji_destornillador.png', nombre: 'Destornillador de pala', icono: '🪛', lugares: ['casas'], desc: 'Gastado en la punta, pero aún saca tornillos y hace palanca.' },
+  her_hacha: { img: 'assets/sprites/emojis/habitos/emoji_hacha.png', nombre: 'Hacha de mango corto', icono: '🪓', lugares: ['casas'], desc: 'Con ella el bosque ya no da solo ramas: da troncos.' },
   her_serrucho: { img: 'assets/sprites/emojis/habitos/emoji_serrucho.png', nombre: 'Serrucho', icono: '🪚', lugares: ['quebrada', 'casas'], desc: 'Tenía los dientes trabados; con la lima volvió a cortar madera.' }
 };
 
@@ -38,8 +53,8 @@ export const PIEZAS = {
   pie_ferrocerio: { img: 'assets/sprites/emojis/objetos/emoji_ferrocerio.png', nombre: 'Barra de ferrocerio', lugares: ['casas'], desc: 'Una barra que da chispas al rasparla, aunque esté mojada.' },
   // Alacena colgante y letrina seca
   pie_alambre: { img: 'assets/sprites/emojis/objetos/emoji_alambre_rollo.png', nombre: 'Alambre recocido (varios metros)', lugares: ['casas'], desc: 'Para colgar la alacena del techo.' },
-  pie_caja_madera: { img: 'assets/sprites/emojis/objetos/emoji_caja_madera.png', nombre: 'Caja de madera con tapa', lugares: ['quebrada'], desc: 'Un cajón de fruta o de herramientas, sin agujeros.' },
-  pie_latas_guarda: { img: 'assets/sprites/emojis/naturaleza/emoji_lata_conserva.png', nombre: 'Dos latas grandes vacías', lugares: ['casas', 'quebrada'], desc: 'Se ensartan en el alambre como "sombrero" para que los ratones no bajen.' },
+  pie_caja_madera: { img: 'assets/sprites/emojis/objetos/emoji_caja_madera.png', nombre: 'Caja de madera con tapa', lugares: ['casas'], desc: 'Un cajón de fruta o de herramientas, sin agujeros.' },
+  pie_latas_guarda: { img: 'assets/sprites/emojis/naturaleza/emoji_lata_conserva.png', nombre: 'Dos latas grandes vacías', lugares: ['casas', 'despensas'], desc: 'Se ensartan en el alambre como "sombrero" para que los ratones no bajen.' },
   pie_cubeta_tapa: { img: 'assets/sprites/emojis/habitos/emoji_cubeta.png', nombre: 'Cubeta con tapa', lugares: ['casas'], desc: 'Para la letrina seca.' },
   // Filtro de agua y captación de lluvia
   pie_garrafones: { img: 'assets/sprites/emojis/objetos/emoji_garrafon.png', nombre: 'Dos garrafones de plástico', lugares: ['casas'], desc: 'Uno para el filtro y otro para el agua filtrada.' },
@@ -48,7 +63,7 @@ export const PIEZAS = {
   pie_tela: { img: 'assets/sprites/emojis/objetos/emoji_tela.png', nombre: 'Tela de algodón limpia', lugares: ['casas'], desc: 'Una playera vieja sirve.' },
   pie_canaleta: { img: 'assets/sprites/emojis/objetos/emoji_canaleta.png', nombre: 'Canaleta de lámina', lugares: ['casas'], desc: 'Para juntar el agua de lluvia del techo.' },
   // Horno solar de caja
-  pie_cajas: { img: 'assets/sprites/emojis/objetos/emoji_carton.png', nombre: 'Dos cajas de cartón, una más chica', lugares: ['quebrada', 'casas'], desc: 'Que entre una dentro de la otra con un hueco de 5 a 10 cm.' },
+  pie_cajas: { img: 'assets/sprites/emojis/objetos/emoji_carton.png', nombre: 'Dos cajas de cartón, una más chica', lugares: ['casas'], desc: 'Que entre una dentro de la otra con un hueco de 5 a 10 cm.' },
   pie_vidrio: { img: 'assets/sprites/emojis/objetos/emoji_ventana_vidrio.png', nombre: 'Vidrio de ventana', lugares: ['casas'], desc: 'Del tamaño de la boca de la caja chica.' },
   pie_aluminio: { img: 'assets/sprites/emojis/objetos/emoji_aluminio.png', nombre: 'Papel aluminio o lámina brillante', lugares: ['casas'], desc: 'Para el reflector y las paredes de adentro.' },
   pie_pintura_negra: { img: 'assets/sprites/emojis/objetos/emoji_pintura_negra.png', nombre: 'Pintura negra mate', lugares: ['casas'], desc: 'O carbón molido con engrudo.' },
@@ -102,6 +117,7 @@ export const PROYECTOS_POR_NIVEL = {
     proponeNpc: 'Don Chui',
     propuesta: 'Muchacho, sin fuego no hay agua hervida ni comida caliente. Arma un fogón que el viento no apague.',
     beneficio: 'Fuego seguro para hervir agua y cocinar. Una olla de frijol rinde dos días: comes la mitad de raciones.',
+    recursos: { lena: 4 }, // madera natural del bosque (decisión del Director, 19 dic 2026)
     piezas: ['pie_piedras_secas', 'pie_yesca', 'pie_ferrocerio'],
     herramientas: ['her_cuchillo'],
     ficha: {
