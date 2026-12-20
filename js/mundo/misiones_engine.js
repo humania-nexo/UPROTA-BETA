@@ -17,7 +17,8 @@ export class MisionesEngine {
    *   tipo_b_madera → Bosque: madera NATURAL (leña y troncos). Sin hacha solo ramas;
    *                   con hacha, troncos según lo que puedas cargar. Nunca tablas.
    *   tipo_b_agua   → Riachuelo: AGUA.
-   * opciones = { capacidadKg (ya con la fuerza del Cuerpo), tieneHacha }
+   * opciones = DonesEngine.opcionesMision(datos): { capacidadKg (con la fuerza del Cuerpo),
+   *   tieneHacha, menosHeridas (0-0.8), hallazgoExtra (Cuerpo fuerte), ingenio (fuerza de Mente) }
    */
   static resolverMision(misionEnCurso, opciones = {}, esDorado = false) {
     const { tipo, destino } = misionEnCurso;
@@ -90,10 +91,11 @@ export class MisionesEngine {
 
     // Tipo A: Exploración de ruinas con riesgo y azar
     const heridaRoll = Math.random() * 100;
-    const herido = heridaRoll < 20; // 20% probabilidad de raspadura
+    // 20% de raspadura; la fuerza del Cuerpo y "Paso Firme" la reducen
+    const herido = heridaRoll < 20 * (1 - (op.menosHeridas || 0));
     const estadoSalud = herido ? 'Raspadura en el brazo (-1 Moral)' : 'Ileso y alerta';
 
-    const lootCandidatos = this.generarLootAleatorio(esDorado);
+    const lootCandidatos = this.generarLootAleatorio(esDorado, op.ingenio || 0, op.hallazgoExtra ? 1 : 0);
     // Ruinas = materiales rescatados: madera ya procesada (tarimas, puertas, muebles rotos)
     // y clavos/tornillos. La comida aquí es suerte; para comer se sale a los huertos.
     const tablas = 1 + Math.floor(Math.random() * 3);
@@ -127,12 +129,14 @@ export class MisionesEngine {
     };
   }
 
-  static generarLootAleatorio(esDorado = false) {
-    const cantidadItems = Math.floor(Math.random() * 3) + 2; // 2 a 4 ítems
+  static generarLootAleatorio(esDorado = false, ingenio = 0, extra = 0) {
+    const cantidadItems = Math.floor(Math.random() * 3) + 2 + extra; // 2 a 4 ítems (+1 con mucha fuerza)
+    // El ingenio de la Mente mueve el dado hacia lo valioso (hasta 15 puntos)
+    const empuje = Math.min(15, 5 * ingenio);
     const loot = [];
 
     for (let i = 0; i < cantidadItems; i++) {
-      const roll = Math.random() * 100;
+      const roll = Math.max(0, Math.random() * 100 - empuje);
       let categoriaElegida = CAT_BOTIN.COMUN;
 
       if (esDorado) {

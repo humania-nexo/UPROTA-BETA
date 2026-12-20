@@ -1,7 +1,9 @@
 /**
  * Motor de los 4 Pilares y Torta de Equilibrio (Documento A - Secciones 2, 5, 6, 7)
  * Paleta: Cuerpo (Rojo Óxido), Mente (Azul Cobalto), Espíritu (Púrpura Místico), Taller (Verde Oliva)
- * Torta Dorada: Exclusivo para Equilibrio Perfecto
+ * Torta Dorada: Exclusivo para Equilibrio Perfecto.
+ * Los bonos se aplican de verdad desde v3.14.0 (antes solo el dorado funcionaba):
+ * Alerta Perimetral y Armonía en js/mundo/dones_pilares.js; Paso Firme en las misiones.
  */
 
 export const PILARES_INFO = {
@@ -143,7 +145,7 @@ export class PilaresEngine {
       bonos.push({
         id: 'bono_aproximado',
         titulo: 'Alerta Perimetral',
-        desc: '−15% probabilidad de eventos de saqueadores o ataques.'
+        desc: 'Si una adversidad te agarra sin preparar, 15% más de probabilidad de que salga bien.'
       });
     }
 
@@ -153,7 +155,7 @@ export class PilaresEngine {
       bonos.push({
         id: 'bono_alineado',
         titulo: 'Paso Firme',
-        desc: '−20% probabilidad de salir herido en exploraciones Tipo A.'
+        desc: '20% menos probabilidad de herirte en las ruinas.'
       });
     }
 
@@ -163,7 +165,7 @@ export class PilaresEngine {
       bonos.push({
         id: 'bono_dorado',
         titulo: 'Armonía del Yermo (Torta Dorada)',
-        desc: '+25% probabilidad de encontrar botín Muy Raro y de Trueque (Sal, Ferrocerio, Café).'
+        desc: 'Más botín raro en las ruinas y tus cuatro dones encendidos se vuelven más fuertes.'
       });
     }
 

@@ -300,17 +300,22 @@ export class VistaRefugio {
    */
   renderDones(estado) {
     if (!(estado.sendas || []).length) return '';
-    const dones = DonesEngine.resumen(estado);
+    const { armonia, dones } = DonesEngine.resumen(estado);
+    // Fuerza en puntos: 1 punto por cada 0,5 (el máximo es 3,5 con Armonía)
+    const puntos = f => '●'.repeat(Math.round(f * 2)) + '○'.repeat(Math.max(0, 7 - Math.round(f * 2)));
     return `
       <div class="card-yermo" style="margin-bottom: 12px; padding: 10px;">
         <h4 style="font-size: 0.9rem; color: var(--text-primary); margin: 0 0 6px 0;">✨ Tus dones</h4>
-        <p style="font-size: 0.74rem; color: var(--text-muted); margin: 0 0 8px 0; line-height: 1.4;">Cuidarte en tu vida real te hace más fuerte aquí. Un don se enciende cuando cumples las sendas de su pilar 3 de los últimos 7 días.</p>
+        <p style="font-size: 0.74rem; color: var(--text-muted); margin: 0 0 8px 0; line-height: 1.4;">Cuidarte en tu vida real te hace más fuerte aquí. Un don se enciende cuando cumples las sendas de su pilar 3 de los últimos 7 días. Su fuerza crece con el peso de ese pilar en tu Torta.</p>
+        ${armonia ? `<div style="font-size: 0.76rem; color: var(--oro-torta-glow); margin: 0 0 8px 0;">🏅 Torta Dorada: Armonía. Tus cuatro dones encendidos son un poco más fuertes.</div>` : ''}
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
           ${dones.map(d => `
             <div style="border: 1px solid ${d.activo ? 'var(--accent-green, #4ade80)' : 'var(--border-subtle)'}; border-radius: 6px; padding: 6px; opacity: ${d.activo ? 1 : 0.7};">
               <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">${d.icono} ${d.nombre}</div>
               <div style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.35;">${d.efecto}</div>
-              <div style="font-size: 0.68rem; color: ${d.activo ? 'var(--accent-green, #4ade80)' : 'var(--text-muted)'}; margin-top: 2px;">${d.activo ? 'Encendido' : `${d.dias}/3 días`}</div>
+              <div style="font-size: 0.68rem; color: ${d.activo ? 'var(--accent-green, #4ade80)' : 'var(--text-muted)'}; margin-top: 3px;">
+                ${d.activo ? `Fuerza <span style="letter-spacing: 1px;">${puntos(d.fuerza)}</span>` : `Apagado: ${d.dias}/3 días`} · ${d.peso}% de tu Torta
+              </div>
             </div>`).join('')}
         </div>
       </div>`;

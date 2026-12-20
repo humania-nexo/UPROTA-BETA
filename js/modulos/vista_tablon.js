@@ -2,6 +2,7 @@
  * Vista: Tablón Principal (Torta de 21 Días, Sendas, Cadenas y Faros)
  */
 
+import { sugerirPilar } from '../data/sugerencia_pilar.js';
 import { estadoApp } from '../core/estado.js';
 import { SendasEngine, registrarHistorial, evaluarSendaTorta } from '../core/sendas_engine.js';
 import { fechaLocal } from '../core/fecha.js';
@@ -627,13 +628,16 @@ export class VistaTablon {
         </div>
 
         <div style="margin-bottom: 10px;">
-          <label style="font-size: 0.78rem; color: var(--text-muted);">Asignar a 1 Pilar Absoluto:</label>
+          <label style="font-size: 0.78rem; color: var(--text-muted);">¿A qué pilar pertenece? (obligatorio)</label>
           <select id="select-senda-pilar" class="card-yermo" style="width: 100%; margin-top: 2px; padding: 6px 8px; color: #fff; background: var(--bg-surface);">
-            <option value="cuerpo">Cuerpo (Salud, Movimiento, Deporte)</option>
-            <option value="mente">Mente (Lectura, Estudio, Concentración)</option>
-            <option value="espiritu">Espíritu (Vida interior, Calma, Oración)</option>
-            <option value="taller">Taller (Trabajo manual, Reparar, Cuidar)</option>
+            <option value="" selected disabled>Elige un pilar…</option>
+            <option value="cuerpo">💪 Cuerpo: salud, movimiento, deporte, descanso</option>
+            <option value="mente">💡 Mente: lectura, estudio, idiomas, enfoque</option>
+            <option value="espiritu">🕊️ Espíritu: calma, fe, gratitud, tus lazos</option>
+            <option value="taller">🛠️ Taller: manos, cocina, casa, reparar, ahorrar</option>
           </select>
+          <div id="sugerencia-pilar" style="font-size: 0.74rem; color: var(--oro-torta-glow); margin-top: 4px; min-height: 1em;"></div>
+          <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; line-height: 1.35;">Cada pilar te da un don en el Yermo: Cuerpo fuerza, Mente ingenio, Espíritu ánimo y Taller destreza.</div>
         </div>
 
         <div style="margin-bottom: 10px;">
@@ -671,10 +675,33 @@ export class VistaTablon {
       }, iconoSeleccionado);
     });
 
+    // Sugerencia de pilar mientras escribe (ver js/data/sugerencia_pilar.js). Si la persona
+    // ya eligió un pilar a mano, la sugerencia solo se muestra, no le cambia la elección.
+    const selPilar = modalContent.querySelector('#select-senda-pilar');
+    const avisoPilar = modalContent.querySelector('#sugerencia-pilar');
+    let pilarElegidoAMano = false;
+    selPilar.addEventListener('change', () => { pilarElegidoAMano = true; avisoPilar.style.color = 'var(--oro-torta-glow)'; });
+    const sugerir = () => {
+      const texto = `${modalContent.querySelector('#input-senda-real').value} ${modalContent.querySelector('#input-senda-lore').value}`;
+      const sug = sugerirPilar(texto);
+      if (!sug) { if (!pilarElegidoAMano) avisoPilar.textContent = ''; return; }
+      if (!pilarElegidoAMano) selPilar.value = sug.pilar;
+      avisoPilar.style.color = 'var(--oro-torta-glow)';
+      avisoPilar.textContent = selPilar.value === sug.pilar ? `✨ ${sug.frase}` : `✨ ${sug.frase} Elegiste otro pilar; también vale.`;
+    };
+    ['#input-senda-real', '#input-senda-lore'].forEach(id => modalContent.querySelector(id).addEventListener('input', sugerir));
+
     modalContent.querySelector('#btn-guardar-senda').addEventListener('click', async () => {
       const lore = modalContent.querySelector('#input-senda-lore').value.trim();
       const real = modalContent.querySelector('#input-senda-real').value.trim();
-      const pilar = modalContent.querySelector('#select-senda-pilar').value;
+      const pilar = selPilar.value;
+      // Ninguna senda sin pilar (decisión del Director)
+      if (!pilar) {
+        avisoPilar.style.color = 'var(--accent-rust-light, #f87171)';
+        avisoPilar.textContent = 'Elige a qué pilar pertenece tu senda para poder guardarla.';
+        selPilar.focus();
+        return;
+      }
       const frecuencia = modalContent.querySelector('#select-senda-frecuencia').value;
       const horario = modalContent.querySelector('#select-senda-horario').value;
       

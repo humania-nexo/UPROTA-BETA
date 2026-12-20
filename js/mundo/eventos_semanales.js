@@ -14,6 +14,7 @@
  *     haber faltado, y por muchos días ausente solo llega un evento.
  * El día 7 lo ocupa "El Rincón Roído" (cronologia_npcs.js); el motor empieza en el día 13.
  */
+import { DonesEngine } from './dones_pilares.js';
 import { EVENTOS_SEMANALES, SEMANAS_DE_CALMA } from '../data/eventos_semanales.js';
 import { LazosEngine } from './lazos.js';
 import { escaparHtml } from '../core/nombre.js';
@@ -133,15 +134,21 @@ export class EventosSemanalesEngine {
   static resolver(datos) {
     const st = this.normalizar(datos);
     const ev = this.buscar(st.enCurso.id);
-    const preparado = st.enCurso.preparado || this.protegido(datos, ev);
+    let preparado = st.enCurso.preparado || this.protegido(datos, ev);
     st.enCurso = null;
     if (!ev) return this.semanaDeCalma(datos);
+    // Suerte: el ánimo del Espíritu (y la "Alerta Perimetral" de la Torta en las
+    // adversidades) puede hacer que algo que te agarró sin preparar salga bien
+    let conSuerte = false;
+    if (!preparado && ev.preparado && Math.random() < DonesEngine.suerteEvento(datos, ev)) {
+      preparado = true; conSuerte = true;
+    }
 
     st.vividos.push(ev.id);
     const resultado = (preparado && ev.preparado) ? ev.preparado : ev.sinPreparar;
     const cambios = this.aplicar(datos, resultado.efecto || {});
 
-    let desc = resultado.texto;
+    let desc = (conSuerte ? '🍀 No te dio tiempo de prepararte, pero la calma te ayudó a reaccionar a tiempo. ' : '') + resultado.texto;
     if (ev.libro && !datos.objetosSabiduriaInventario.includes(ev.libro)) {
       datos.objetosSabiduriaInventario.push(ev.libro);
       desc += ' 📖 El libro ya está en tu inventario de sabiduría.';

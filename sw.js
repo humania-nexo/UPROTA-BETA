@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v6.9';
+const CACHE_NAME = 'uprota-cache-v7.0';
 const ASSETS = [
   './',
   './index.html',
@@ -104,6 +104,7 @@ const ASSETS = [
   './js/mundo/lazos.js',
   './js/mundo/sustento.js',
   './js/mundo/dones_pilares.js',
+  './js/data/sugerencia_pilar.js',
   './assets/sprites/emojis/habitos/emoji_hacha.png',
   './js/mundo/funciones_tablon.js',
   './js/modulos/modal_lazos.js',
