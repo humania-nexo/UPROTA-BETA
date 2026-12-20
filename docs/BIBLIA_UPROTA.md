@@ -164,7 +164,7 @@ Todo se dice en el lenguaje del Yermo. Un pequeño ℹ️ junto a cada elemento 
 
 ### Lazos: el nombre, el compañero y las personas especiales
 
-Decidido por David el 19 dic 2026 (v3.11.0). La bienvenida pregunta el nombre de la persona (opcional) y desde el día 3 Don Chui la saluda cada día: «Hola, María. ¿Cómo te sientes hoy?», con tres respuestas (bien, más o menos, difícil). El día 20 aparece un cachorro herido: la persona elige darle refugio y ponerle nombre, o dejarlo ir. Si lo adopta, da +1 de ánimo al día con agua para los dos, protege del zorro y se ve junto al fogón. Los días 21 y 45 (como mucho dos veces) Don Chui pregunta por dos personas importantes de su vida real y luego las recuerda en los días difíciles, tras un tropiezo y cada 10 días: «¿Cómo está Ana? ¿Le has escrito?». Todo es opcional y solo se guarda en el teléfono.
+Decidido por David el 19 dic 2026 (v3.11.0, ajustado en v3.12.0). El nombre no se pide al empezar: Don Chui lo pregunta al presentarse el día 3 (se puede no decirlo; lo pregunta una vez más el día 14), y desde entonces Don Chui la saluda cada día: «Hola, María. ¿Cómo te sientes hoy?», con tres respuestas (bien, más o menos, difícil). El día 20 aparece un cachorro herido: la persona elige darle refugio y ponerle nombre, o dejarlo ir. Si lo adopta, da +1 de ánimo al día con agua para los dos, protege del zorro y se ve junto al fogón. Los días 21 y 45 (como mucho dos veces) Don Chui pregunta por dos personas importantes de su vida real y luego las recuerda en los días difíciles, tras un tropiezo y cada 10 días: «¿Cómo está Ana? ¿Le has escrito?». Todo es opcional y solo se guarda en el teléfono.
 
 ### El Tablón que crece
 
