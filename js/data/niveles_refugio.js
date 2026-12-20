@@ -1,6 +1,9 @@
 /**
  * Catálogo Oficial de los 10 Niveles de Refugio y Progresión Make-to-Win
  * Define: Desbloqueos de slots (Sendas, Cadenas, Faros), requisitos y día mínimo.
+ * Requisitos (Director, 19 dic 2026): ya no se piden "35 tablas". Cada nivel pide su obra
+ * (ver proyectos_refugio.js, con sus materiales concretos) y reservas de agua y comida
+ * guardadas, que se conservan: prueban que el refugio aguanta.
  * La carga (bolsa, mochila, bicicleta) ya no la da el nivel: la da la historia (cronologia_npcs.js).
  * Además de recursos, cada nivel pide un proyecto real (js/data/proyectos_refugio.js).
  */
@@ -33,8 +36,8 @@ export const NIVELES_REFUGIO = [
     maxSendas: 4,
     maxCadenas: 2,
     maxFaros: 1,    // Primer Faro de Ahorro
-    requisitos: { tablas: 10, clavos: 8, aguaLitros: 5 },
-    requisitoTexto: "10 Tablas, 8 Clavos, 5L Agua"
+    requisitos: { provisiones: 3, aguaLitros: 5 },
+    requisitoTexto: "La obra del nivel y reservas: 5L de agua y 3 raciones"
   },
   {
     nivel: 2,
@@ -48,8 +51,8 @@ export const NIVELES_REFUGIO = [
     maxSendas: 6,   // +2 Sendas
     maxCadenas: 2,
     maxFaros: 1,
-    requisitos: { tablas: 20, clavos: 15, provisiones: 5, aguaLitros: 10 },
-    requisitoTexto: "20 Tablas, 15 Clavos, 5 Provisiones, 10L Agua"
+    requisitos: { provisiones: 5, aguaLitros: 8 },
+    requisitoTexto: "La obra del nivel y reservas: 8L de agua y 5 raciones"
   },
   {
     nivel: 3,
@@ -63,8 +66,8 @@ export const NIVELES_REFUGIO = [
     maxSendas: 6,
     maxCadenas: 3,  // +1 Cadena
     maxFaros: 1,
-    requisitos: { tablas: 35, clavos: 25, provisiones: 10, aguaLitros: 15 },
-    requisitoTexto: "35 Tablas, 25 Clavos, 10 Provisiones, 15L Agua"
+    requisitos: { provisiones: 8, aguaLitros: 12 },
+    requisitoTexto: "La obra del nivel y reservas: 12L de agua y 8 raciones"
   },
   {
     nivel: 4,
@@ -78,8 +81,8 @@ export const NIVELES_REFUGIO = [
     maxSendas: 6,
     maxCadenas: 3,
     maxFaros: 2,    // +1 Faro (Monto)
-    requisitos: { tablas: 50, clavos: 40, provisiones: 15, aguaLitros: 20 },
-    requisitoTexto: "50 Tablas, 40 Clavos, 15 Provisiones, 20L Agua"
+    requisitos: { provisiones: 10, aguaLitros: 15 },
+    requisitoTexto: "La obra del nivel y reservas: 15L de agua y 10 raciones"
   },
   {
     nivel: 5,
@@ -93,8 +96,8 @@ export const NIVELES_REFUGIO = [
     maxSendas: 8,   // +2 Sendas
     maxCadenas: 3,
     maxFaros: 2,
-    requisitos: { tablas: 70, clavos: 55, provisiones: 25, aguaLitros: 30 },
-    requisitoTexto: "70 Tablas, 55 Clavos, 25 Provisiones, 30L Agua"
+    requisitos: { provisiones: 14, aguaLitros: 20 },
+    requisitoTexto: "La obra del nivel y reservas: 20L de agua y 14 raciones"
   },
   {
     nivel: 6,
@@ -108,8 +111,8 @@ export const NIVELES_REFUGIO = [
     maxSendas: 8,
     maxCadenas: 4,  // +1 Cadena
     maxFaros: 2,
-    requisitos: { tablas: 95, clavos: 75, provisiones: 35, aguaLitros: 40 },
-    requisitoTexto: "95 Tablas, 75 Clavos, 35 Provisiones, 40L Agua"
+    requisitos: { provisiones: 18, aguaLitros: 25 },
+    requisitoTexto: "La obra del nivel y reservas: 25L de agua y 18 raciones"
   },
   {
     nivel: 7,
@@ -123,8 +126,8 @@ export const NIVELES_REFUGIO = [
     maxSendas: 8,
     maxCadenas: 4,
     maxFaros: 3,    // +1 Faro
-    requisitos: { tablas: 125, clavos: 100, provisiones: 50, aguaLitros: 50 },
-    requisitoTexto: "125 Tablas, 100 Clavos, 50 Provisiones, 50L Agua"
+    requisitos: { provisiones: 22, aguaLitros: 30 },
+    requisitoTexto: "La obra del nivel y reservas: 30L de agua y 22 raciones"
   },
   {
     nivel: 8,
@@ -138,8 +141,8 @@ export const NIVELES_REFUGIO = [
     maxSendas: 10,  // +2 Sendas
     maxCadenas: 4,
     maxFaros: 3,
-    requisitos: { tablas: 160, clavos: 130, provisiones: 70, aguaLitros: 65 },
-    requisitoTexto: "160 Tablas, 130 Clavos, 70 Provisiones, 65L Agua"
+    requisitos: { provisiones: 26, aguaLitros: 35 },
+    requisitoTexto: "La obra del nivel y reservas: 35L de agua y 26 raciones"
   },
   {
     nivel: 9,
@@ -153,8 +156,8 @@ export const NIVELES_REFUGIO = [
     maxSendas: 10,
     maxCadenas: 5,  // +1 Cadena
     maxFaros: 3,
-    requisitos: { tablas: 200, clavos: 170, provisiones: 90, aguaLitros: 80 },
-    requisitoTexto: "200 Tablas, 170 Clavos, 90 Provisiones, 80L Agua"
+    requisitos: { provisiones: 30, aguaLitros: 40 },
+    requisitoTexto: "La obra del nivel y reservas: 40L de agua y 30 raciones"
   },
   {
     nivel: 10,
@@ -168,7 +171,7 @@ export const NIVELES_REFUGIO = [
     maxSendas: 12,  // +2 Sendas
     maxCadenas: 5,
     maxFaros: 4,    // +1 Faro
-    requisitos: { tablas: 250, clavos: 220, provisiones: 120, aguaLitros: 100 },
-    requisitoTexto: "250 Tablas, 220 Clavos, 120 Provisiones, 100L Agua"
+    requisitos: { provisiones: 35, aguaLitros: 50 },
+    requisitoTexto: "La obra del nivel y reservas: 50L de agua y 35 raciones"
   }
 ];

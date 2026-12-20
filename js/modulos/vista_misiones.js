@@ -57,7 +57,7 @@ export class VistaMisiones {
           </div>
           <h3 style="font-size: 1.05rem; color: var(--pilar-mente-light); margin-bottom: 4px;">En expedición...</h3>
           <div style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 8px;">
-            Destino: <strong>${estado.misionDespachadaHoy.destino || 'El Yermo'}</strong> (${estado.misionDespachadaHoy.tipo === 'tipo_a' ? 'Exploración de Ruinas' : 'Recolección Segura'}).
+            Destino: <strong>${estado.misionDespachadaHoy.destino || 'El Yermo'}</strong> (${({ tipo_a: 'Rescate de materiales', tipo_comida: 'Búsqueda de comida', tipo_b_madera: 'Leña del bosque', tipo_b_agua: 'Acarreo de agua' })[estado.misionDespachadaHoy.tipo] || 'Salida'}).
           </div>
           <p style="font-size: 0.76rem; color: var(--text-muted);">
             El camino toma todo el día y la noche. Vuelve mañana al amanecer para recibir el informe de bitácora y desembarcar la mochila.
@@ -78,17 +78,36 @@ export class VistaMisiones {
           <div class="card-yermo" style="border-left: 3px solid var(--accent-rust); margin-bottom: 12px;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
               <div>
-                <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--accent-rust-light); text-transform: uppercase;">Tipo A &bull; Ruinas Peligrosas</span>
-                <h4 style="font-size: 0.95rem; color: var(--text-primary); margin-top: 2px;">Casas del Sector Norte</h4>
+                <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--accent-rust-light); text-transform: uppercase;">Materiales &bull; Ruinas</span>
+                <h4 style="font-size: 0.95rem; color: var(--text-primary); margin-top: 2px;">Ruinas del Sector Norte</h4>
               </div>
               <span class="slots-counter">Riesgo Leve</span>
             </div>
             <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.4;">
-              Rebusca en cajones, alacenas y armarios abandonados. Suele traer algo de comida y a veces objetos de trueque (café, cables, sal), con riesgo de raspaduras.
+              Rescata madera ya procesada (tarimas, puertas, muebles rotos), clavos, tornillos y lo que sirva. Aquí casi no hay comida, y hay riesgo de raspaduras.
             </p>
 ${this.pistaProyecto(estado, 'tipo_a')}
-            <button class="btn-yermo-primary btn-despachar-mision" style="width: 100%; padding: 8px;" data-mision-tipo="tipo_a" data-mision-destino="Casas del Sector Norte">
-              Despachar Expedición (Resultado Mañana)
+            <button class="btn-yermo-primary btn-despachar-mision" style="width: 100%; padding: 8px;" data-mision-tipo="tipo_a" data-mision-destino="Ruinas del Sector Norte">
+              Buscar materiales (resultado mañana)
+            </button>
+          </div>
+
+          <!-- COMIDA: HUERTOS Y DESPENSAS (decisión del Director, 19 dic 2026) -->
+          <div class="card-yermo" style="border-left: 3px solid var(--pilar-cuerpo, #f59e0b); margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+              <div>
+                <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--pilar-cuerpo-light, #fbbf24); text-transform: uppercase;">Comida &bull; Vital</span>
+                <h4 style="font-size: 0.95rem; color: var(--text-primary); margin-top: 2px;">Huertos y despensas abandonadas</h4>
+              </div>
+              <span class="slots-counter">Sin Riesgo</span>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.4;">
+              Sales solo a buscar de comer: huertos con maleza, árboles frutales y despensas olvidadas. Trae 2 o 3 raciones.
+            </p>
+${this.pistaProyecto(estado, 'tipo_comida')}
+            <button class="btn-yermo-secondary btn-despachar-mision" style="width: 100%; padding: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;" data-mision-tipo="tipo_comida" data-mision-destino="Huertos y despensas abandonadas">
+              <img src="assets/sprites/recursos/recurso_provisiones.png" alt="Comida" class="pixel-icon icon-16">
+              <span>Buscar comida (resultado mañana)</span>
             </button>
           </div>
 
@@ -96,18 +115,18 @@ ${this.pistaProyecto(estado, 'tipo_a')}
           <div class="card-yermo" style="border-left: 3px solid var(--pilar-taller); margin-bottom: 12px;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
               <div>
-                <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--pilar-taller-light); text-transform: uppercase;">Tipo B &bull; Seguro</span>
-                <h4 style="font-size: 0.95rem; color: var(--text-primary); margin-top: 2px;">Quebrada de Palets</h4>
+                <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--pilar-taller-light); text-transform: uppercase;">Madera natural &bull; Bosque</span>
+                <h4 style="font-size: 0.95rem; color: var(--text-primary); margin-top: 2px;">Bosquecito tras el cerro</h4>
               </div>
               <span class="slots-counter">Sin Riesgo</span>
             </div>
             <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.4;">
-              Desarmar maderas y tarimas viejas en el arroyo seco. Trae 3 tablas seguras y leña para el fogón del refugio.
+              Leña y troncos para el fuego, cercos y paredes rústicas. ${estado.taller?.herramientas?.her_hacha ? 'Con tu hacha traes troncos según lo que puedas cargar.' : 'Sin hacha solo juntas ramas secas. Un hacha podría aparecer en las ruinas.'} Las tablas lisas no salen del bosque: se rescatan en las ruinas.
             </p>
 ${this.pistaProyecto(estado, 'tipo_b_madera')}
             <button class="btn-yermo-secondary btn-despachar-mision" style="width: 100%; padding: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;" data-mision-tipo="tipo_b_madera" data-mision-destino="Bosquecito tras el cerro">
-              <img src="assets/sprites/recursos/recurso_tablas.png" alt="Tablas" class="pixel-icon icon-16">
-              <span>Recolectar Madera (Resultado Mañana)</span>
+              <img src="assets/sprites/emojis/naturaleza/emoji_madera_tronco.png" alt="Leña" class="pixel-icon icon-16">
+              <span>Ir por leña (resultado mañana)</span>
             </button>
           </div>
 
@@ -115,7 +134,7 @@ ${this.pistaProyecto(estado, 'tipo_b_madera')}
           <div class="card-yermo" style="border-left: 3px solid var(--pilar-mente); margin-bottom: 12px;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
               <div>
-                <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--pilar-mente-light); text-transform: uppercase;">Tipo B &bull; Vital</span>
+                <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--pilar-mente-light); text-transform: uppercase;">Agua &bull; Vital</span>
                 <h4 style="font-size: 0.95rem; color: var(--text-primary); margin-top: 2px;">Acarreo de Agua al Riachuelo</h4>
               </div>
               <span class="slots-counter">Sin Riesgo</span>
@@ -126,7 +145,7 @@ ${this.pistaProyecto(estado, 'tipo_b_madera')}
 ${this.pistaProyecto(estado, 'tipo_b_agua')}
             <button class="btn-yermo-secondary btn-despachar-mision" style="width: 100%; padding: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;" data-mision-tipo="tipo_b_agua" data-mision-destino="Riachuelo cercano">
               <img src="assets/sprites/recursos/recurso_agua.png" alt="Agua" class="pixel-icon icon-16">
-              <span>Acarrear Agua (Resultado Mañana)</span>
+              <span>Acarrear agua (resultado mañana)</span>
             </button>
           </div>
         </div>
@@ -229,6 +248,7 @@ ${this.pistaProyecto(estado, 'tipo_b_agua')}
             <div style="margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border-subtle); display: flex; gap: 12px; color: #a7f3d0; font-weight: 600; flex-wrap: wrap;">
               ${informe.recursosGanados.tablas ? `<span style="display: flex; align-items: center; gap: 4px;"><img src="assets/sprites/recursos/recurso_tablas.png" alt="Tablas" class="pixel-icon icon-16"> +${informe.recursosGanados.tablas} Tablas</span>` : ''}
               ${informe.recursosGanados.clavos ? `<span style="display: flex; align-items: center; gap: 4px;"><img src="assets/sprites/recursos/recurso_clavos.png" alt="Clavos" class="pixel-icon icon-16"> +${informe.recursosGanados.clavos} Clavos</span>` : ''}
+              ${informe.recursosGanados.lena ? `<span style="display: flex; align-items: center; gap: 4px;"><img src="assets/sprites/emojis/naturaleza/emoji_madera_tronco.png" alt="Leña" class="pixel-icon icon-16"> +${informe.recursosGanados.lena} Leña</span>` : ''}
               ${informe.recursosGanados.provisiones ? `<span style="display: flex; align-items: center; gap: 4px;"><img src="assets/sprites/recursos/recurso_provisiones.png" alt="Provisiones" class="pixel-icon icon-16"> +${informe.recursosGanados.provisiones} Provisiones</span>` : ''}
               ${informe.recursosGanados.aguaLitros ? `<span style="display: flex; align-items: center; gap: 4px;"><img src="assets/sprites/recursos/recurso_agua.png" alt="Agua" class="pixel-icon icon-16"> +${informe.recursosGanados.aguaLitros}L Agua</span>` : ''}
             </div>
@@ -247,6 +267,7 @@ ${this.pistaProyecto(estado, 'tipo_b_agua')}
       if (informe.recursosGanados) {
         if (informe.recursosGanados.tablas) estadoApp.datos.recursos.tablas += informe.recursosGanados.tablas;
         if (informe.recursosGanados.clavos) estadoApp.datos.recursos.clavos += informe.recursosGanados.clavos;
+        if (informe.recursosGanados.lena) estadoApp.datos.recursos.lena = (estadoApp.datos.recursos.lena || 0) + informe.recursosGanados.lena;
         if (informe.recursosGanados.aguaLitros) estadoApp.datos.recursos.aguaLitros += informe.recursosGanados.aguaLitros;
         if (informe.recursosGanados.provisiones) estadoApp.datos.recursos.provisiones += informe.recursosGanados.provisiones;
       }

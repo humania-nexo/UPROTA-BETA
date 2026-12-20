@@ -7,6 +7,7 @@ import { RefugioMundoEngine, DioramaEngine } from '../mundo/refugio_engine.js';
 import { NIVELES_REFUGIO } from '../data/niveles_refugio.js';
 import { audioProcedural } from '../core/audio_procedural.js';
 import { ProyectosEngine } from '../mundo/proyectos_engine.js';
+import { DonesEngine } from '../mundo/dones_pilares.js';
 import { LazosEngine } from '../mundo/lazos.js';
 import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
 import { escaparHtml, nombrePersona } from '../core/nombre.js';
@@ -72,6 +73,7 @@ export class VistaRefugio {
       </div>
 
       ${this.renderSustento(estado)}
+      ${this.renderDones(estado)}
       ${this.renderAvisoPendiente(estado)}
       ${this.renderProyecto(estado)}
       ${this.renderCuadernoTaller(estado)}
@@ -105,16 +107,23 @@ export class VistaRefugio {
           <div style="background: var(--bg-surface); padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
             <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px;">
               <img src="assets/sprites/recursos/recurso_tablas.png" alt="Tablas" class="pixel-icon icon-16">
-              <span>Tablas</span>
+              <span>Tablas (rescatadas)</span>
             </div>
             <div style="font-size: 1.1rem; font-weight: 700; font-family: var(--font-mono); color: #fff; margin-top: 2px;">${estado.recursos.tablas} u.</div>
           </div>
           <div style="background: var(--bg-surface); padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
             <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px;">
               <img src="assets/sprites/recursos/recurso_clavos.png" alt="Clavos" class="pixel-icon icon-16">
-              <span>Clavos</span>
+              <span>Clavos y tornillos</span>
             </div>
             <div style="font-size: 1.1rem; font-weight: 700; font-family: var(--font-mono); color: #fff; margin-top: 2px;">${estado.recursos.clavos} u.</div>
+          </div>
+          <div style="background: var(--bg-surface); padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+            <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px;">
+              <img src="assets/sprites/emojis/naturaleza/emoji_madera_tronco.png" alt="Leña" class="pixel-icon icon-16">
+              <span>Leña y troncos</span>
+            </div>
+            <div style="font-size: 1.1rem; font-weight: 700; font-family: var(--font-mono); color: #fff; margin-top: 2px;">${estado.recursos.lena || 0} u.</div>
           </div>
           <div style="background: var(--bg-surface); padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
             <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px;">
@@ -282,6 +291,28 @@ export class VistaRefugio {
         <h4 style="font-size: 0.95rem; color: var(--text-primary); margin: 0 0 4px 0;">🪚 Mesa de trabajo</h4>
         <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0 0 10px 0; line-height: 1.4;">${tieneMesa ? 'Aquí ves qué necesita cada obra.' : 'Todavía trabajas en el suelo. Lo primero es una mesa firme.'} En cada salida al Yermo buscas lo que falta en ese lugar.</p>
         ${recetas.map(tarjeta).join('')}
+      </div>`;
+  }
+
+  /**
+   * Tus dones: lo que te dan las sendas de cada pilar (ver dones_pilares.js).
+   * Sin castigo: un don apagado solo dice cuánto falta para encenderlo.
+   */
+  renderDones(estado) {
+    if (!(estado.sendas || []).length) return '';
+    const dones = DonesEngine.resumen(estado);
+    return `
+      <div class="card-yermo" style="margin-bottom: 12px; padding: 10px;">
+        <h4 style="font-size: 0.9rem; color: var(--text-primary); margin: 0 0 6px 0;">✨ Tus dones</h4>
+        <p style="font-size: 0.74rem; color: var(--text-muted); margin: 0 0 8px 0; line-height: 1.4;">Cuidarte en tu vida real te hace más fuerte aquí. Un don se enciende cuando cumples las sendas de su pilar 3 de los últimos 7 días.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+          ${dones.map(d => `
+            <div style="border: 1px solid ${d.activo ? 'var(--accent-green, #4ade80)' : 'var(--border-subtle)'}; border-radius: 6px; padding: 6px; opacity: ${d.activo ? 1 : 0.7};">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">${d.icono} ${d.nombre}</div>
+              <div style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.35;">${d.efecto}</div>
+              <div style="font-size: 0.68rem; color: ${d.activo ? 'var(--accent-green, #4ade80)' : 'var(--text-muted)'}; margin-top: 2px;">${d.activo ? 'Encendido' : `${d.dias}/3 días`}</div>
+            </div>`).join('')}
+        </div>
       </div>`;
   }
 

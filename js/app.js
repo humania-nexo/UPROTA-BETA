@@ -320,12 +320,8 @@ class App {
     if (nivelElem) nivelElem.textContent = `Nivel ${estado.nivelRefugio} - ${estadoApp.infoNivelRefugio.nombre}`;
 
     // Actualizar chips de recursos
-    const resTablas = document.getElementById('res-tablas');
-    const resClavos = document.getElementById('res-clavos');
     const resProv = document.getElementById('res-provisiones');
     const resAgua = document.getElementById('res-agua');
-    if (resTablas) resTablas.textContent = estado.recursos.tablas;
-    if (resClavos) resClavos.textContent = estado.recursos.clavos;
     if (resProv) resProv.textContent = estado.recursos.provisiones;
     if (resAgua) {
       resAgua.textContent = `${estado.recursos.aguaLitros}L`;

@@ -1,6 +1,6 @@
 /**
  * Motor de Misiones y Exploración Asíncrona (Resolución al día siguiente)
- * 1 misión despachada por día real. El Prota regresa al amanecer con el informe.
+ * 1 misión despachada por día real. Regresas al amanecer con el informe.
  */
 
 import { ITEMS_BOTIN, CAT_BOTIN } from '../data/items_botin.js';
@@ -8,28 +8,65 @@ import { ITEMS_BOTIN, CAT_BOTIN } from '../data/items_botin.js';
 export class MisionesEngine {
   /**
    * Resuelve una misión enviada el día anterior y produce el informe de bitácora.
+   *
+   * Salidas (decisión del Director, 19 dic 2026: "hay que decidir si la persona busca
+   * tablas o busca comida"). Cada día eliges a qué sales:
+   *   tipo_a        → Ruinas: MATERIALES rescatados (tablas = madera procesada, clavos y
+   *                   tornillos, objetos sueltos). Poca comida.
+   *   tipo_comida   → Huertos y despensas abandonadas: COMIDA.
+   *   tipo_b_madera → Bosque: madera NATURAL (leña y troncos). Sin hacha solo ramas;
+   *                   con hacha, troncos según lo que puedas cargar. Nunca tablas.
+   *   tipo_b_agua   → Riachuelo: AGUA.
+   * opciones = { capacidadKg (ya con la fuerza del Cuerpo), tieneHacha }
    */
-  static resolverMision(misionEnCurso, capacidadBolsaKg = 8.0, esDorado = false) {
+  static resolverMision(misionEnCurso, opciones = {}, esDorado = false) {
     const { tipo, destino } = misionEnCurso;
+    // Compatibilidad: antes el segundo argumento era la capacidad en kg
+    const op = typeof opciones === 'number' ? { capacidadKg: opciones } : (opciones || {});
+    const capacidadBolsaKg = op.capacidadKg || 8;
 
     if (tipo === 'tipo_b_madera') {
-      // Bayas y hongos del bosque: algo de comer la mitad de las veces (etapa 1, 19 dic 2026)
+      // Un tronco partido pesa ~2 kg; sin hacha solo juntas ramas secas del suelo
+      const lena = op.tieneHacha ? Math.max(3, Math.floor(capacidadBolsaKg / 2)) : 2;
       const bayas = Math.random() < 0.5 ? 1 : 0;
       return {
         tipo: 'tipo_b',
         nombreDestino: 'Bosquecito tras el cerro',
-        recursosGanados: { tablas: 3, clavos: 2, provisiones: bayas },
-        itemsRecogidos: [
-          { id: 'item_008', nombre: 'Tabla de pino suelta', pesoKg: 1.2, cantidad: 3, valorTrueque: 3 }
-        ],
+        recursosGanados: { lena, provisiones: bayas },
+        itemsRecogidos: [],
         itemsDejadosPorPeso: [],
-        pesoTotalKg: 3.6,
+        pesoTotalKg: lena * 2,
         estadoSalud: 'Ileso',
         logNarrativo: [
           'Saliste antes del mediodía bordeando la quebrada seca.',
-          'Encontraste una tarima de palet rota y lograste desclavar 3 tablas útiles.',
+          op.tieneHacha
+            ? `Con el hacha partiste un árbol caído y cargaste ${lena} haces de leña y troncos: todo lo que podías llevar (${capacidadBolsaKg} kg).`
+            : `Sin hacha solo pudiste juntar ramas secas del suelo: ${lena} haces de leña. Con un hacha traerías troncos.`,
           bayas ? 'De regreso juntaste un puño de bayas maduras: +1 provisión.' : 'Buscaste bayas, pero los pájaros llegaron primero.',
-          'Regresaste al anochecer con madera firme para las obras del refugio.'
+          'La madera del bosque sirve para el fuego, cercos y paredes rústicas. Las tablas lisas hay que rescatarlas de las ruinas.'
+        ]
+      };
+    }
+
+    if (tipo === 'tipo_comida') {
+      const provisiones = Math.random() < 0.9 ? 2 + Math.floor(Math.random() * 2) : 1;
+      const lineaComida = [
+        'Entre la maleza de un huerto abandonado quedaban calabazas y chiles.',
+        'En la despensa de una tienda saqueada, detrás de un estante caído, había frijol y arroz.',
+        'Un árbol de mango junto a una casa vacía seguía dando fruta.'
+      ][Math.floor(Math.random() * 3)];
+      return {
+        tipo: 'tipo_b',
+        nombreDestino: 'Huertos y despensas abandonadas',
+        recursosGanados: { provisiones },
+        itemsRecogidos: [],
+        itemsDejadosPorPeso: [],
+        pesoTotalKg: provisiones * 0.8,
+        estadoSalud: 'Ileso',
+        logNarrativo: [
+          'Saliste a buscar comida, sin distraerte con nada más.',
+          lineaComida,
+          `Regresaste con ${provisiones} ${provisiones === 1 ? 'ración' : 'raciones'} para la alacena.`
         ]
       };
     }
@@ -57,9 +94,11 @@ export class MisionesEngine {
     const estadoSalud = herido ? 'Raspadura en el brazo (-1 Moral)' : 'Ileso y alerta';
 
     const lootCandidatos = this.generarLootAleatorio(esDorado);
-    // Alacenas saqueadas: casi siempre queda algo de comer (harina con gorgojos, frijol con piedras).
-    // Antes ninguna fuente daba provisiones y el refugio no podía pasar del Nivel 1.
-    const provisiones = Math.random() < 0.85 ? (Math.random() < 0.5 ? 3 : 2) : 0;
+    // Ruinas = materiales rescatados: madera ya procesada (tarimas, puertas, muebles rotos)
+    // y clavos/tornillos. La comida aquí es suerte; para comer se sale a los huertos.
+    const tablas = 1 + Math.floor(Math.random() * 3);
+    const clavos = 1 + Math.floor(Math.random() * 3);
+    const provisiones = Math.random() < 0.3 ? 1 : 0;
     const { recogidos, dejados, pesoFinalKg } = this.filtrarPorCapacidadBolsa(lootCandidatos, capacidadBolsaKg);
 
     const logNarrativo = [
@@ -67,10 +106,9 @@ export class MisionesEngine {
       herido 
         ? '⚠️ Una viga rota cedió al pasar y te raspaste el brazo, pero lograste asegurar la mochila.'
         : 'Avanzaste con cautela entre los escombros sin alertar a nadie.',
-      `Revisaste armarios y alacenas. Hallaste ${lootCandidatos.length} objetos de valor.`,
-      provisiones > 0
-        ? `En una alacena quedaba comida vieja pero comestible: +${provisiones} ${provisiones === 1 ? 'provisión' : 'provisiones'}.`
-        : 'Las alacenas estaban vacías esta vez.',
+      `Desclavaste ${tablas} ${tablas === 1 ? 'tabla' : 'tablas'} de una puerta y un mueble roto, y juntaste ${clavos} clavos y tornillos.`,
+      `Revisaste armarios y cajones. Hallaste ${lootCandidatos.length} objetos que se pueden rescatar.`,
+      provisiones > 0 ? 'En una alacena quedaba una lata olvidada: +1 provisión.' : 'Las alacenas estaban vacías: para comer, mejor los huertos.',
       dejados.length > 0
         ? `⚠️ Tu bolsa ecológica llegó al límite (${pesoFinalKg.toFixed(1)}/${capacidadBolsaKg} kg). Tuviste que dejar atrás ${dejados.map(d => d.nombre).join(', ')} por exceso de peso.`
         : `Empacaste todo lo encontrado sin sobrepasar los ${capacidadBolsaKg} kg de tu bolsa.`
@@ -84,7 +122,7 @@ export class MisionesEngine {
       pesoTotalKg: pesoFinalKg,
       estadoSalud,
       herido,
-      recursosGanados: { clavos: Math.floor(Math.random() * 4) + 1, provisiones },
+      recursosGanados: { tablas, clavos, provisiones },
       logNarrativo
     };
   }

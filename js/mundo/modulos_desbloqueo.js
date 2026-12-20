@@ -18,7 +18,7 @@ export const PRESENTACION_MODULO = {
   refugio: {
     titulo: 'Tu Refugio',
     icono: 'assets/sprites/ui/tab_refugio.png',
-    texto: 'Aquí ves crecer tu refugio. Cada senda que cumples en tu vida real te deja tablas, clavos y provisiones; con ellos subes de nivel, y cada nivel abre espacio para nuevas metas.'
+    texto: 'Aquí ves crecer tu refugio. Con lo que traes de tus salidas construyes cada obra, y tus sendas de la vida real te dan dones (fuerza, ingenio, ánimo y destreza). Cada nivel abre espacio para nuevas metas.'
   },
   misiones: {
     titulo: 'Las Misiones',

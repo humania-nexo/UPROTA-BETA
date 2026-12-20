@@ -159,7 +159,7 @@ export class VistaTablon {
             <div class="senda-main-info" style="flex: 1;">
               <span class="senda-nombre">${s.nombreLore || s.nombre}</span>
               ${s.accionReal && s.nombreLore ? `<span style="font-size: 0.72rem; color: #fed7aa; display: block; margin-top: 1px;">⚙️ Real: ${s.accionReal}</span>` : ''}
-              <span class="senda-meta">${this.textoTorta(s)} &bull; Racha: ${s.rachaActual || 0}d${s.bonoRegreso ? ' 🔁 ¡Regreso! +1 tabla' : (s.fallosSeguidos === 1 && (s.rachaActual || 0) > 0 ? ' 🛡️' : '')} &bull; (${s.diasTotales || 0}/66d)</span>
+              <span class="senda-meta">${this.textoTorta(s)} &bull; Racha: ${s.rachaActual || 0}d${s.bonoRegreso ? ' 🔁 ¡Regresaste!' : (s.fallosSeguidos === 1 && (s.rachaActual || 0) > 0 ? ' 🛡️' : '')} &bull; (${s.diasTotales || 0}/66d)</span>
             </div>
             <button class="btn-check-item ${s.cumplidaHoy ? 'checked' : ''}" data-senda-idx="${index}">
               ${s.cumplidaHoy ? '<img src="assets/sprites/ui/ico_check_ok.png" alt="OK" class="pixel-icon icon-16">' : ''}
@@ -348,8 +348,7 @@ export class VistaTablon {
           // Regreso tras una falla: recompensa extra (nunca fallar dos veces)
           senda.fallosPrevios = senda.fallosSeguidos || 0;
           if (senda.fallosPrevios > 0) {
-            senda.bonoRegreso = true;
-            estado.recursos.tablas = (estado.recursos.tablas || 0) + 1;
+            senda.bonoRegreso = true; // se celebra en el texto; ya no regala materiales
           }
           senda.fallosSeguidos = 0;
 
@@ -367,7 +366,7 @@ export class VistaTablon {
           if (senda.pilar === 'cuerpo' && estado.bioenergia?.biciGeneradorConstruido) {
             estado.bioenergia = RefugioMundoEngine.recargarBioenergia(estado.bioenergia, 35);
           }
-          estado.recursos.tablas = (estado.recursos.tablas || 0) + 1;
+          // Las sendas ya no regalan materiales: cada pilar da su don (ver js/mundo/dones_pilares.js)
         } else {
           // Desmarcar (-1 seguro)
           senda.diasCumplidos = Math.max(0, (senda.diasCumplidos || 1) - 1);
@@ -376,13 +375,11 @@ export class VistaTablon {
           senda.fallosSeguidos = senda.fallosPrevios || 0;
           if (senda.bonoRegreso) {
             senda.bonoRegreso = false;
-            estado.recursos.tablas = Math.max(0, (estado.recursos.tablas || 1) - 1);
           }
 
           if (senda.pilar === 'cuerpo' && estado.bioenergia?.biciGeneradorConstruido) {
             estado.bioenergia.nivelCarga = Math.max(0, (estado.bioenergia.nivelCarga || 0) - 35);
           }
-          estado.recursos.tablas = Math.max(0, (estado.recursos.tablas || 1) - 1);
         }
 
         senda.tasaFallos = senda.diasTotales > 0 ? (senda.diasFallados || 0) / senda.diasTotales : 0;

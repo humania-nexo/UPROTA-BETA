@@ -19,7 +19,7 @@
  *  sinPreparar: { texto, efecto }  resultado si no; costo chico y una lección
  *  libro:       id de libro que se entrega siempre (nunca se pierde)
  *  leccion:     la enseñanza para la vida real, una línea
- * Recursos válidos en costo/efecto: aguaLitros, provisiones, moral, tablas, clavos.
+ * Recursos válidos en costo/efecto: aguaLitros, provisiones, moral, tablas, clavos, lena.
  */
 
 const EMO = 'assets/sprites/emojis/';
@@ -55,8 +55,8 @@ export const EVENTOS_SEMANALES = [
     protegeCompanero: true,
     aviso: {
       texto: 'Junto al fogón hay huellas pequeñas, de cuatro dedos. Don Chui las mira y sonríe: «Es un zorro. Esta noche vuelve por los restos».',
-      accion: 'Rodear el fogón con piedras y espinas (1 tabla)',
-      costo: { tablas: 1 }
+      accion: 'Rodear el fogón con piedras y ramas espinosas (1 haz de leña)',
+      costo: { lena: 1 }
     },
     preparado: {
       texto: 'El zorro llegó de noche, pero encontró el fogón protegido y se fue sin tocar nada. Desde lejos te miró un rato, curioso.',
@@ -75,9 +75,9 @@ export const EVENTOS_SEMANALES = [
     protege: 'proy_fogon',
     aviso: {
       texto: 'El viento cambió y viene del norte. Esta noche va a helar fuerte.',
-      accion: 'Juntar leña seca de reserva (1 tabla)',
+      accion: 'Juntar leña seca de reserva (2 haces de leña)',
       siProtege: 'Tu fogón de piedra, protegido del viento, va a aguantar.',
-      costo: { tablas: 1 }
+      costo: { lena: 2 }
     },
     preparado: {
       texto: 'Heló como nunca, pero el fuego no se apagó. Pasaste la noche tibio, con el agua a salvo de congelarse.',
@@ -190,8 +190,8 @@ export const EVENTOS_SEMANALES = [
     npc: 'Don Chui', icono: EMO + 'naturaleza/emoji_insecto_abeja.png',
     aviso: {
       texto: 'Unas avispas hicieron un nido en la viga del almacén. Don Chui dice: «De noche duermen. Ahúmalas con salvia y bájalo con una vara larga, sin prisa».',
-      accion: 'Ahumarlas esta noche (1 tabla para la vara)',
-      costo: { tablas: 1 }
+      accion: 'Ahumarlas esta noche (1 haz de leña para la vara y el humo)',
+      costo: { lena: 1 }
     },
     preparado: {
       texto: 'Con el humo de salvia las avispas se fueron sin pelear y bajaste el nido entero. Quedó un poco de cera para sellar costuras.',

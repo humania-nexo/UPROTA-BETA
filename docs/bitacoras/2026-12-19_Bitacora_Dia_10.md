@@ -180,3 +180,21 @@
 - **Resultado tras el cambio:** el jugador constante llega a cada nivel justo en su día mínimo (2 el día 27, 3 el día 60, 4 el día 100); con ausencias, casi igual; con caídas, avanza más lento (nivel 2 a 3 hacia el día 70-77) sin atorarse.
 - **Nota abierta:** las tablas sobran (más de 500 al día 130, porque cada senda da una). Se revisará al diseñar los niveles 5 a 10.
 - Versión 3.12.1.
+
+### 📍 [ENTRADA 17 - MATERIALES, SALIDAS Y DONES POR PILAR (CLAUDIA)]
+- **Contexto:** la simulación de la etapa 1 dejó una nota abierta: las tablas sobraban porque cada senda regalaba una. El Director lo planteó así: «estar cargando tablas de a gratis todos los días no lo veo de verdad algo verosímil», y «cuando leo un libro no me aparece una tabla de la nada. Me da ánimo, para eso leo».
+- **Decisiones del Director (19 dic 2026):**
+  - Las sendas ya no dan materiales. Aceptó la propuesta de un don por pilar: Cuerpo = fuerza (cargas 4 kg más), Mente = ingenio (encuentras antes las piezas), Espíritu = ánimo (una ración menos cada 3 días: «Cuando tienes ánimo, consumes menos raciones»), Taller = destreza (25% menos de tablas, clavos y leña en las obras). Un don se enciende con 3 de los últimos 7 días cumpliendo las sendas de su pilar. Sin castigo.
+  - «Lo que sí debería contarse con cuidado es el agua y la comida… los materiales sí debería ir en un inventario aparte.» La cabecera muestra solo comida y agua.
+  - Salidas separadas: agua, comida, materiales y madera («Madera directamente, si se quiere madera, al bosque, teniendo una hacha»), más las especiales de eventos y piezas.
+  - Dos maderas: «tendrías que ir y rescatar madera ya procesada del mundo real». Tablas = madera procesada rescatada en las ruinas; leña y troncos = madera natural del bosque (fogata, cercos, paredes rústicas, mangos).
+- **Lo que se hizo:**
+  - `js/mundo/dones_pilares.js` (nuevo): los cuatro dones y sus efectos, usados por misiones, sustento y proyectos.
+  - `js/mundo/misiones_engine.js`: Ruinas dan tablas (1-3), clavos y tornillos (1-3) y objetos; nueva salida «Huertos y despensas abandonadas» (2-3 raciones); el bosque da leña: 2 haces de ramas sin hacha, o troncos según lo que puedas cargar con hacha. Ya no da tablas.
+  - Nueva herramienta: hacha de mango corto (sprite 16×16 nuevo, `emoji_hacha.png`). Aparece en las ruinas (una de cada cuatro salidas, segura a la cuarta).
+  - `js/data/niveles_refugio.js`: los niveles ya no piden «35 tablas». Piden su obra (con materiales concretos en la Mesa de trabajo) y reservas de agua y comida, que no se gastan al subir.
+  - El fogón pide 4 haces de leña; tres preparaciones de eventos usan leña en vez de tablas.
+  - Refugio: tarjeta «Tus dones» e inventario con tablas, clavos y leña.
+- **Simulación de 130 días:** constante llega a los niveles 1, 2, 3 y 4 los días 11, 26, 60 y 100; con ausencias, 11, 29, 67 y 101; con caídas, 21, 52 y 78. Los materiales ya no se disparan por las sendas; los que sobran los pedirán los niveles 5 a 10.
+- **Idea anotada para después (Director):** el botón 🔊 Calma debe llegar con la radio, con una nota de para qué sirve, y un «Cuaderno del refugio» tipo Pokédex que se llene con lo que consigues, «sin pedirte que pagues una versión pro… simplemente lo estás consiguiendo con tu esfuerzo».
+- Versión 3.13.0.

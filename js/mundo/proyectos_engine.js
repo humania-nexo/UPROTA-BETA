@@ -5,8 +5,9 @@
  * - Juntar todo toma varias salidas; ninguna pieza se vuelve imposible (la segunda búsqueda la asegura).
  */
 
-import { PROYECTOS_POR_NIVEL, MESA_TRABAJO, PIEZAS, HERRAMIENTAS, LUGARES, LUGAR_POR_MISION } from '../data/proyectos_refugio.js';
+import { PROYECTOS_POR_NIVEL, MESA_TRABAJO, PIEZAS, HERRAMIENTAS, LUGARES, LUGAR_POR_MISION, MATERIALES } from '../data/proyectos_refugio.js';
 import { fechaLocal } from '../core/fecha.js';
+import { DonesEngine } from './dones_pilares.js';
 
 const PROB_HALLAZGO = 0.55;
 
@@ -59,11 +60,12 @@ export class ProyectosEngine {
   static checklist(datos, proyecto) {
     if (!proyecto) return [];
     const extras = [];
-    const NOMBRES = { tablas: 'Tablas', clavos: 'Clavos', provisiones: 'Provisiones', aguaLitros: 'Litros de agua' };
-    const IMG = { tablas: 'recurso_tablas', clavos: 'recurso_clavos', provisiones: 'recurso_provisiones', aguaLitros: 'recurso_agua' };
-    Object.entries(proyecto.recursos || {}).forEach(([k, n]) => {
+    // Materiales con la destreza del Taller ya aplicada (25% menos si está activa)
+    const costo = DonesEngine.costoMateriales(datos, proyecto.recursos || {});
+    Object.entries(costo).forEach(([k, n]) => {
       const tengo = datos.recursos?.[k] || 0;
-      extras.push({ id: `rec_${k}`, tipo: 'recurso', img: `assets/sprites/recursos/${IMG[k]}.png`, nombre: `${NOMBRES[k] || k} ×${n}`, conseguido: tengo >= n, dondeBuscar: `tienes ${tengo}`, lugares: [] });
+      const m = MATERIALES[k] || { nombre: k, img: '' };
+      extras.push({ id: `rec_${k}`, tipo: 'recurso', img: m.img, nombre: `${m.nombre} ×${n}`, conseguido: tengo >= n, dondeBuscar: `tienes ${tengo} · ${m.donde || ''}`, lugares: [] });
     });
     if (proyecto.requiereMesa) {
       extras.push({ id: 'mesa', tipo: 'mesa', img: 'assets/sprites/emojis/habitos/emoji_caja_herramientas.png', nombre: MESA_TRABAJO.nombre, conseguido: this.tieneMesa(datos), dondeBuscar: 'constrúyela primero', lugares: [] });
@@ -111,15 +113,29 @@ export class ProyectosEngine {
     const yaVisitado = !!datos.taller.lugaresVisitados[lugar];
     datos.taller.lugaresVisitados[lugar] = true;
 
-    const candidatos = this.buscablesEn(datos, mision.tipo);
-    if (candidatos.length === 0) return { hallazgos: [], lineas: [] };
+    // El hacha no la pide ninguna obra, pero cambia el bosque: aparece en las ruinas
+    // (una de cada cuatro salidas, y segura a la cuarta) para que la madera natural rinda.
+    const extra = [];
+    if (lugar === 'casas' && !datos.taller.herramientas.her_hacha) {
+      const f = datos.taller.intentosFallidos.her_hacha || 0;
+      if (f >= 3 || Math.random() < 0.25) {
+        extra.push({ id: 'her_hacha', tipo: 'herramienta', nombre: HERRAMIENTAS.her_hacha.nombre });
+        delete datos.taller.intentosFallidos.her_hacha;
+      } else datos.taller.intentosFallidos.her_hacha = f + 1;
+    }
+    const lineasExtra = extra.length ? ['🪓 Bajo un tejado caído encontraste un hacha de mango corto. Ahora el bosque te dará troncos, no solo ramas.'] : [];
 
-    const max = lugar === 'casas' ? 2 : 1;
+    const candidatos = this.buscablesEn(datos, mision.tipo);
+    if (candidatos.length === 0) return { hallazgos: extra, lineas: lineasExtra };
+
+    // El ingenio de la Mente (sendas) te hace reconocer una pieza más por salida
+    const max = (lugar === 'casas' ? 2 : 1) + (DonesEngine.tieneIngenio(datos) ? 1 : 0);
     const hallazgos = [];
     for (const item of candidatos) {
       if (hallazgos.length >= max) break;
       const fallos = datos.taller.intentosFallidos[item.id] || 0;
-      if (fallos >= 1 || Math.random() < PROB_HALLAZGO) {
+      const prob = DonesEngine.tieneIngenio(datos) ? PROB_HALLAZGO + 0.2 : PROB_HALLAZGO;
+      if (fallos >= 1 || Math.random() < prob) {
         hallazgos.push({ id: item.id, tipo: item.tipo, nombre: item.nombre });
         delete datos.taller.intentosFallidos[item.id];
       } else {
@@ -136,7 +152,7 @@ export class ProyectosEngine {
     } else {
       lineas.push('🔎 Buscaste lo que te falta para el proyecto, pero hoy no apareció. Mañana sabrás mejor dónde mirar.');
     }
-    return { hallazgos, lineas };
+    return { hallazgos: [...extra, ...hallazgos], lineas: [...lineasExtra, ...lineas] };
   }
 
   static depositarHallazgos(datos, hallazgos = []) {
@@ -159,7 +175,7 @@ export class ProyectosEngine {
   static construir(datos, recetaId) {
     const proyecto = this.recetasActivas(datos).find(r => r.id === recetaId);
     if (!this.listoParaConstruir(datos, proyecto)) return null;
-    Object.entries(proyecto.recursos || {}).forEach(([k, n]) => { datos.recursos[k] = (datos.recursos[k] || 0) - n; });
+    Object.entries(DonesEngine.costoMateriales(datos, proyecto.recursos || {})).forEach(([k, n]) => { datos.recursos[k] = (datos.recursos[k] || 0) - n; });
     proyecto.piezas.forEach(id => { delete datos.taller.piezas[id]; });
     datos.taller.proyectosCompletados.push(proyecto.id);
     return proyecto;

@@ -3,6 +3,7 @@
  * Desacoplado, modular y persistente en IndexedDB.
  */
 
+import { DonesEngine } from '../mundo/dones_pilares.js';
 import { MotorDB } from './db.js';
 import { PilaresEngine } from './pilares_engine.js';
 import { NIVELES_REFUGIO } from '../data/niveles_refugio.js';
@@ -48,8 +49,9 @@ export class EstadoApp {
       },
       nivelRefugio: 0,
       recursos: {
-        tablas: 5,
+        tablas: 5,        // madera procesada (rescatada de ruinas)
         clavos: 10,
+        lena: 0,          // madera natural del bosque (fogata, cercos, mangos)
         provisiones: 3,   // 3 latas comerciales del viejo mundo
         aguaLitros: 4,     // 4 Litros de agua embotellada
         moral: 10
@@ -181,9 +183,13 @@ export class EstadoApp {
       // Si había una misión enviada ayer, resolverla y crear el informe de expedición
       if (this.datos.misionDespachadaHoy) {
         const pilares = this.infoPilares;
+        // La fuerza del Cuerpo (sendas) suma kilos; el hacha permite traer troncos
         const informe = MisionesEngine.resolverMision(
           this.datos.misionDespachadaHoy,
-          this.datos.bolsa.capacidadKg,
+          {
+            capacidadKg: DonesEngine.capacidadCarga(this.datos),
+            tieneHacha: !!this.datos.taller?.herramientas?.her_hacha
+          },
           pilares.esDorado
         );
         // Modo historia: con un proyecto en mente, el Prota busca piezas y herramientas
