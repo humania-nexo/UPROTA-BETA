@@ -221,3 +221,8 @@
   - Torta Dorada: destello que cruza la Torta y la línea «Armonía» (sin animación si el celular pide menos movimiento).
   - Los cuatro bonos por pilar que no funcionaban se quitaron: los reemplazan los dones, que sí funcionan.
 - Versión 3.15.0.
+
+### 📍 [ENTRADA 20 - FARO DE AHORRO SEMANAL (CLAUDIA)]
+- **Pedido del Director:** «hay personas que cobran quincenal, pero hay personas que cobran semanal. En mi caso es semanal. De hecho, muchas personas aquí en México cobran semanal. Entonces me gustaría que se pueda elegir».
+- **Lo que se hizo:** el motor ya sabía contar semanas, quincenas y meses, pero al crear el Faro siempre usaba quincenal. Ahora el Faro de ahorro regular pregunta «¿Cada cuánto cobras?» (semanal: 24 reportes; quincenal: 12; mensual: 6), y el reporte dice «Semana 3 de 24», «esta semana no hubo ingreso», etc.
+- Versión 3.15.1.

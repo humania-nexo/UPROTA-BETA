@@ -4,7 +4,7 @@
  * Por qué existe: el botón "+ Aportar" de cada Faro se mostraba pero no hacía nada,
  * así que ningún Faro podía avanzar ni cumplirse. Ahora:
  * - Faro por monto: anotas cuánto apartaste (y una nota opcional).
- * - Faro de ahorro regular (6 meses, quincenal): reportas cada quincena con honestidad
+ * - Faro de ahorro regular (6 meses; semanal, quincenal o mensual según cobres): reportas cada periodo con honestidad
  *   y sin castigo: "aparté", "esta vez no hubo ingreso" o "esta vez no pude".
  * Al cumplirse, el Faro se celebra con el Modo Fiesta (uno de sus cuatro momentos,
  * decisión del Director) y su trofeo.
@@ -24,6 +24,7 @@ export class ModalAporteFaro {
 
     const porTiempo = faro.tipoModalidad === 'tiempo';
     const nombre = escaparHtml(faro.nombre || 'Faro');
+    const periodo = ({ semanal: ['Semana', 'esta semana'], mensual: ['Mes', 'este mes'] })[faro.frecuenciaCobro] || ['Quincena', 'esta quincena'];
 
     modalContent.innerHTML = `
       <div class="modal-crear-wrap">
@@ -31,11 +32,11 @@ export class ModalAporteFaro {
         <h3 style="margin-bottom: 6px; color: var(--text-primary);">🕯️ ${nombre}</h3>
         ${porTiempo ? `
           <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; margin: 0 0 12px 0;">
-            Quincena ${(faro.checkpointsRegistrados || 0) + 1} de ${faro.checkpointsTotales || 12}. ¿Pudiste apartar tu 5% esta vez? Responde con honestidad: aquí nadie te castiga.
+            ${periodo[0]} ${(faro.checkpointsRegistrados || 0) + 1} de ${faro.checkpointsTotales || 12}. ¿Pudiste apartar tu 5% esta vez? Responde con honestidad: aquí nadie te castiga.
           </p>
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <button class="btn-yermo-primary btn-reporte-faro" data-estado="logrado" style="width: 100%; padding: 10px;">💰 Sí, lo aparté</button>
-            <button class="btn-yermo-secondary btn-reporte-faro" data-estado="sin_ingreso" style="width: 100%; padding: 10px;">Esta quincena no hubo ingreso</button>
+            <button class="btn-yermo-secondary btn-reporte-faro" data-estado="sin_ingreso" style="width: 100%; padding: 10px;">${periodo[1][0].toUpperCase() + periodo[1].slice(1)} no hubo ingreso</button>
             <button class="btn-yermo-secondary btn-reporte-faro" data-estado="compromiso" style="width: 100%; padding: 10px;">Esta vez no pude, pero sigo</button>
           </div>
         ` : `
@@ -64,7 +65,7 @@ export class ModalAporteFaro {
           titulo: '¡FARO CUMPLIDO!',
           subtitulo: nuevo.nombre,
           detalle: porTiempo
-            ? `Sostuviste tu Faro seis meses, quincena tras quincena (${nuevo.checkpointsLogrados} con ahorro). Lo que guardas hoy te salva mañana, y tú lo hiciste.`
+            ? `Sostuviste tu Faro seis meses, reporte tras reporte (${nuevo.checkpointsLogrados} con ahorro). Lo que guardas hoy te salva mañana, y tú lo hiciste.`
             : `Juntaste $${nuevo.montoAcumulado} de tu meta de $${nuevo.montoMeta}. Aporte tras aporte, tu Faro llegó a puerto.`
         });
       }

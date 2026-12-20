@@ -268,7 +268,7 @@ export class VistaTablon {
               <div class="faro-progreso-barra" style="width: ${f.tipoModalidad === 'tiempo' ? Math.min(100, (f.checkpointsRegistrados / (f.checkpointsTotales || 12)) * 100) : (f.porcentajeCompletado || 0)}%;"></div>
             </div>
             <div class="faro-meta-row">
-              <span>${f.tipoModalidad === 'tiempo' ? `${f.checkpointsRegistrados || 0}/${f.checkpointsTotales || 12} quincenas · ${f.checkpointsLogrados} con ahorro` : `${Math.round(f.porcentajeCompletado || 0)}% completado`}</span>
+              <span>${f.tipoModalidad === 'tiempo' ? `${f.checkpointsRegistrados || 0}/${f.checkpointsTotales || 12} ${({ semanal: 'semanas', mensual: 'meses' })[f.frecuenciaCobro] || 'quincenas'} · ${f.checkpointsLogrados} con ahorro` : `${Math.round(f.porcentajeCompletado || 0)}% completado`}</span>
               ${f.completado
                 ? `<span style="font-size: 0.74rem; color: var(--oro-torta-glow); display: inline-flex; align-items: center; gap: 4px;"><img src="assets/sprites/ui/ui_trofeo_festival_farol.png" alt="" class="pixel-icon icon-16"> Cumplido</span>`
                 : `<button class="btn-yermo-secondary" style="padding: 2px 8px; font-size: 0.72rem;" data-faro-idx="${index}">${f.tipoModalidad === 'tiempo' ? '+ Reportar' : '+ Aportar'}</button>`}
@@ -833,6 +833,16 @@ export class VistaTablon {
           </select>
         </div>
 
+        <!-- Cada cuánto cobras (decisión del Director: en México mucha gente cobra semanal) -->
+        <div id="wrap-faro-frecuencia" style="margin-bottom: 12px;">
+          <label style="font-size: 0.8rem; color: var(--text-muted);">¿Cada cuánto cobras?</label>
+          <select id="select-faro-frecuencia" class="card-yermo" style="width: 100%; margin-top: 4px; padding: 8px; color: #fff; background: var(--bg-surface);">
+            <option value="semanal">Cada semana (24 reportes en 6 meses)</option>
+            <option value="quincenal" selected>Cada quincena (12 reportes en 6 meses)</option>
+            <option value="mensual">Cada mes (6 reportes en 6 meses)</option>
+          </select>
+        </div>
+
         <div id="wrap-faro-monto" style="display: none; margin-bottom: 12px;">
           <label style="font-size: 0.8rem; color: var(--text-muted);">Nombre del Proyecto y Monto:</label>
           <input type="text" id="input-faro-nombre-monto" class="card-yermo" style="width: 100%; margin-top: 4px; padding: 8px; color: #fff; background: var(--bg-surface);" placeholder="Ej: Bicicleta de montaña">
@@ -850,6 +860,7 @@ export class VistaTablon {
 
     selectTipo.addEventListener('change', () => {
       wrapMonto.style.display = selectTipo.value === 'monto' ? 'block' : 'none';
+      modalContent.querySelector('#wrap-faro-frecuencia').style.display = selectTipo.value === 'monto' ? 'none' : 'block';
     });
 
     const cerrar = () => modalContainer.classList.add('hidden');
@@ -860,7 +871,7 @@ export class VistaTablon {
       let nuevoFaro;
 
       if (tipo === 'tiempo') {
-        nuevoFaro = FarosEngine.crearFaroAhorroTiempo('quincenal');
+        nuevoFaro = FarosEngine.crearFaroAhorroTiempo(modalContent.querySelector('#select-faro-frecuencia').value || 'quincenal');
       } else {
         const nombre = modalContent.querySelector('#input-faro-nombre-monto').value.trim() || 'Proyecto Meta';
         const meta = Number(modalContent.querySelector('#input-faro-meta-monto').value) || 100;
