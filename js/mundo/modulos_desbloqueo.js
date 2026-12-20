@@ -23,7 +23,7 @@ export const PRESENTACION_MODULO = {
   misiones: {
     titulo: 'Las Misiones',
     icono: 'assets/sprites/ui/tab_misiones.png',
-    texto: 'Una vez por día real puedes enviar a tu Prota al Yermo a buscar madera, agua o lo que haga falta para construir. Al día siguiente vuelve con el informe. Nada de jugar horas: tu vida real va primero.'
+    texto: 'Una vez por día real puedes salir al Yermo a buscar madera, agua o lo que haga falta para construir. Al día siguiente vuelve con el informe. Nada de jugar horas: tu vida real va primero.'
   },
   comunicacion: {
     titulo: 'La Radio 104.5',

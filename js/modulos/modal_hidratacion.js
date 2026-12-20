@@ -25,7 +25,7 @@ export class ModalHidratacion {
 
     let pista;
     if (!misionesAbiertas) pista = 'Pronto podrás salir al riachuelo desde las Misiones.';
-    else if (misionOcupada) pista = 'Tu Prota ya salió hoy; mañana puedes ir al riachuelo por agua.';
+    else if (misionOcupada) pista = 'Ya saliste al Yermo hoy; mañana puedes ir al riachuelo por agua.';
     else pista = 'En Misiones, el Riachuelo cercano trae 8 litros sin ningún riesgo.';
 
     modalContent.innerHTML = `

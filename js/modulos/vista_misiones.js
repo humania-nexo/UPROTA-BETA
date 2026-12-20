@@ -28,7 +28,7 @@ export class VistaMisiones {
           </button>
         </div>
         <span style="font-size: 0.76rem; color: var(--text-muted);">
-          1 misión por día real &bull; El Prota explora y regresa con los resultados al amanecer
+          1 misión por día real &bull; Exploras y regresas con los resultados al amanecer
         </span>
       </div>
 
@@ -38,7 +38,7 @@ export class VistaMisiones {
           <div style="margin-bottom: 8px;">
             <img src="assets/sprites/items/caja_expedicion.png" alt="Expedición" class="pixel-icon icon-48">
           </div>
-          <h3 style="font-size: 1.05rem; color: var(--oro-torta-glow); margin-bottom: 4px;">¡El Prota ha Regresado del Yermo!</h3>
+          <h3 style="font-size: 1.05rem; color: var(--oro-torta-glow); margin-bottom: 4px;">¡Has regresado del Yermo!</h3>
           <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px;">
             La expedición despachada ayer ha concluido. Revisa la bitácora para ver el botín, posibles heridas y los recursos recolectados.
           </p>
@@ -55,7 +55,7 @@ export class VistaMisiones {
           <div style="margin-bottom: 8px;">
             <img src="assets/sprites/ui/tab_misiones.png" alt="Misiones" class="pixel-icon icon-32">
           </div>
-          <h3 style="font-size: 1.05rem; color: var(--pilar-mente-light); margin-bottom: 4px;">Prota en Expedición...</h3>
+          <h3 style="font-size: 1.05rem; color: var(--pilar-mente-light); margin-bottom: 4px;">En expedición...</h3>
           <div style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 8px;">
             Destino: <strong>${estado.misionDespachadaHoy.destino || 'El Yermo'}</strong> (${estado.misionDespachadaHoy.tipo === 'tipo_a' ? 'Exploración de Ruinas' : 'Recolección Segura'}).
           </div>
@@ -70,7 +70,7 @@ export class VistaMisiones {
         ${(estado.recursos?.aguaLitros || 0) <= 2 ? `
           <div class="card-yermo" style="border: 1px solid #38bdf8; background: rgba(56, 189, 248, 0.08); margin-bottom: 12px; padding: 10px 12px;">
             <strong style="color: #7dd3fc; font-size: 0.92rem;">💧 Queda poca agua en el refugio</strong>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 4px 0 0 0; line-height: 1.45;">El Riachuelo cercano trae 8 litros sin ningún riesgo. Y mientras tu Prota camina, sírvete tú también un vaso de agua.</p>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 4px 0 0 0; line-height: 1.45;">El Riachuelo cercano trae 8 litros sin ningún riesgo. Y mientras caminas por el Yermo, sírvete tú también un vaso de agua.</p>
           </div>
         ` : ''}
         <div class="misiones-grid">

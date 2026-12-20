@@ -31,7 +31,7 @@ export const INFO_VIDA_REAL = {
   },
   expediciones: {
     titulo: 'Expediciones y Misiones Asíncronas (1 por Día)',
-    porQueJuego: 'Despachas una misión hoy y el Prota regresa con el botín y la bitácora al amanecer del día siguiente.',
+    porQueJuego: 'Sales a una misión hoy y regresas con el botín y la bitácora al amanecer del día siguiente.',
     vidaReal: 'Diseñado contra la adicción a pantallas y dopamina instantánea. En lugar de mantenerte horas atrapado en la app, UPROTA fomenta que cierres el teléfono, atiendas tu día real y regreses mañana a revisar el fruto de tu constancia.'
   }
 };

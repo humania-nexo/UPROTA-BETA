@@ -270,7 +270,7 @@ export class VistaRefugio {
     return `
       <div class="card-yermo" style="margin-bottom: 12px;">
         <h4 style="font-size: 0.95rem; color: var(--text-primary); margin: 0 0 4px 0;">🪚 Mesa de trabajo</h4>
-        <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0 0 10px 0; line-height: 1.4;">${tieneMesa ? 'Aquí ves qué necesita cada obra.' : 'Todavía trabajas en el suelo. Lo primero es una mesa firme.'} Cada salida al Yermo, el Prota busca lo que falta en ese lugar.</p>
+        <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0 0 10px 0; line-height: 1.4;">${tieneMesa ? 'Aquí ves qué necesita cada obra.' : 'Todavía trabajas en el suelo. Lo primero es una mesa firme.'} En cada salida al Yermo buscas lo que falta en ese lugar.</p>
         ${recetas.map(tarjeta).join('')}
       </div>`;
   }
