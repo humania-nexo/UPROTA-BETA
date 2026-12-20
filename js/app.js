@@ -315,7 +315,8 @@ class App {
     // Actualizar barra de cabecera
     const nombreElem = document.getElementById('header-prota-nombre');
     const nivelElem = document.getElementById('header-refugio-nivel');
-    if (nombreElem) nombreElem.textContent = estado.perfil.nombre;
+    // Antes de decirle su nombre a Don Chui, la cabecera no dice "Prota"
+    if (nombreElem) nombreElem.textContent = estado.perfil?.nombreElegido ? estado.perfil.nombre : 'Sobreviviente';
     if (nivelElem) nivelElem.textContent = `Nivel ${estado.nivelRefugio} - ${estadoApp.infoNivelRefugio.nombre}`;
 
     // Actualizar chips de recursos
