@@ -20,7 +20,14 @@ import { LazosEngine } from './lazos.js';
 import { escaparHtml } from '../core/nombre.js';
 
 const PRIMER_DIA_AVISO = 13;
-const RECURSOS = ['aguaLitros', 'provisiones', 'moral', 'tablas', 'clavos', 'lena'];
+const RECURSOS = ['aguaLitros', 'provisiones', 'moral', 'tablas', 'clavos', 'lena', 'energia'];
+
+/** La «energia» (nivel 5) es la carga del bici-generador, en %, y vive en datos.bioenergia. */
+function leer(datos, k) { return k === 'energia' ? (datos.bioenergia?.nivelCarga || 0) : (datos.recursos?.[k] || 0); }
+function escribir(datos, k, v) {
+  if (k === 'energia') { if (datos.bioenergia) datos.bioenergia.nivelCarga = Math.max(0, Math.min(100, v)); }
+  else datos.recursos[k] = v;
+}
 
 const NOMBRE_RECURSO = {
   aguaLitros: ['litro de agua', 'litros de agua'],
@@ -28,7 +35,8 @@ const NOMBRE_RECURSO = {
   moral: ['de ánimo', 'de ánimo'],
   tablas: ['tabla', 'tablas'],
   clavos: ['clavo', 'clavos'],
-  lena: ['haz de leña', 'haces de leña']
+  lena: ['haz de leña', 'haces de leña'],
+  energia: ['% de carga', '% de carga']
 };
 
 export class EventosSemanalesEngine {
@@ -115,7 +123,7 @@ export class EventosSemanalesEngine {
   }
 
   static alcanza(datos, costo = {}) {
-    return Object.entries(costo).every(([k, n]) => (datos.recursos?.[k] || 0) >= n);
+    return Object.entries(costo).every(([k, n]) => leer(datos, k) >= n);
   }
 
   /** La persona tocó "prepararme". Devuelve true si se pudo. */
@@ -125,7 +133,7 @@ export class EventosSemanalesEngine {
     if (!ev || !st.enCurso || st.enCurso.id !== eventoId || st.enCurso.preparado) return false;
     const costo = ev.aviso?.costo || {};
     if (!this.alcanza(datos, costo)) return false;
-    Object.entries(costo).forEach(([k, n]) => { datos.recursos[k] -= n; });
+    Object.entries(costo).forEach(([k, n]) => escribir(datos, k, leer(datos, k) - n));
     st.enCurso.preparado = true;
     return true;
   }
@@ -163,13 +171,13 @@ export class EventosSemanalesEngine {
     RECURSOS.forEach(k => {
       const n = efecto[k];
       if (!n) return;
-      const antes = datos.recursos[k] || 0;
-      datos.recursos[k] = Math.max(0, antes + n);
-      const real = datos.recursos[k] - antes;
+      const antes = leer(datos, k);
+      escribir(datos, k, Math.max(0, antes + n));
+      const real = leer(datos, k) - antes;
       if (real === 0) return;
       const [uno, varios] = NOMBRE_RECURSO[k];
       const signo = real > 0 ? '+' : '−';
-      partes.push(k === 'moral' ? `${signo}${Math.abs(real)} ${uno}` : `${signo}${Math.abs(real)} ${Math.abs(real) === 1 ? uno : varios}`);
+      partes.push(k === 'moral' || k === 'energia' ? `${signo}${Math.abs(real)}${k === 'energia' ? '' : ' '}${uno}` : `${signo}${Math.abs(real)} ${Math.abs(real) === 1 ? uno : varios}`);
     });
     return partes.join(', ');
   }

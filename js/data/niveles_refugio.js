@@ -89,7 +89,7 @@ export const NIVELES_REFUGIO = [
     diaMinimo: 150, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Estación de Bioenergía",
     icono: "⚡",
-    descripcion: "Bici-generador montado y Bicicleta de Expedición restaurada. Tu esfuerzo genera luz y multiplica tu radio de viaje.",
+    descripcion: "Bici-generador montado sobre su soporte. Cada vez que te mueves, tu refugio guarda luz para la noche.",
     bolsaTipo: "Bicicleta de Expedición Restaurada (Marco de acero)",
     capacidadBolsaKg: 35.0,
     espaciosBolsa: 18,

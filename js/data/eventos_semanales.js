@@ -286,10 +286,89 @@ export const EVENTOS_SEMANALES = [
     },
     libro: 'obj_cartas_lucilio_seneca',
     leccion: 'Un buen consejo puede sobrevivir dos mil años.'
+  },
+
+  // ───────── NIVEL 5 · La Fortaleza de Adobe (bici-generador) ─────────
+  // Guion del año 1 (aprobado por el Director): primera incursión de los Verdes con defensa
+  // sin armas (luz), y lecciones de energía. La «energia» es la carga del bici-generador (%).
+  {
+    id: 'ev_lona_rasgada', nivel: 5, tipo: 'verdes',
+    titulo: 'La lona rasgada',
+    npc: 'Don Chui', icono: EMO + 'naturaleza/emoji_huella_animal.png',
+    aviso: {
+      texto: 'Al atardecer, junto al tanque de agua, hay otra vez huellas como raíces, frescas, y la lona tiene un corte largo que antes no estaba. Don Chui no bromea esta vez: «Esta noche deja la luz encendida». (Si te falta carga, cada senda de Cuerpo que cumplas hoy es pedalear.)',
+      accion: 'Dejar el foco encendido toda la noche (20% de carga)',
+      costo: { energia: 20 }
+    },
+    preparado: {
+      texto: 'A medianoche se oyó algo arrastrándose junto al tanque, y luego ese canto que sube y baja. Se detuvieron justo donde termina la luz. Un rato después el canto se alejó. Al amanecer no faltaba nada.',
+      efecto: { moral: 2 }
+    },
+    sinPreparar: {
+      texto: 'Al amanecer la lona del tanque estaba abierta con cortes largos, como de ramas. Faltan 6 litros de agua. No tocaron la comida, ni las herramientas, ni te despertaron.',
+      efecto: { aguaLitros: -6 }
+    },
+    leccion: 'Se llevaron agua, solo agua. Guarda ese detalle.'
+  },
+  {
+    id: 'ev_pinon_trabado', nivel: 5, tipo: 'adversidad',
+    titulo: 'El piñón trabado del bici-generador',
+    npc: 'Don Chui', icono: EMO + 'objetos/emoji_aceitera.png',
+    aviso: {
+      texto: 'Al pedalear, la cadena del bici-generador truena y se atora en el piñón. Don Chui escucha y dice: «Eso es tierra y falta de grasa. Si sigues así, se bota».',
+      accion: 'Limpiar la cadena con ceniza y engrasarla con manteca (1 ración)',
+      costo: { provisiones: 1 }
+    },
+    preparado: {
+      texto: 'Desarmaste la cadena, la tallaste con ceniza y la engrasaste eslabón por eslabón. Ahora corre suave y el motor gira más rápido con el mismo esfuerzo.',
+      efecto: { energia: 10, moral: 1 }
+    },
+    sinPreparar: {
+      texto: 'La cadena se botó a medio pedaleo y perdiste la carga de esa tarde. La limpiaste al día siguiente y volvió a correr.',
+      efecto: { energia: -15 }
+    },
+    leccion: 'Lo que trabaja todos los días necesita cuidado todos los meses.'
+  },
+  {
+    id: 'ev_tormenta_arena', nivel: 5, tipo: 'adversidad',
+    titulo: 'La tormenta de arena',
+    npc: 'Doña Concha', icono: NPC + 'npc_dona_concha_idle.png',
+    aviso: {
+      texto: 'Doña Concha pasa deprisa y señala el poniente: el cielo está amarillo y no se ve un solo pájaro. «Viene tierra. Tapa el agua y amarra bien la lona. La radio no te lo va a decir: el cielo sí».',
+      accion: 'Tapar el agua y amarrar la lona (1 tabla, 2 clavos)',
+      costo: { tablas: 1, clavos: 2 }
+    },
+    preparado: {
+      texto: 'Sopló toda la tarde y el cielo se puso naranja. Al día siguiente barriste la arena de la puerta, pero el agua seguía limpia bajo su tapa.',
+      efecto: { moral: 1 }
+    },
+    sinPreparar: {
+      texto: 'La arena se metió por todas partes, también al agua. Hubo que dejarla reposar y pasarla dos veces por el filtro.',
+      efecto: { aguaLitros: -3 }
+    },
+    leccion: 'Leer el cielo es la radio más antigua.'
+  },
+  {
+    id: 'ev_apagon', nivel: 5, tipo: 'adversidad',
+    titulo: 'El apagón',
+    npc: 'El refugio', icono: EMO + 'objetos/emoji_foco_led.png',
+    aviso: {
+      texto: 'Vienen días nublados y fríos, de esos en que dan ganas de dejar la luz prendida todo el tiempo. La batería no es infinita.',
+      accion: 'Apagar lo que no hace falta y guardar la carga (sin costo)',
+      costo: {}
+    },
+    preparado: {
+      texto: 'La noche más oscura del mes te encontró con la batería guardada. Cuando el viento golpeó la puerta, encendiste el foco, viste que no era nada y volviste a dormir tranquilo.',
+      efecto: { energia: 10, moral: 2 }
+    },
+    sinPreparar: {
+      texto: 'A medianoche el foco parpadeó y se apagó: la batería se vació. Pasaste la noche a oscuras, oyendo el viento. Al día siguiente pedaleaste y volvió la luz.',
+      efecto: { energia: -100, moral: -1 }
+    },
+    leccion: 'La energía, como el agua, se guarda antes de necesitarla.'
   }
 ];
 
-/** Semanas de calma: no pasa nada malo y alguien deja una reflexión corta. */
 export const SEMANAS_DE_CALMA = [
   { npc: 'Don Chui', icono: NPC + 'don_chui_neutral.png', texto: 'Una semana tranquila. Don Chui se sienta contigo junto al fuego y dice: «No todos los días hay que pelear. Hoy toca descansar, y eso también es trabajo».' },
   { npc: 'El refugio', icono: EMO + 'naturaleza/emoji_pajaro_paloma.png', texto: 'Nada malo pasó esta semana. Una paloma hizo nido cerca del techo. Si se queda, es porque aquí se está seguro.' },
