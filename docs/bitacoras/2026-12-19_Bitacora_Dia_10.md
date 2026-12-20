@@ -147,3 +147,14 @@
   - Refugio: el aviso de un evento semanal queda como tarjeta con su botón hasta el día siguiente.
   - Versión 3.11.0.
 - **Nota del Director:** «yo sí considero que esto es tan tuyo como mío».
+
+### 📍 [ENTRADA 14 - REVISIÓN DEL RESPALDO Y DEL CENTRO DE AYUDA (CLAUDIA)]
+- **Idea propuesta (Claudia):** en la hoja de ruta propuse un botón para guardar una copia de la partida.
+- **Nota del Director:** «En el menú de ayuda ya hay algo de eso y hay varias cosas que de repente no has revisado, así que revisa qué hay en la parte de ayuda para que ya tengas claro con qué contamos y qué es lo que falta.»
+- **Lo que encontré al probarlo de punta a punta:**
+  - Restaurar desde un archivo o desde un punto automático fallaba siempre con un error interno (`ESTADO_INICIAL` no existía). Ya restaura.
+  - Cada punto de restauración guardaba dentro a todos los anteriores, y el tamaño crecía al doble con cada uno. Ahora cada punto guarda solo la partida (`js/core/respaldos.js`), y al abrir la app se aplanan los puntos viejos.
+  - Con un nombre con acento («María») el navegador descartaba el nombre del archivo. Ahora sale `uprota_refugio_maria_2026-12-19.json`.
+  - La copia descargada ya no lleva los puntos internos (pesa mucho menos).
+- **Textos al día:** la ayuda prometía puntos en hitos de Cimientos y Faros (no existían) y ahora avisa que los puntos viven en el mismo navegador; la pregunta de las Cadenas explica que un tropiezo no borra los días limpios; la de la Radio dice que llega con la historia; se quitó "Prota" de las Misiones y del Refugio.
+- Versión 3.11.1 (parche).

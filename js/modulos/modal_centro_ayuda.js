@@ -502,7 +502,7 @@ export class ModalCentroAyuda {
             </div>
             
             <p style="font-size: 0.76rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 8px;">
-              UPROTA genera automáticamente <strong>puntos de restauración cada 3 meses (Día 90, 180, 270, 365)</strong> y en hitos de Cimientos/Faros. Si alguna vez olvidas hacer una copia manual, puedes descargar o restaurar cualquiera de estos puntos:
+              UPROTA genera automáticamente <strong>puntos de restauración cada 3 meses (Día 90, 180, 270, 365)</strong>, y tú puedes crear uno cuando quieras. Ojo: estos puntos viven dentro de este navegador. Si el navegador se borra o cambias de teléfono, solo te salva la <strong>copia manual</strong> de abajo.
             </p>
 
             ${snapshots.length === 0 ? `
@@ -657,7 +657,7 @@ export class ModalCentroAyuda {
                 <span>▼</span>
               </div>
               <div class="faq-respuesta hidden" style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 8px; line-height: 1.45; border-top: 1px dashed var(--border-subtle); padding-top: 6px;">
-                No te preocupes. UPROTA cuenta con un <strong>sistema de Guardado Automático Trimestral</strong> que genera puntos de restauración en tu navegador cada 3 meses (Día 90, 180, 270, 365) y en cada gran hito (Cimientos y Faros). Puedes consultarlos, descargarlos o restaurarlos en la pestaña <strong>💾 Respaldo</strong>.
+                No te preocupes. UPROTA cuenta con un <strong>sistema de Guardado Automático Trimestral</strong> que genera puntos de restauración en tu navegador cada 3 meses (Día 90, 180, 270, 365), y puedes crear uno cuando quieras. Como viven en el mismo navegador, te recomendamos descargar también una copia manual de vez en cuando. Puedes consultarlos, descargarlos o restaurarlos en la pestaña <strong>💾 Respaldo</strong>.
               </div>
             </div>
 
@@ -677,7 +677,7 @@ export class ModalCentroAyuda {
                 <span>▼</span>
               </div>
               <div class="faq-respuesta hidden" style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 8px; line-height: 1.45; border-top: 1px dashed var(--border-subtle); padding-top: 6px;">
-                Bajo la psicología del <em>"Puente que Tiembla"</em>, una recaída aislada no destruye todo tu esfuerzo. Tu progreso retrocede solo unos eslabones para darte la oportunidad de corregir al día siguiente sin caer en la trampa del abandono total.
+                Bajo la psicología del <em>"Puente que Tiembla"</em>, una recaída aislada no destruye tu esfuerzo. Una Cadena cuenta limpia salvo que tú declares el tropiezo, y un tropiezo no borra tus días limpios totales ni tu mejor racha: la racha vuelve a empezar y el Hogar te recibe sin juicio.
               </div>
             </div>
 
@@ -687,7 +687,7 @@ export class ModalCentroAyuda {
                 <span>▼</span>
               </div>
               <div class="faq-respuesta hidden" style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 8px; line-height: 1.45; border-top: 1px dashed var(--border-subtle); padding-top: 6px;">
-                La Radio se sintoniza en la Fase 1 (al alcanzar el Día 60 de supervivencia o subir el Refugio). Te permite escuchar y leer boletines nocturnos de Elena, Doña Concha, Don Chui y El Tuerto.
+                La Radio llega con la historia: un día, entre la estática, se escucha una voz. No hay que hacer nada especial para encontrarla. Trae boletines de Elena, Doña Concha, Don Chui y El Tuerto, y saberes útiles para la vida real.
               </div>
             </div>
 
@@ -722,7 +722,7 @@ export class ModalCentroAyuda {
               <div>• <strong>Dominio Oficial:</strong> uprota.com</div>
               <div>• <strong>Red & Seguridad:</strong> Cloudflare Anycast • SSL 256-bit</div>
               <div>• <strong>Almacenamiento:</strong> IndexedDB Local (Persistente)</div>
-              <div>• <strong>Caché Offline:</strong> Service Worker Activo (v4.2)</div>
+              <div>• <strong>Caché Offline:</strong> Service Worker Activo</div>
               <div>• <strong>Motor de Audio:</strong> Web Audio API Chiptune (0 KB)</div>
             </div>
           </div>

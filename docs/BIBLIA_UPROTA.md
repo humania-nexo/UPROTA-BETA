@@ -307,3 +307,4 @@ Propuesta para las fases de los Fitolantros: usar la Cronología como guía y re
 | 19 dic 2026 | Modo historia, fase 1: proyectos por nivel con receta, Mesa de trabajo, día mínimo por nivel y búsqueda de piezas y herramientas en las misiones. |
 | 19 dic 2026 | Guion del año 1 aprobado por David. Modo historia, fase 2: motor de eventos semanales con los niveles 0 a 4 (14 eventos y semanas de calma), con aviso y preparación. Versión 3.10.0. |
 | 19 dic 2026 | Nombre de la persona, saludo diario de Don Chui, cachorro opcional con nombre, dos personas especiales, Tablón que crece con la constancia y aviso de evento en el Refugio. Versión 3.11.0. |
+| 19 dic 2026 | Respaldo de la partida reparado: restaurar desde archivo o punto volvía a funcionar (antes fallaba siempre), los puntos automáticos ya no se guardan unos dentro de otros, nombre de archivo sin acentos y textos de ayuda al día. Versión 3.11.1. |

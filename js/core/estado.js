@@ -14,6 +14,7 @@ import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
 import { FuncionesTablonEngine } from '../mundo/funciones_tablon.js';
 import { LazosEngine } from '../mundo/lazos.js';
 import { ProyectosEngine } from '../mundo/proyectos_engine.js';
+import { partidaSinRespaldos, aplanarRespaldos } from './respaldos.js';
 import { fechaLocal, diasEntre } from './fecha.js';
 import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
 import { ModulosEngine } from '../mundo/modulos_desbloqueo.js';
@@ -127,6 +128,7 @@ export class EstadoApp {
         EventosSemanalesEngine.normalizar(this.datos);
         FuncionesTablonEngine.normalizarEstado(this.datos);
         LazosEngine.normalizar(this.datos);
+        aplanarRespaldos(this.datos);
         // Sendas anteriores al historial diario: empiezan a medirse desde hoy (con días de gracia)
         (this.datos.sendas || []).forEach(s => {
           if (!s.historial) { s.historial = {}; s.historialDesde = fechaLocal(); }
@@ -332,10 +334,14 @@ export class EstadoApp {
   }
 
   async exportarRespaldoJSON() {
-    const jsonStr = JSON.stringify(this.datos, null, 2);
+    // La copia descargada no lleva los puntos de restauración internos (ver respaldos.js)
+    const jsonStr = partidaSinRespaldos(this.datos, 2);
     const blob = new Blob([jsonStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    const nombreLimpio = (this.datos.perfil?.nombre || 'prota').toLowerCase().replace(/\s+/g, '_');
+    // Solo letras sin acento, números y guion bajo: con "María" algunos navegadores descartaban el nombre del archivo
+    const nombreLimpio = (this.datos.perfil?.nombre || 'refugio')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'refugio';
     const fecha = fechaLocal();
     const nombreArchivo = `uprota_refugio_${nombreLimpio}_${fecha}.json`;
 
@@ -345,7 +351,8 @@ export class EstadoApp {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    // Se libera después: en algunos celulares liberar al instante cancela la descarga
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
     return nombreArchivo;
   }
 
@@ -362,6 +369,8 @@ export class EstadoApp {
     }
 
     // Fusión segura con el estado inicial para preservar integridad si faltaran claves nuevas
+    // (Antes usaba una constante ESTADO_INICIAL que no existía: restaurar siempre fallaba.)
+    const ESTADO_INICIAL = this.generarEstadoInicial();
     const estadoRestaurado = {
       ...ESTADO_INICIAL,
       ...datosNuevos,
@@ -372,7 +381,11 @@ export class EstadoApp {
       comunicacion: { ...ESTADO_INICIAL.comunicacion, ...datosNuevos.comunicacion }
     };
 
+    // Los puntos de restauración de este celular se conservan; los del archivo se aplanan.
+    const puntosLocales = this.datos?.respaldosAutomaticos || [];
+    estadoRestaurado.respaldosAutomaticos = puntosLocales.length ? puntosLocales : (estadoRestaurado.respaldosAutomaticos || []);
     this.datos = estadoRestaurado;
+    aplanarRespaldos(this.datos);
     ProyectosEngine.normalizarEstado(this.datos);
     EventosSemanalesEngine.normalizar(this.datos);
     FuncionesTablonEngine.normalizarEstado(this.datos);
@@ -407,7 +420,7 @@ export class EstadoApp {
       tipo,
       motivo,
       resumen: `Nivel ${this.datos.nivelRefugio} • ${this.datos.sendas?.length || 0} Sendas • ${this.datos.recursos?.tablas || 0} Tablas`,
-      datosJSON: JSON.stringify(this.datos)
+      datosJSON: partidaSinRespaldos(this.datos) // sin los puntos anteriores (ver respaldos.js)
     };
 
     // Mantener hasta los últimos 8 snapshots
@@ -441,7 +454,8 @@ export class EstadoApp {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    // Se libera después: en algunos celulares liberar al instante cancela la descarga
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
     return nombreArchivo;
   }
 
