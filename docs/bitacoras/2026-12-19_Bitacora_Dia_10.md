@@ -246,3 +246,11 @@
 ### 📍 [ENTRADA 24 - ILUSTRACIONES DE EVENTOS, TANDA 3 (CLAUDIA)]
 - El Director aprobó la tanda 3 («Ok»): los 7 eventos de los niveles 3 y 4. Con eso quedan ilustrados los 15 eventos que existen hoy (14 semanales y el Rincón Roído). Los de los niveles 5 a 10 se dibujarán cuando se escriban.
 - Versión 3.17.2.
+
+### 📍 [ENTRADA 25 - ETAPA 2: NIVEL 5, BICI-GENERADOR Y PRIMERA INCURSIÓN (CLAUDIA)]
+- Diseño aprobado por el Director («Perfecto»), sacado del guion del año 1.
+- **Nivel 5:** obra `proy_bici_generador` (bici vieja fija, motor de corriente directa, cable de cobre, diodo, batería de 12 V, foco LED; destornillador, alicate y la nueva llave inglesa; 4 tablas y 8 clavos para el soporte), con ficha para hacerlo en la vida real. Al construirlo empieza a guardar energía: cada senda de Cuerpo cumplida es pedalear (+35%). Se ve en el dibujo del refugio.
+- **Eventos del nivel 5** (`js/data/eventos_semanales.js`): La lona rasgada (primera incursión de los Verdes; la luz los detiene, si no se llevan 6 L de agua y nada más), El piñón trabado, La tormenta de arena (la avisa Doña Concha) y El apagón. El motor de eventos acepta «energia» como costo y efecto.
+- **Día 150:** el Lutier deja el Tao Te Ching al irse. Su dilema de tres opciones (`js/data/dialogos_lutier.js`) sigue pendiente de pantalla.
+- Simulación de 200 días: el jugador constante construye el bici-generador el día 105 y llega al nivel 5 el día 150. Pendiente: del nivel 6 en adelante aún no hay obra que lo frene.
+- Versión 3.18.0.

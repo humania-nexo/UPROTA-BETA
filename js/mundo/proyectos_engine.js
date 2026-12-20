@@ -179,6 +179,8 @@ export class ProyectosEngine {
     Object.entries(DonesEngine.costoMateriales(datos, proyecto.recursos || {})).forEach(([k, n]) => { datos.recursos[k] = (datos.recursos[k] || 0) - n; });
     proyecto.piezas.forEach(id => { delete datos.taller.piezas[id]; });
     datos.taller.proyectosCompletados.push(proyecto.id);
+    // El bici-generador empieza a guardar energía desde que se construye
+    if (proyecto.id === 'proy_bici_generador' && datos.bioenergia) datos.bioenergia.biciGeneradorConstruido = true;
     return proyecto;
   }
 

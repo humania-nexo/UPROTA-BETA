@@ -61,7 +61,7 @@ export class VistaRefugio {
               <div class="bioenergia-barra" style="width: ${estado.bioenergia.nivelCarga}%;"></div>
             </div>
             <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">
-              Fuentes conectadas: Bioenergía / Baterías del viejo mundo.
+              Se carga con tu cuerpo: cada senda de Cuerpo que cumples es pedalear (+35%). Guárdala para las noches que la necesites.
             </div>
           </div>
         ` : ''}

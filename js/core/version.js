@@ -11,5 +11,5 @@
  * los archivos nuevos). No es la versión de la app.
  * Al subir la versión, anotarlo en la bitácora del día.
  */
-export const UPROTA_VERSION = '3.17.2';
+export const UPROTA_VERSION = '3.18.0';
 export const UPROTA_BUILD = '2026.12.19';

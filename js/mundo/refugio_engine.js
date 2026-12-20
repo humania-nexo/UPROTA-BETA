@@ -134,7 +134,7 @@ const OBJETOS_DIORAMA = [
   // Patio (se ven cuando la cámara se aleja). Aún sin receta propia: los trae el nivel.
   { id: 'gallinero', img: 'modulo_gallinero.png', titulo: 'Gallinero vertical', x: 70, pie: 128, w: 24, h: 32, nivel: 5, gallina: true },
   { id: 'huerto', img: 'modulo_huerto_cajones.png', titulo: 'Cajones de cultivo', x: 68, pie: 150, w: 32, h: 16, nivel: 5 },
-  { id: 'energia', img: 'modulo_bici_generador.png', titulo: 'Bici-generador', x: 220, pie: 150, w: 32, h: 24, nivel: 6, energia: true }
+  { id: 'energia', img: 'modulo_bici_generador.png', titulo: 'Bici-generador', x: 220, pie: 150, w: 32, h: 24, proyecto: 'proy_bici_generador', nivel: 5, energia: true }
 ];
 
 export class DioramaEngine {

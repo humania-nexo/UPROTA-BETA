@@ -42,7 +42,8 @@ export const HERRAMIENTAS = {
   her_alicate: { img: 'assets/sprites/emojis/objetos/emoji_alicate.png', nombre: 'Alicate', icono: '🗜️', lugares: ['casas'], desc: 'Dobla y corta alambre. Se aflojó con un poco de grasa.' },
   her_destornillador: { img: 'assets/sprites/emojis/objetos/emoji_destornillador.png', nombre: 'Destornillador de pala', icono: '🪛', lugares: ['casas'], desc: 'Gastado en la punta, pero aún saca tornillos y hace palanca.' },
   her_hacha: { img: 'assets/sprites/emojis/habitos/emoji_hacha.png', nombre: 'Hacha de mango corto', icono: '🪓', lugares: ['casas'], desc: 'Con ella el bosque ya no da solo ramas: da troncos.' },
-  her_serrucho: { img: 'assets/sprites/emojis/habitos/emoji_serrucho.png', nombre: 'Serrucho', icono: '🪚', lugares: ['quebrada', 'casas'], desc: 'Tenía los dientes trabados; con la lima volvió a cortar madera.' }
+  her_serrucho: { img: 'assets/sprites/emojis/habitos/emoji_serrucho.png', nombre: 'Serrucho', icono: '🪚', lugares: ['quebrada', 'casas'], desc: 'Tenía los dientes trabados; con la lima volvió a cortar madera.' },
+  her_llave_inglesa: { img: 'assets/sprites/emojis/objetos/emoji_llave_inglesa.png', nombre: 'Llave inglesa', icono: '🔧', lugares: ['casas'], desc: 'Ajusta tuercas de cualquier tamaño: ejes, soportes y bornes de batería.' }
 };
 
 /** Piezas: se gastan al construir el proyecto. */
@@ -67,7 +68,14 @@ export const PIEZAS = {
   pie_vidrio: { img: 'assets/sprites/emojis/objetos/emoji_ventana_vidrio.png', nombre: 'Vidrio de ventana', lugares: ['casas'], desc: 'Del tamaño de la boca de la caja chica.' },
   pie_aluminio: { img: 'assets/sprites/emojis/objetos/emoji_aluminio.png', nombre: 'Papel aluminio o lámina brillante', lugares: ['casas'], desc: 'Para el reflector y las paredes de adentro.' },
   pie_pintura_negra: { img: 'assets/sprites/emojis/objetos/emoji_pintura_negra.png', nombre: 'Pintura negra mate', lugares: ['casas'], desc: 'O carbón molido con engrudo.' },
-  pie_olla_oscura: { img: 'assets/sprites/emojis/objetos/emoji_olla_hervir.png', nombre: 'Olla oscura con tapa', lugares: ['casas'], desc: 'Delgada mejor que gruesa.' }
+  pie_olla_oscura: { img: 'assets/sprites/emojis/objetos/emoji_olla_hervir.png', nombre: 'Olla oscura con tapa', lugares: ['casas'], desc: 'Delgada mejor que gruesa.' },
+  // Bici-generador (nivel 5)
+  pie_bici_vieja: { img: 'assets/sprites/emojis/habitos/emoji_bicicleta.png', nombre: 'Bicicleta vieja (aunque no ruede)', lugares: ['casas'], desc: 'Con cuadro, pedales, cadena y rueda trasera. No importa si le falta la delantera.' },
+  pie_motor_dc: { img: 'assets/sprites/emojis/objetos/emoji_motor_dc.png', nombre: 'Motor de corriente directa', lugares: ['casas'], desc: 'De una caminadora vieja, un limpiaparabrisas o una impresora grande. Girado a mano, da electricidad.' },
+  pie_cable_cobre: { img: 'assets/sprites/emojis/objetos/emoji_cable_empalme.png', nombre: 'Cable de cobre grueso', lugares: ['casas'], desc: 'Del cobre que sobra de bobinas y aparatos (como el del chatarrero). Para unir motor, diodo y batería.' },
+  pie_diodo: { img: 'assets/sprites/emojis/objetos/emoji_diodo.png', nombre: 'Diodo rectificador', lugares: ['casas'], desc: 'Una pieza chica de un cargador o un radio viejo. Deja pasar la corriente en un solo sentido.' },
+  pie_bateria_auto: { img: 'assets/sprites/emojis/objetos/emoji_bateria_auto.png', nombre: 'Batería de auto de 12 V', lugares: ['casas'], desc: 'De un coche abandonado. Aunque esté baja, si no está rota se puede volver a cargar.' },
+  pie_foco_led: { img: 'assets/sprites/emojis/objetos/emoji_foco_led.png', nombre: 'Foco LED de 12 V', lugares: ['casas'], desc: 'De una camioneta o una lámpara de campamento. Gasta muy poco.' }
 };
 
 /**
@@ -235,6 +243,40 @@ export const PROYECTOS_POR_NIVEL = {
         'Antes de usarlo, déjalo un día vacío al sol para que se vaya el olor de la pintura.'
       ],
       guionRadio: 'Buenas tardes, Yermo. Hoy les quiero contar cómo cocinar sin una sola rama de leña. Busquen dos cajas, una dentro de la otra, y rellenen el hueco con papel arrugado: ese papel es una cobija para el calor. Pinten el fondo de negro, porque lo negro se come la luz, y forren las paredes con papel brillante, porque lo brillante la rebota. Arriba, un vidrio bien sellado. ¿Han visto lo que pasa con un carro cerrado al sol? Lo mismo: la luz entra y el calor ya no sale. Una solapa de lámina, inclinada, les manda más sol. Pongan la olla negra con tapa, apunten al sol y tengan paciencia: el arroz tarda un par de horas, pero no hace humo ni les pide leña. Y cuidado, que el vidrio quema. Si se nubla, terminen en el fogón. Aquí Yermo Radio, 104.5. Cuiden su fuego... y hoy, también su sol.'
+    }
+  },
+  5: {
+    id: 'proy_bici_generador',
+    nombre: 'Bici-generador con batería',
+    icono: '⚡',
+    proponeNpc: 'Don Chui',
+    propuesta: 'Tú ya te mueves todos los días. ¿Y si cada pedaleo se quedara guardado como luz para la noche?',
+    beneficio: 'Guarda energía en una batería. Cada senda de Cuerpo que cumples es pedalear: +35% de carga. Con ella tienes luz de noche (que también te protege) y, más adelante, energía para la radio.',
+    recursos: { tablas: 4, clavos: 8 },
+    requiereMesa: true,
+    piezas: ['pie_bici_vieja', 'pie_motor_dc', 'pie_cable_cobre', 'pie_diodo', 'pie_bateria_auto', 'pie_foco_led'],
+    herramientas: ['her_destornillador', 'her_alicate', 'her_llave_inglesa'],
+    ficha: {
+      queEs: 'Una bicicleta fija sobre un soporte que, al pedalear, hace girar un motor. El motor, girado al revés de como trabaja, da electricidad, y esa electricidad se guarda en una batería para usarla de noche.',
+      comoFunciona: 'Un motor de corriente directa sirve también como generador: si haces girar su eje, sale corriente por sus cables. La rueda trasera de la bici roza el eje del motor y lo hace girar rápido. El diodo deja pasar la corriente solo hacia la batería, para que la batería no se descargue moviendo el motor. Una persona pedaleando con calma da más o menos lo que gasta un foco viejo, y un foco LED gasta muchísimo menos, por eso una buena pedaleada alcanza para una noche de luz.',
+      materiales: ['Bicicleta vieja con pedales, cadena y rueda trasera', 'Motor de corriente directa (de caminadora, limpiaparabrisas o impresora)', 'Diodo rectificador (de un cargador o un radio viejo)', 'Batería de auto de 12 V', 'Foco LED de 12 V', 'Cable de cobre grueso', '4 tablas y 8 clavos para el soporte', 'Destornillador, alicate y llave inglesa'],
+      pasos: [
+        'Arma un soporte de tablas que levante la rueda trasera del suelo y deje la bici firme, sin que se ladee.',
+        'Fija el motor al soporte de modo que su eje toque la llanta trasera (sin la cámara de aire, o con la llanta lisa). Debe apretar un poco.',
+        'Pedalea y mide con un foco: si enciende, el motor ya genera. Si no, prueba al revés el sentido de giro.',
+        'Conecta un cable del motor al diodo, y del diodo al borne positivo (+) de la batería. La raya del diodo mira hacia la batería.',
+        'Conecta el otro cable del motor al borne negativo (−).',
+        'Conecta el foco LED a la batería con su propio interruptor, aparte del motor.',
+        'Pedalea 20 o 30 minutos al día, sin prisa. Es ejercicio y es luz.'
+      ],
+      vidaReal: [
+        'Nunca juntes los dos bornes de la batería con un metal: la chispa quema y puede hacer explotar la batería.',
+        'La batería tiene ácido: no la abras, no la voltees y úsala en un lugar con aire.',
+        'Pon un fusible de auto en el cable positivo si consigues uno.',
+        'Si la batería se calienta o huele raro, desconéctala.',
+        'No esperes demasiado: un generador de pedal sirve para luz, radio o cargar un teléfono, no para un refrigerador.'
+      ],
+      guionRadio: 'Buenas noches, Yermo. Hoy les cuento cómo guardar sus piernas en una batería. Una bici vieja sobre un soporte, la rueda de atrás rozando el eje de un motorcito de caminadora, un diodo que deja pasar la corriente en un solo sentido, y una batería de auto que la guarda. Media hora de pedaleo, con calma, alcanza para encender un foco LED toda una noche. Cuídense de no juntar los bornes de la batería: es un ácido y una chispa. Y piensen esto: cada vez que se mueven, iluminan algo.'
     }
   }
 };
