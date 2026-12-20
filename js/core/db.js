@@ -36,6 +36,12 @@ export class MotorDB {
 
       request.onsuccess = (evento) => {
         this.dbInstancia = evento.target.result;
+        // Si otra pestaña pide borrar la base (Tabula Rasa), soltar la conexión
+        // para no bloquearla.
+        this.dbInstancia.onversionchange = () => {
+          this.dbInstancia?.close();
+          this.dbInstancia = null;
+        };
         resolve(this.dbInstancia);
       };
 
@@ -79,6 +85,24 @@ export class MotorDB {
 
       req.onsuccess = () => resolve(req.result || []);
       req.onerror = () => reject(req.error);
+    });
+  }
+
+  /**
+   * Vacía todas las tiendas con una escritura normal. A diferencia de borrar la
+   * base, nunca queda bloqueado por otra pestaña abierta (falla de Tabula Rasa
+   * en el celular del Director, dic 2026).
+   */
+  static async vaciarTiendas() {
+    const db = await this.abrir();
+    const tiendas = Array.from(db.objectStoreNames);
+    if (!tiendas.length) return true;
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(tiendas, 'readwrite');
+      tiendas.forEach(t => tx.objectStore(t).clear());
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
     });
   }
 
