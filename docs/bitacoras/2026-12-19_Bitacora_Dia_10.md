@@ -254,3 +254,16 @@
 - **Día 150:** el Lutier deja el Tao Te Ching al irse. Su dilema de tres opciones (`js/data/dialogos_lutier.js`) sigue pendiente de pantalla.
 - Simulación de 200 días: el jugador constante construye el bici-generador el día 105 y llega al nivel 5 el día 150. Pendiente: del nivel 6 en adelante aún no hay obra que lo frene.
 - Versión 3.18.0.
+
+### 📍 [CIERRE DE LA JORNADA 10 (CLAUDIA)]
+- La jornada empezó el sábado 19 de diciembre por la mañana y se cerró ya entrado el domingo 20 (1:16 AM, hora de Hermosillo), a pedido del Director: «Carga todo a la bitácora y cerramos la de hoy».
+- **Publicado en la jornada:** de la v3.9.0 a la v3.18.0. Incluye la Biblia unificada, los 10 libros, los emojis nuevos, el refugio con cielo y luz, el guion del año 1, los eventos semanales con ilustración (niveles 0 a 5), los personajes que conocen tu nombre, el cachorro, las personas especiales, los materiales y dones por pilar, el Modo Fiesta especial, los Faros que avanzan, la Calma con la radio, el Cuaderno del refugio y el nivel 5.
+- **Pendiente para la próxima jornada:**
+  - Pantalla del dilema del Lutier (día 150).
+  - Obra del nivel 6 en adelante (zanja y alambrado, aerogenerador…), porque sin ella el refugio sube solo después del día 190.
+  - Ilustrar los 4 eventos del nivel 5 (los Verdes en silueta).
+  - Radio semanal desde el día 185.
+  - Entregas de los 6 libros que faltan, por personaje.
+  - Despedida del día 365.
+  - Equilibrar la comida y los materiales que sobran.
+- El Director empieza su partida nueva. La regla es construir siempre un mes por delante de donde va él.
