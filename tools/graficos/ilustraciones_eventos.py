@@ -261,6 +261,126 @@ def noche_fria():
     L.guardar('ev_noche_fria')
 
 
+def persona(L, x, y, ropa='azul0', ropa2='azul1', piel='mad2', mira=1, mochila=None):
+    """Figura de pie de 9x20 (silueta sencilla, sin cara)."""
+    L.elipse(x + 4, y + 2, 3, 3, piel)                      # cabeza
+    L.rect(x + 1, y + 6, x + 7, y + 13, ropa)               # torso
+    L.rect(x + (5 if mira == 1 else 1), y + 6, x + (7 if mira == 1 else 3), y + 13, ropa2)
+    L.rect(x + 2, y + 14, x + 3, y + 20, 'gris0'); L.rect(x + 5, y + 14, x + 6, y + 20, 'gris0')  # piernas
+    if mochila: L.rect(x + (-2 if mira == 1 else 8), y + 7, x + (0 if mira == 1 else 10), y + 12, mochila)
+
+
+def chatarreo():
+    """Nivel 2: en el cruce, un chatarrero cansado y la bobina de cobre marcada."""
+    L = Lienzo()
+    L.degradado(0, 50, ['cielo2', 'gris1', 'gris2'])        # tarde nublada
+    L.elipse(30, 22, 9, 9, 'ocre'); L.elipse(30, 22, 7, 7, 'amar')
+    for x in range(W):                                       # ruinas al fondo
+        h = 40 + (8 if (x // 14) % 3 == 0 else 3 if (x // 9) % 2 else 0)
+        for y in range(h, 58): L.p(x, y, 'gris0' if y > h else 'gris1')
+    for x in range(10, 120, 23): L.rect(x, 44, x + 3, 48, 'cielo1')  # ventanas vacías
+    L.suelo(58, ('t2', 't1', 't3'))
+    for x in range(0, W, 8): L.rect(x, 74, x + 4, 74, 'gris_t')      # el cruce
+    # carrito de chatarra
+    L.rect(70, 62, 98, 72, 'gris0'); L.rect(70, 62, 98, 63, 'gris2')
+    L.elipse(75, 75, 3, 3, 't0'); L.elipse(93, 75, 3, 3, 't0')
+    L.linea(66, 56, 72, 62, 'gris1')                          # manija
+    for i, c in enumerate(['gris1', 'piedra', 'gris2', 'mad1']): L.rect(73 + i * 6, 57 - (i % 2) * 2, 77 + i * 6, 62, c)
+    # bobina de cobre con la cruz
+    L.elipse(52, 72, 8, 6, 'naranja'); L.elipse(52, 72, 6, 4, 'mad3'); L.elipse(52, 72, 2, 2, 't0')
+    for i in range(-3, 4): L.p(52 + i, 66 + i // 2, 'blanco'); L.p(52 + i, 66 - i // 2, 'blanco')
+    # chatarrero sentado, cansado
+    persona(L, 102, 52, ropa='mad1', ropa2='mad2', mira=-1)
+    L.rect(100, 50, 110, 51, 'mad0')                          # sombrero
+    # tu cantimplora ofrecida
+    L.rect(38, 62, 42, 70, 'verde1'); L.rect(39, 60, 41, 61, 'gris2')
+    L.guardar('ev_chatarreo')
+
+
+def humedad():
+    """Nivel 2: el almacén suda y aparece moho en una esquina."""
+    L = Lienzo('t0')
+    L.tablas_pared(0, 0, 127, 66, base='mad0', sombra='t1')
+    L.suelo(67, ('t1', 't0', 't2'))
+    # gotas de condensación en la pared
+    rnd = random.Random(21)
+    for _ in range(40):
+        x = rnd.randrange(W); y = rnd.randrange(4, 60)
+        L.p(x, y, 'azul0'); L.p(x, y + 1, 'gris1')
+    # repisa con frascos y costal
+    L.rect(14, 36, 112, 38, 'mad2'); L.rect(14, 39, 112, 39, 't1')
+    for i, x in enumerate(range(20, 60, 10)):
+        L.rect(x, 26, x + 6, 35, 'gris2' if i % 2 else 'gris3'); L.rect(x, 24, x + 6, 25, 'mad1')
+        L.rect(x + 1, 30, x + 5, 34, ['amar', 'rojo2', 'verde2', 'ocre'][i])
+    L.elipse(80, 31, 10, 6, 'mad3'); L.elipse(78, 29, 7, 4, 'ocre')
+    # mancha de moho creciendo en la esquina
+    for r, c in ((14, 'gris1'), (10, 'gris2'), (6, 'gris3'), (3, 'blanco')):
+        for _ in range(r * 9):
+            ang = rnd.random() * 6.28; d = rnd.random() * r
+            L.p(114 + d * math.cos(ang), 14 + d * math.sin(ang) * 0.8, c)
+    for _ in range(12): L.p(rnd.randint(100, 120), rnd.randint(28, 34), 'gris2')  # ya baja a la repisa
+    # cubeta de ceniza al pie
+    L.rect(30, 74, 44, 86, 'gris1'); L.rect(30, 74, 44, 75, 'gris3'); L.elipse(37, 74, 6, 2, 'gris2')
+    L.guardar('ev_humedad')
+
+
+def huellas_raices():
+    """Nivel 2 (los Verdes, sin mostrarlos): huellas ramificadas que van al agua."""
+    L = Lienzo()
+    L.degradado(0, 40, ['cielo1', 'cielo2', 'niebla'])       # amanecer con neblina
+    for x in range(W):
+        h = 30 + int(4 * math.sin(x / 9))
+        for y in range(h, 44): L.p(x, y, 'gris0' if (x + y) % 3 else 'niebla')
+    L.suelo(44, ('t2', 't3', 't1'))
+    # arroyo a la derecha
+    for y in range(44, H):
+        x0 = 92 + int(6 * math.sin(y / 8)) - (y - 44) // 3
+        for x in range(x0, W): L.p(x, y, 'azul0' if (x + y) % 7 else 'azul1')
+        L.p(x0, y, 'gris1')
+    # carrizos
+    for x in range(84, 128, 5): L.linea(x, 44, x + 1, 34 - (x % 3) * 2, 'verde1')
+    # huellas: tres «dedos» largos que se ramifican, en fila hacia el agua
+    def huella(cx, cy, flip):
+        L.elipse(cx, cy - 3, 7, 7, 't3')                     # lodo removido alrededor
+        for dx in (0, 1):
+            L.linea(cx + dx, cy, cx - 3 + dx, cy - 7, 't0'); L.linea(cx + dx, cy, cx + 4 + dx, cy - 6, 't0'); L.linea(cx + dx, cy, cx + dx, cy - 8, 't0')
+            L.linea(cx + dx, cy, cx - flip + dx, cy + 3, 't0')
+        L.p(cx - 4, cy - 9, 't0'); L.p(cx - 2, cy - 10, 't0'); L.p(cx + 6, cy - 7, 't0'); L.p(cx + 5, cy - 9, 't0'); L.p(cx + 1, cy - 10, 't0')
+    for i in range(6):
+        huella(14 + i * 13, 90 - i * 6 + (3 if i % 2 else 0), 1 if i % 2 else -1)
+    # pequeñas raíces / brotes donde pisaron
+    for i in range(6):
+        L.p(16 + i * 13, 88 - i * 6, 'verde2'); L.p(17 + i * 13, 87 - i * 6, 'verde3')
+    L.guardar('ev_huellas_raices')
+
+
+def lluvia_generosa():
+    """Nivel 2: aguacero que llena todos los recipientes."""
+    L = Lienzo()
+    L.degradado(0, 52, ['gris_t', 'cielo1', 'gris0'])
+    rnd = random.Random(9)
+    for _ in range(14):                                       # nubes densas
+        L.elipse(rnd.randrange(W), rnd.randrange(0, 18), rnd.randint(10, 22), rnd.randint(4, 8), rnd.choice(['gris0', 'cielo1', 'gris1']))
+    L.suelo(58, ('t1', 't0', 'gris_t'))
+    # refugio a la izquierda con canaleta
+    L.tablas_pared(4, 30, 50, 66, base='mad0', sombra='t1')
+    for x in range(0, 56):
+        L.p(x, 28 + x // 14, 'gris1'); L.p(x, 29 + x // 14, 'gris0')
+    L.rect(46, 32, 56, 34, 'gris2')                           # canaleta
+    for y in range(35, 66, 2): L.p(55, y, 'azul3')           # chorro
+    # recipientes llenándose
+    for x, ancho, alto, col in ((52, 10, 12, 'gris1'), (70, 12, 10, 'azul0'), (88, 8, 14, 'verde1'), (104, 14, 8, 'gris2')):
+        L.rect(x, 78 - alto, x + ancho, 78, col); L.rect(x + 1, 78 - alto + 2, x + ancho - 1, 78 - alto + 3, 'azul2')
+    # charcos
+    for cx in (30, 80, 118): L.elipse(cx, 86, 9, 2, 'azul0')
+    # lluvia
+    for _ in range(120):
+        x = rnd.randrange(W); y = rnd.randrange(H)
+        L.p(x, y, 'gris2'); L.p(x, y + 1, 'azul3')
+    L.guardar('ev_lluvia_generosa')
+
+
 if __name__ == '__main__':
     rincon_royido(); gotera(); zorro(); noche_fria()
+    chatarreo(); humedad(); huellas_raices(); lluvia_generosa()
     print('listo')

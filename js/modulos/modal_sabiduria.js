@@ -3,6 +3,7 @@
  * Aparece en el Paso 1 de apertura de la app si hay objetos activos.
  */
 
+import { ilustracionEvento } from '../data/ilustraciones_eventos.js';
 import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
 import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
 import { estadoApp } from '../core/estado.js';
@@ -132,8 +133,10 @@ export class ModalEventoHistoria {
 
     const pintar = () => {
       const ev = pendientes[indice];
+      const ilustracion = ilustracionEvento(ev.id);
       modalContent.innerHTML = `
         <div class="info-modal-wrap" style="max-height: 85vh; overflow-y: auto; text-align: left;">
+          ${ilustracion ? `<img src="${ilustracion}" alt="" style="display: block; width: 100%; aspect-ratio: 4 / 3; image-rendering: pixelated; border-radius: var(--radius-sm); margin-bottom: 12px; border: 1px solid var(--border-subtle);">` : ''}
           <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
             ${ev.icono ? `<img src="${ev.icono}" alt="" class="pixel-icon" style="width: 48px; height: 48px;">` : ''}
             <div>
