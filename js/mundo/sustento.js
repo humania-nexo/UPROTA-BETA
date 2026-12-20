@@ -1,0 +1,73 @@
+/**
+ * Sustento diario del refugio: lo que se come y se bebe cada día, y lo que dan
+ * las obras ya construidas.
+ *
+ * Por qué existe (Claudia, etapa 1 de la hoja de ruta, 19 dic 2026): al simular
+ * 130 días, ni la persona más constante pasaba del nivel 2. El agua y la comida
+ * apenas alcanzaban para el día a día, y una ausencia larga lo vaciaba todo.
+ * Reglas:
+ * - Cada día se gastan 2 L de agua y 1 ración, como siempre.
+ * - Si la persona faltó varios días, en el refugio se raciona: se cobran como
+ *   mucho DIAS_RACIONADOS días. Volver nunca debe sentirse como un castigo.
+ * - Las obras dan su mejora real: con el fogón una olla de frijol rinde dos días
+ *   (se come una ración cada dos días), el filtro junta agua de lluvia y el horno
+ *   solar seca fruta y frijol.
+ */
+
+import { ProyectosEngine } from './proyectos_engine.js';
+
+export const DIAS_RACIONADOS = 2;    // Máximo de días que se cobran al volver de una ausencia
+export const AGUA_POR_DIA = 2;
+export const COMIDA_POR_DIA = 1;
+
+const hecho = (datos, id) => ProyectosEngine.estaCompletado(datos, { id });
+
+export class SustentoEngine {
+  /**
+   * Aplica los días que pasaron. Devuelve líneas para contar lo que pasó
+   * (se muestran en la bitácora del día si hay algo que decir).
+   */
+  static pasarDias(datos, diasPasados) {
+    const r = datos.recursos;
+    const dias = Math.max(0, diasPasados);
+    const cobrados = Math.min(dias, DIAS_RACIONADOS);
+    const lineas = [];
+
+    // Mejoras de las obras (cuentan todos los días, también los de ausencia)
+    if (hecho(datos, 'proy_filtro_agua')) {
+      const lluvia = Math.min(dias, 7); // la reserva de lluvia se llena hasta una semana
+      r.aguaLitros += lluvia;
+      lineas.push(`El filtro juntó ${lluvia} L de lluvia.`);
+    }
+    if (hecho(datos, 'proy_horno_solar')) {
+      datos.sustento = datos.sustento || { diasHorno: 0 };
+      datos.sustento.diasHorno = (datos.sustento.diasHorno || 0) + dias;
+      const raciones = Math.floor(datos.sustento.diasHorno / 2);
+      if (raciones > 0) {
+        datos.sustento.diasHorno -= raciones * 2;
+        r.provisiones += raciones;
+        lineas.push(`El horno solar secó fruta y frijol: +${raciones} ${raciones === 1 ? 'ración' : 'raciones'}.`);
+      }
+    }
+
+    // Consumo
+    const agua = cobrados * AGUA_POR_DIA;
+    r.aguaLitros = Math.max(0, r.aguaLitros - agua);
+    let comida = cobrados * COMIDA_POR_DIA;
+    if (hecho(datos, 'proy_fogon')) {
+      // La olla rinde dos días: se lleva la cuenta de medias raciones
+      datos.sustento = datos.sustento || {};
+      const medias = (datos.sustento.mediasRaciones || 0) + cobrados;
+      comida = Math.floor(medias / 2);
+      datos.sustento.mediasRaciones = medias % 2;
+    }
+    if (r.provisiones >= comida) {
+      r.provisiones -= comida;
+    } else {
+      r.provisiones = 0;
+      r.moral = Math.max(0, (r.moral || 0) - 2); // hambre: baja el ánimo, nunca más
+    }
+    if (dias > cobrados) lineas.push('Mientras no estabas, el refugio racionó el agua y la comida.');
+    return lineas;
+  }
+}

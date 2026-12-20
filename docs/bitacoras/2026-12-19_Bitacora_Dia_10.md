@@ -167,3 +167,16 @@
   - Si no lo dijo, Don Chui lo pregunta una sola vez más el día 14, con cariño, y después no insiste. Sin nombre la tutea igual: «Hola. ¿Cómo te sientes hoy?».
   - Quien ya había dado su nombre en la v3.11 no vuelve a ser preguntado (`js/mundo/lazos.js`, `js/modulos/modal_lazos.js`).
 - Versión 3.12.0.
+
+### 📍 [ENTRADA 16 - ETAPA 1: SIMULACIÓN DE LOS PRIMEROS 130 DÍAS (CLAUDIA)]
+- **Contexto:** primera etapa de la hoja de ruta (https://claude.ai/artifact/HPiKUEKjY6jjh1d4LZSr57). El Director preguntó: «¿qué sigue según lo que habíamos hablado? Según la hoja de ruta.»
+- **Cómo se probó:** el juego real en el navegador, avanzando 130 días con tres estilos de jugador: constante (todas las sendas y una misión diaria), con caídas (55% de sendas, 70% de misiones) y con ausencias (tres ausencias de 6 a 12 días).
+- **Lo que encontré:** ni el jugador constante pasaba del nivel 2 en 130 días. El agua y la comida apenas alcanzaban para el día a día (2 L y 1 ración diarios contra una sola misión), así que nunca se juntaba lo que pide cada nivel; hubo 27 días sin comida. Una ausencia de 10 días vaciaba el refugio. Las obras construidas no daban nada más que el texto.
+- **Lo que cambió (`js/mundo/sustento.js`, nuevo):**
+  - Al volver de una ausencia se cobran como mucho 2 días de agua y comida: «Mientras no estabas, el refugio racionó el agua y la comida.»
+  - Las obras dan su mejora real: con el fogón una olla de frijol rinde dos días; el filtro junta 1 L de lluvia al día (hasta una semana de ausencia); el horno solar seca fruta y frijol, +1 ración cada 2 días.
+  - El bosque da bayas la mitad de las veces (+1 provisión).
+  - El Refugio muestra al amanecer lo que hicieron las obras.
+- **Resultado tras el cambio:** el jugador constante llega a cada nivel justo en su día mínimo (2 el día 27, 3 el día 60, 4 el día 100); con ausencias, casi igual; con caídas, avanza más lento (nivel 2 a 3 hacia el día 70-77) sin atorarse.
+- **Nota abierta:** las tablas sobran (más de 500 al día 130, porque cada senda da una). Se revisará al diseñar los niveles 5 a 10.
+- Versión 3.12.1.

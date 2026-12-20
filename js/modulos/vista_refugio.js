@@ -71,6 +71,7 @@ export class VistaRefugio {
         ` : this.renderRequisitosNivel(estado, evaluacionSubida)}
       </div>
 
+      ${this.renderSustento(estado)}
       ${this.renderAvisoPendiente(estado)}
       ${this.renderProyecto(estado)}
       ${this.renderCuadernoTaller(estado)}
@@ -218,6 +219,15 @@ export class VistaRefugio {
    * Evento semanal avisado y aún sin resolver: si la persona tocó "Ahora no",
    * aquí puede prepararse hasta el día siguiente (eventos_semanales.js).
    */
+  /** Lo que hicieron las obras hoy (lluvia del filtro, horno solar, raciones). Ver js/mundo/sustento.js */
+  renderSustento(estado) {
+    const lineas = estado.lineasSustento || [];
+    if (lineas.length === 0) return '';
+    return `<div class="card-yermo" style="padding: 8px 10px; margin-bottom: 10px; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">
+      🌅 ${lineas.join(' ')}
+    </div>`;
+  }
+
   renderAvisoPendiente(estado) {
     const st = EventosSemanalesEngine.normalizar(estado);
     const ev = st.enCurso ? EventosSemanalesEngine.buscar(st.enCurso.id) : null;
