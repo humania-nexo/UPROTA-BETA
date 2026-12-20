@@ -232,3 +232,8 @@
 - **Calma:** antes de la radio (día 180), el botón de sonido de la cabecera es solo un icono que enciende o silencia la app. Al llegar la radio aparece la palabra «Calma» con los paisajes (fogón, lluvia, onda corta) y el temporizador; la presentación de la Radio explica para qué sirve. Lógica en `CuadernoEngine.calmaDisponible` y `js/app.js`.
 - **Cuaderno del refugio:** nuevo `js/mundo/cuaderno_refugio.js` y catálogo `js/data/cuaderno_refugio.js`. Reúne equipo de carga, herramientas, obras, compañía (radio y cachorro) y los 10 libros (28 entradas). Lo no conseguido sale en silueta con «???» y una pista; lo conseguido, con su dibujo, lo que abre y la marca «NUEVO» hasta abrir el cuaderno. Las fichas de obra se abren desde ahí; reemplaza al Cuaderno de Taller.
 - Versión 3.16.0.
+
+### 📍 [ENTRADA 22 - ILUSTRACIONES DE EVENTOS, TANDA 1 (CLAUDIA)]
+- **Pedido del Director:** ilustrar los eventos semanales («no es lo mismo hablar de saqueadores que mostrar un pixel art»). Acordamos empezar por los de los niveles 0 a 4, que ya son definitivos, en tandas que él aprueba.
+- **Lo que se hizo:** script `tools/graficos/ilustraciones_eventos.py` (128×96, paleta de las escenas de Pix, sin contorno). Tanda 1 aprobada por el Director («Bien»): El Rincón Roído, La gotera, El zorro ladronzuelo y La noche más fría. Se muestran arriba del aviso y del resultado (`js/data/ilustraciones_eventos.js`). Tanda 2 dibujada (chatarreo, humedad, huellas que parecen raíces, lluvia generosa), esperando visto bueno.
+- Versión 3.17.0.
