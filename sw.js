@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v7.4';
+const CACHE_NAME = 'uprota-cache-v7.5';
 const ASSETS = [
   './',
   './index.html',
@@ -109,6 +109,10 @@ const ASSETS = [
   './assets/sprites/eventos/ev_gotera.png',
   './assets/sprites/eventos/ev_zorro.png',
   './assets/sprites/eventos/ev_noche_fria.png',
+  './assets/sprites/eventos/ev_chatarreo.png',
+  './assets/sprites/eventos/ev_humedad.png',
+  './assets/sprites/eventos/ev_huellas_raices.png',
+  './assets/sprites/eventos/ev_lluvia_generosa.png',
   './js/mundo/sustento.js',
   './js/mundo/dones_pilares.js',
   './js/data/sugerencia_pilar.js',
