@@ -97,7 +97,7 @@ export class MisionesEngine {
     // Ruinas = materiales rescatados: madera ya procesada (tarimas, puertas, muebles rotos)
     // y clavos/tornillos. La comida aquí es suerte; para comer se sale a los huertos.
     const tablas = 1 + Math.floor(Math.random() * 3);
-    const clavos = 2 + Math.floor(Math.random() * 4);
+    const clavos = 1 + Math.floor(Math.random() * 3);
     const provisiones = Math.random() < 0.3 ? 1 : 0;
     const { recogidos, dejados, pesoFinalKg } = this.filtrarPorCapacidadBolsa(lootCandidatos, capacidadBolsaKg);
 

@@ -134,7 +134,7 @@ ${this.pistaProyecto(estado, 'tipo_b_madera')}
           <div class="card-yermo" style="border-left: 3px solid var(--pilar-mente); margin-bottom: 12px;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
               <div>
-                <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--pilar-mente-light); text-transform: uppercase;">Tipo B &bull; Vital</span>
+                <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--pilar-mente-light); text-transform: uppercase;">Agua &bull; Vital</span>
                 <h4 style="font-size: 0.95rem; color: var(--text-primary); margin-top: 2px;">Acarreo de Agua al Riachuelo</h4>
               </div>
               <span class="slots-counter">Sin Riesgo</span>
@@ -145,7 +145,7 @@ ${this.pistaProyecto(estado, 'tipo_b_madera')}
 ${this.pistaProyecto(estado, 'tipo_b_agua')}
             <button class="btn-yermo-secondary btn-despachar-mision" style="width: 100%; padding: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;" data-mision-tipo="tipo_b_agua" data-mision-destino="Riachuelo cercano">
               <img src="assets/sprites/recursos/recurso_agua.png" alt="Agua" class="pixel-icon icon-16">
-              <span>Acarrear Agua (Resultado Mañana)</span>
+              <span>Acarrear agua (resultado mañana)</span>
             </button>
           </div>
         </div>
