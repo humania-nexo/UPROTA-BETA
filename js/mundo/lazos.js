@@ -11,6 +11,8 @@
 import { nombrePersona, escaparHtml } from '../core/nombre.js';
 
 export const DIA_SALUDO = 3;            // Don Chui llega el día 3
+/** Días en que Don Chui pregunta el nombre: al presentarse y, si no se lo dijeron, una vez más. */
+export const DIAS_PREGUNTA_NOMBRE = [3, 14];
 export const DIA_CACHORRO = 20;          // el cachorro aparece junto al riachuelo
 export const DIAS_PEDIR_PERSONAS = [21, 45]; // se pregunta dos veces como mucho
 export const CADA_CUANTO_RECORDAR = 10;  // días entre recuerdos de las personas especiales
@@ -50,14 +52,38 @@ export class LazosEngine {
     if (typeof l.vecesPedidas !== 'number') l.vecesPedidas = 0;
     if (l.ultimoRecuerdo === undefined) l.ultimoRecuerdo = 0; // día del último "¿le escribiste?"
     if (l.companero === undefined) l.companero = null;       // { nombre, desdeDia } | { liberado: true, dia } | null
+    // Veces que Don Chui preguntó el nombre. Quien ya lo dio en una versión anterior no vuelve a ser preguntado.
+    if (typeof l.nombrePreguntado !== 'number') l.nombrePreguntado = datos.perfil?.nombreElegido ? DIAS_PREGUNTA_NOMBRE.length : 0;
     return l;
+  }
+
+  // ───── Presentación de Don Chui: "Me llamo Don Chui. ¿Y tú?" ─────
+  /** El nombre no se pide al empezar: lo pregunta Don Chui cuando llega (día 3) y, si no lo dijeron, el día 14. */
+  static tocaPreguntarNombre(datos) {
+    const l = this.normalizar(datos);
+    const dia = datos.perfil?.diaSupervivencia || 1;
+    if (datos.perfil?.nombreElegido || l.nombrePreguntado >= DIAS_PREGUNTA_NOMBRE.length) return false;
+    return !!datos.perfil?.onboardingCompletado && dia >= DIAS_PREGUNTA_NOMBRE[l.nombrePreguntado];
+  }
+
+  /** Guarda el nombre (o la decisión de no darlo). Devuelve el saludo que sigue. */
+  static recibirNombre(datos, nombre) {
+    const l = this.normalizar(datos);
+    const primera = l.nombrePreguntado === 0;
+    l.nombrePreguntado = primera && !nombre ? 1 : DIAS_PREGUNTA_NOMBRE.length;
+    if (nombre) {
+      datos.perfil.nombre = nombre;
+      datos.perfil.nombreElegido = true;
+      return `Mucho gusto, ${escaparHtml(nombre)}. ¿Cómo te sientes hoy?`;
+    }
+    return primera ? 'Está bien, no hace falta. ¿Cómo te sientes hoy?' : 'Entendido, no te lo vuelvo a preguntar. ¿Cómo te sientes hoy?';
   }
 
   // ───── Saludo diario ─────
   static tocaSaludo(datos, hoy) {
     const l = this.normalizar(datos);
     const dia = datos.perfil?.diaSupervivencia || 1;
-    return !!datos.perfil?.onboardingCompletado && dia >= DIA_SALUDO && l.ultimoSaludo !== hoy;
+    return !!datos.perfil?.onboardingCompletado && dia >= DIA_SALUDO && (l.ultimoSaludo !== hoy || this.tocaPreguntarNombre(datos));
   }
 
   /** Título del saludo, con el nombre si lo hay (escapado). */

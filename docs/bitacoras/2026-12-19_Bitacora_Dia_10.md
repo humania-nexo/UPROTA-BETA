@@ -158,3 +158,12 @@
   - La copia descargada ya no lleva los puntos internos (pesa mucho menos).
 - **Textos al día:** la ayuda prometía puntos en hitos de Cimientos y Faros (no existían) y ahora avisa que los puntos viven en el mismo navegador; la pregunta de las Cadenas explica que un tropiezo no borra los días limpios; la de la Radio dice que llega con la historia; se quitó "Prota" de las Misiones y del Refugio.
 - Versión 3.11.1 (parche).
+
+### 📍 [ENTRADA 15 - EL NOMBRE SE LO DICES A DON CHUI (IDEA DEL DIRECTOR)]
+- **Idea del Director:** «Aquí el nombre se lo vamos a pedir al usuario solo cuando se encuentre con el primer personaje que le pregunte su nombre. Entonces el jugador va a pasar la primera parte del juego pensando que simplemente está viendo algo lineal.» Y: «debe estar la opción de colocar el nombre o colocar prefiero no decirlo».
+- **Lo que hizo Claudia:**
+  - Se quitó la casilla del nombre de la bienvenida. Hasta que la persona lo diga, la cabecera muestra «Sobreviviente».
+  - El día 3, en su primera visita, Don Chui se presenta («Me llamo Don Chui. Vivo río abajo… ¿Y tú, cómo te llamas?») con dos botones: «Decirle mi nombre» y «Prefiero no decirlo». Luego sigue el saludo del ánimo («Mucho gusto, María. ¿Cómo te sientes hoy?»).
+  - Si no lo dijo, Don Chui lo pregunta una sola vez más el día 14, con cariño, y después no insiste. Sin nombre la tutea igual: «Hola. ¿Cómo te sientes hoy?».
+  - Quien ya había dado su nombre en la v3.11 no vuelve a ser preguntado (`js/mundo/lazos.js`, `js/modulos/modal_lazos.js`).
+- Versión 3.12.0.

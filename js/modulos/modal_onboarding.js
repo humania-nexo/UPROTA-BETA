@@ -65,11 +65,7 @@ export class ModalOnboarding {
           </div>
         </div>
 
-        <!-- El nombre de la persona (Director, 19 dic 2026): Don Chui la saluda por su nombre -->
-        <label for="input-onb-nombre" style="display: block; font-size: 0.88rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">¿Cómo te llamas?</label>
-        <input type="text" id="input-onb-nombre" class="card-yermo" maxlength="24" autocomplete="given-name" style="width: 100%; padding: 8px 10px; color: #fff; background: var(--bg-surface); margin-bottom: 4px; font-size: 0.95rem;" placeholder="Tu nombre o como te gusta que te digan">
-        <div style="font-size: 0.74rem; color: var(--text-muted); margin-bottom: 14px;">Solo se guarda en tu teléfono. Puedes dejarlo en blanco.</div>
-
+        <!-- El nombre NO se pide aquí: Don Chui lo pregunta al presentarse el día 3 (ver js/mundo/lazos.js). -->
         <button id="btn-onb-ir-paso-2" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 0.92rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
           <span>Entendido &bull; Trazar Mis 4 Sendas Iniciales</span>
           <img src="assets/sprites/mecanicas/mecanica_senda.png" alt="Sendas" class="pixel-icon icon-16">
@@ -78,9 +74,8 @@ export class ModalOnboarding {
     `;
 
     modalContent.querySelector('#btn-onb-ir-paso-2').addEventListener('click', () => {
-      const nombre = (modalContent.querySelector('#input-onb-nombre')?.value || '').trim().slice(0, 24);
-      estadoApp.datos.perfil.nombre = nombre || 'Prota';
-      estadoApp.datos.perfil.nombreElegido = !!nombre; // si es false, el juego no saluda con "Prota"
+      // Sin nombre todavía: se lo dirá a Don Chui cuando él se presente (idea del Director, 19 dic 2026)
+      if (!estadoApp.datos.perfil.nombreElegido) estadoApp.datos.perfil.nombre = 'Prota';
       estadoApp.datos.perfil.ciudad = 'El Yermo';
       this.abrirPaso2();
     });

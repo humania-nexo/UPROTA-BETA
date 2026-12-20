@@ -42,9 +42,25 @@ export class ModalSaludo {
     if (!LazosEngine.tocaSaludo(datos, hoy)) return false;
     const lazos = LazosEngine.normalizar(datos);
 
+    // Presentación (día 3, o día 14 si no quiso decirlo): primero el nombre, luego el ánimo
+    const preguntaNombre = LazosEngine.tocaPreguntarNombre(datos);
+    const segunda = preguntaNombre && lazos.nombrePreguntado > 0;
+    const presentacion = !preguntaNombre ? '' : `
+      <div id="saludo-nombre">
+        <p style="font-size: 0.98rem; color: var(--text-secondary); line-height: 1.55; margin: 0 0 12px;">${segunda
+          ? 'Oye, nunca me dijiste cómo te llamas. No tienes que hacerlo, pero me gustaría saber a quién saludo.'
+          : 'Me llamo Don Chui. Vivo río abajo y llevo años en el Yermo. Vi humo en tu refugio y vine a ver quién andaba por aquí. ¿Y tú, cómo te llamas?'}</p>
+        ${campo('input-nombre-don-chui', 'Tu nombre')}
+        <div style="font-size: 0.74rem; color: var(--text-muted); margin: -2px 0 12px;">Solo se guarda en tu teléfono.</div>
+        <button id="btn-decir-nombre" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 0.95rem; font-weight: bold; margin-bottom: 8px;" disabled>Decirle mi nombre</button>
+        <button id="btn-no-decir-nombre" class="btn-yermo-secondary" style="width: 100%; padding: 10px; font-size: 0.88rem;">Prefiero no decirlo</button>
+      </div>`;
+
     const m = abrir(`
-      ${cabecera(NPC + 'don_chui_hablando.png', 'Don Chui', LazosEngine.textoSaludo(datos, lazos.diasAusente || 0))}
-      <div id="saludo-opciones" style="display: flex; gap: 8px;">
+      ${cabecera(NPC + 'don_chui_hablando.png', 'Don Chui', preguntaNombre ? (segunda ? 'Una pregunta' : 'Un vecino') : LazosEngine.textoSaludo(datos, lazos.diasAusente || 0))}
+      ${presentacion}
+      <div id="saludo-pregunta" class="${preguntaNombre ? 'hidden' : ''}" style="font-size: 0.98rem; color: var(--text-secondary); margin: 0 0 10px;"></div>
+      <div id="saludo-opciones" class="${preguntaNombre ? 'hidden' : ''}" style="display: flex; gap: 8px;">
         ${ANIMOS.map(a => `
           <button class="btn-yermo-secondary btn-animo" data-animo="${a.id}" style="flex: 1; padding: 10px 4px; font-size: 0.85rem; display: flex; flex-direction: column; align-items: center; gap: 4px;">
             <span style="font-size: 1.5rem;">${a.emoji}</span><span>${a.etiqueta}</span>
@@ -57,11 +73,31 @@ export class ModalSaludo {
     `);
     if (!m) return false;
 
+    if (preguntaNombre) {
+      const input = m.content.querySelector('#input-nombre-don-chui');
+      const btnSi = m.content.querySelector('#btn-decir-nombre');
+      input.addEventListener('input', () => { btnSi.disabled = !limpiarNombre(input.value); });
+      const seguir = async (nombre) => {
+        const texto = LazosEngine.recibirNombre(datos, nombre);
+        await estadoApp.guardar();
+        window.app?.actualizarVistas?.(datos); // la cabecera ya muestra el nombre
+        m.content.querySelector('#saludo-nombre').classList.add('hidden');
+        const h3 = m.content.querySelector('h3'); if (h3) h3.textContent = nombre ? `Hola, ${nombre}` : 'Hola';
+        const preg = m.content.querySelector('#saludo-pregunta');
+        preg.innerHTML = texto; preg.classList.remove('hidden');
+        m.content.querySelector('#saludo-opciones').classList.remove('hidden');
+      };
+      btnSi.addEventListener('click', () => { const n = limpiarNombre(input.value); if (n) seguir(n); });
+      input.addEventListener('keydown', e => { if (e.key === 'Enter' && limpiarNombre(input.value)) seguir(limpiarNombre(input.value)); });
+      m.content.querySelector('#btn-no-decir-nombre').addEventListener('click', () => seguir(''));
+    }
+
     m.content.querySelectorAll('.btn-animo').forEach(b => b.addEventListener('click', async () => {
       const texto = LazosEngine.responder(datos, b.dataset.animo, hoy);
       lazos.diasAusente = 0;
       await estadoApp.guardar();
       m.content.querySelector('#saludo-opciones').classList.add('hidden');
+      m.content.querySelector('#saludo-pregunta').classList.add('hidden');
       m.content.querySelector('#saludo-texto').innerHTML = texto;
       m.content.querySelector('#saludo-respuesta').classList.remove('hidden');
     }));
