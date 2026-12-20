@@ -298,6 +298,27 @@ class App {
     audioProcedural.setSilenciado(valor);
     estadoApp.datos.audioSilenciado = valor;
     await estadoApp.guardar();
+    this.avisarSonido(valor);
+  }
+
+  /**
+   * Aviso breve al silenciar o activar el sonido. El silencio se guarda y apaga
+   * también la música de la apertura, así que la persona debe saber que lo hizo
+   * (el Director notó la apertura muda sin saber por qué, dic 2026).
+   */
+  avisarSonido(silenciado) {
+    document.getElementById('aviso-sonido')?.remove();
+    const aviso = document.createElement('div');
+    aviso.id = 'aviso-sonido';
+    aviso.setAttribute('role', 'status');
+    aviso.textContent = silenciado
+      ? '🔇 Sonido apagado. Toca 🔇 arriba para volver a encenderlo.'
+      : '🔊 Sonido encendido.';
+    aviso.style.cssText = 'position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9999;' +
+      'background:#1c1917;color:#fafaf9;border:1px solid #57534e;border-radius:8px;padding:8px 14px;' +
+      'font-size:0.85rem;max-width:90vw;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.4)';
+    document.body.appendChild(aviso);
+    setTimeout(() => aviso.remove(), 3500);
   }
 
   /** Resalta una pestaña recién abierta hasta que la persona la visite. */
