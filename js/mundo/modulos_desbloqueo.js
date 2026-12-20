@@ -28,7 +28,7 @@ export const PRESENTACION_MODULO = {
   comunicacion: {
     titulo: 'La Radio 104.5',
     icono: 'assets/sprites/ui/tab_radio.png',
-    texto: 'Entre la estática se escucha una voz. Desde ahora la Radio te traerá noticias del Yermo y saberes útiles, sin saturarte: pocas transmisiones, bien escogidas.'
+    texto: 'Entre la estática se escucha una voz. Desde ahora la Radio te traerá noticias del Yermo y saberes útiles, sin saturarte: pocas transmisiones, bien escogidas. Y algo más: arriba aparece el botón 🔊 Calma. La radio también sintoniza paisajes tranquilos (el fogón, la lluvia en la lámina, el zumbido de la onda corta) para meditar, leer, estudiar o dormir, con apagado automático si lo quieres.'
   },
   hogar: {
     titulo: 'El Hogar',

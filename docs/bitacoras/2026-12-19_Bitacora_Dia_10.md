@@ -226,3 +226,9 @@
 - **Pedido del Director:** «hay personas que cobran quincenal, pero hay personas que cobran semanal. En mi caso es semanal. De hecho, muchas personas aquí en México cobran semanal. Entonces me gustaría que se pueda elegir».
 - **Lo que se hizo:** el motor ya sabía contar semanas, quincenas y meses, pero al crear el Faro siempre usaba quincenal. Ahora el Faro de ahorro regular pregunta «¿Cada cuánto cobras?» (semanal: 24 reportes; quincenal: 12; mensual: 6), y el reporte dice «Semana 3 de 24», «esta semana no hubo ingreso», etc.
 - Versión 3.15.1.
+
+### 📍 [ENTRADA 21 - LA CALMA LLEGA CON LA RADIO Y EL CUADERNO DEL REFUGIO (CLAUDIA)]
+- **Idea del Director:** «el ruido que se genera debería tener un origen también… debería llegar con la radio… Eso me recuerda un poco la Pokédex en Pokémon… evoluciona tu juego sin pedirte que pagues una versión pro… simplemente lo estás consiguiendo con tu esfuerzo.»
+- **Calma:** antes de la radio (día 180), el botón de sonido de la cabecera es solo un icono que enciende o silencia la app. Al llegar la radio aparece la palabra «Calma» con los paisajes (fogón, lluvia, onda corta) y el temporizador; la presentación de la Radio explica para qué sirve. Lógica en `CuadernoEngine.calmaDisponible` y `js/app.js`.
+- **Cuaderno del refugio:** nuevo `js/mundo/cuaderno_refugio.js` y catálogo `js/data/cuaderno_refugio.js`. Reúne equipo de carga, herramientas, obras, compañía (radio y cachorro) y los 10 libros (28 entradas). Lo no conseguido sale en silueta con «???» y una pista; lo conseguido, con su dibujo, lo que abre y la marca «NUEVO» hasta abrir el cuaderno. Las fichas de obra se abren desde ahí; reemplaza al Cuaderno de Taller.
+- Versión 3.16.0.

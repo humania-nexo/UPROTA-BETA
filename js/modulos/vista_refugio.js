@@ -11,6 +11,7 @@ import { DonesEngine } from '../mundo/dones_pilares.js';
 import { LazosEngine } from '../mundo/lazos.js';
 import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
 import { escaparHtml, nombrePersona } from '../core/nombre.js';
+import { CuadernoEngine } from '../mundo/cuaderno_refugio.js';
 
 export class VistaRefugio {
   constructor(contenedor) {
@@ -321,31 +322,75 @@ export class VistaRefugio {
       </div>`;
   }
 
-  /** Cuaderno de Taller: fichas de lo construido e inventario de herramientas. */
+  /**
+   * Cuaderno del refugio (idea del Director: «como la Pokédex»). Una tarjeta con
+   * el conteo; al abrirla se ve todo lo que se puede conseguir: lo tuyo con su
+   * dibujo y lo que abre, lo que falta en silueta con una pista.
+   * Reemplaza al antiguo «Cuaderno de Taller»: las fichas de obra se abren desde aquí.
+   */
   renderCuadernoTaller(estado) {
-    const construidos = ProyectosEngine.proyectosConstruidos(estado);
-    const herramientas = ProyectosEngine.herramientasConseguidas(estado);
-    if (construidos.length === 0 && herramientas.length === 0) return '';
+    const r = CuadernoEngine.resumen(estado);
+    if (r.conseguidas === 0) return '';
     return `
-      <div class="card-yermo" style="margin-bottom: 12px;">
-        <h4 style="font-size: 0.95rem; color: var(--text-primary); margin: 0 0 8px 0;">📓 Cuaderno de Taller</h4>
-        ${construidos.length > 0 ? `
-          <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);">Lo que ya construiste</div>
-          <div style="display: flex; flex-direction: column; gap: 6px; margin: 4px 0 10px 0;">
-            ${construidos.map(p => `<button class="btn-yermo-secondary btn-leer-ficha" data-receta-id="${p.id}" style="width: 100%; padding: 8px; text-align: left;">${p.icono} ${p.nombre}</button>`).join('')}
-          </div>` : ''}
-        <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);">Tus herramientas</div>
-        <ul style="list-style: none; padding: 0; margin: 4px 0 0 0; font-size: 0.84rem;">
-          ${herramientas.map(h => `
-            <li style="padding: 5px 0; border-bottom: 1px dashed var(--border-subtle);">
-              <span style="color: var(--text-primary); display: inline-flex; align-items: center; gap: 6px;">${h.img ? `<img src="${h.img}" alt="" class="pixel-icon icon-20" style="image-rendering: pixelated;">` : h.icono} ${h.nombre}</span>
-              <span style="display: block; font-size: 0.74rem; color: var(--text-muted);">${h.desc}</span>
-            </li>`).join('')}
-        </ul>
+      <div class="card-yermo" style="margin-bottom: 12px; padding: 10px;">
+        <button id="btn-abrir-cuaderno" class="btn-yermo-secondary" style="width: 100%; padding: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <span style="display: inline-flex; align-items: center; gap: 8px;"><img src="assets/sprites/emojis/habitos/emoji_diario.png" alt="" class="pixel-icon icon-24" style="image-rendering: pixelated;"> <strong>Cuaderno del refugio</strong></span>
+          <span style="font-size: 0.8rem; color: var(--oro-torta-glow);">${r.conseguidas} / ${r.total}${r.nuevas.length ? ` · <span style="color: var(--accent-green, #4ade80);">${r.nuevas.length} nuevo${r.nuevas.length > 1 ? 's' : ''}</span>` : ''}</span>
+        </button>
       </div>`;
   }
 
+  abrirCuaderno() {
+    const modalContainer = document.getElementById('modal-container');
+    const modalContent = document.getElementById('modal-content');
+    if (!modalContainer || !modalContent) return;
+    const datos = estadoApp.datos;
+    const r = CuadernoEngine.resumen(datos);
+    const nuevas = new Set(r.nuevas);
+    const dibujo = (e) => e.img
+      ? `<img src="${e.img}" alt="" class="pixel-icon" style="width: 32px; height: 32px; image-rendering: pixelated; ${e.conseguido ? '' : 'filter: brightness(0); opacity: 0.35;'}">`
+      : `<span style="font-size: 1.5rem; ${e.conseguido ? '' : 'filter: brightness(0); opacity: 0.35;'}">${e.icono || '❔'}</span>`;
+    const entrada = (e) => `
+      <div ${e.ficha && e.conseguido ? `class="cuaderno-ficha" data-receta-id="${e.id}" role="button" tabindex="0"` : ''} style="display: flex; gap: 10px; align-items: flex-start; padding: 8px; border: 1px solid ${e.conseguido ? 'var(--border-subtle)' : 'rgba(255,255,255,0.06)'}; border-radius: 6px; background: ${e.conseguido ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.15)'}; ${e.ficha && e.conseguido ? 'cursor: pointer;' : ''}">
+        <div style="flex: 0 0 36px; display: flex; justify-content: center;">${dibujo(e)}</div>
+        <div style="min-width: 0;">
+          <div style="font-size: 0.84rem; font-weight: 700; color: ${e.conseguido ? 'var(--text-primary)' : 'var(--text-muted)'};">${e.conseguido ? escaparHtml(e.nombre) : '???'}${nuevas.has(e.id) ? ' <span style="font-size: 0.68rem; color: var(--accent-green, #4ade80);">NUEVO</span>' : ''}</div>
+          <div style="font-size: 0.74rem; color: var(--text-muted); line-height: 1.35;">${e.conseguido ? e.abre : e.pista}${e.ficha && e.conseguido ? ' <span style="color: var(--oro-torta);">Ver ficha ›</span>' : ''}</div>
+        </div>
+      </div>`;
+    modalContent.innerHTML = `
+      <div class="info-modal-wrap" style="padding: 14px; text-align: left;">
+        <button class="modal-close-btn" id="btn-cerrar-cuaderno" style="position: absolute; top: 12px; right: 12px;">&times;</button>
+        <h3 style="font-size: 1.1rem; color: var(--oro-torta-glow); margin: 0 0 4px 0;">📔 Cuaderno del refugio</h3>
+        <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; margin: 0 0 6px 0;">Todo lo que has conseguido con tu esfuerzo, y lo que todavía espera en el Yermo. Cada cosa abre algo nuevo en tu camino.</p>
+        <div style="font-size: 0.8rem; color: var(--oro-torta); margin-bottom: 10px;">${r.conseguidas} de ${r.total} registrados</div>
+        ${CuadernoEngine.entradas(datos).map(s => `
+          <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); margin: 12px 0 6px 0;">${s.titulo} <span style="font-weight: 400; color: var(--text-muted);">${s.entradas.filter(e => e.conseguido).length}/${s.entradas.length}</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">${s.entradas.map(entrada).join('')}</div>`).join('')}
+        <button id="btn-cerrar-cuaderno-2" class="btn-yermo-secondary" style="width: 100%; padding: 10px; margin-top: 14px;">Cerrar</button>
+      </div>`;
+    modalContainer.classList.remove('hidden');
+    modalContent.scrollTop = 0;
+    const cerrar = () => { modalContainer.classList.add('hidden'); estadoApp.notificar(); };
+    modalContent.querySelector('#btn-cerrar-cuaderno')?.addEventListener('click', cerrar);
+    modalContent.querySelector('#btn-cerrar-cuaderno-2')?.addEventListener('click', cerrar);
+    modalContent.querySelectorAll('.cuaderno-ficha').forEach(el => {
+      const abrir = () => {
+        const receta = ProyectosEngine.recetaPorId(el.getAttribute('data-receta-id'));
+        if (receta) this.abrirFicha(receta, false);
+      };
+      el.addEventListener('click', abrir);
+      el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrir(); } });
+    });
+    CuadernoEngine.marcarVistos(datos);
+    estadoApp.guardar();
+  }
+
   vincularProyecto(estado) {
+    this.contenedor.querySelector('#btn-abrir-cuaderno')?.addEventListener('click', () => {
+      audioProcedural.playClick();
+      this.abrirCuaderno();
+    });
     this.contenedor.querySelectorAll('.btn-leer-ficha').forEach(btn => {
       btn.addEventListener('click', () => {
         const receta = ProyectosEngine.recetaPorId(btn.getAttribute('data-receta-id'));
@@ -396,7 +441,7 @@ export class VistaRefugio {
           <div style="font-size: 2.2rem; margin-bottom: 6px;">${hecho.icono}✨</div>
           <h2 style="color: var(--oro-torta-glow); font-size: 1.2rem; margin-bottom: 6px;">¡Listo: ${hecho.nombre}!</h2>
           <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 8px;">${hecho.beneficio}</p>
-          <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">La ficha quedó guardada en tu Cuaderno de Taller.${proyecto.id === 'proy_mesa_trabajo' ? ' Con la mesa lista, ya puedes armar obras más grandes.' : ' Cuando tengas los recursos (y llegue el día), tu refugio podrá crecer.'}</p>
+          <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">La ficha quedó guardada en tu Cuaderno del refugio.${proyecto.id === 'proy_mesa_trabajo' ? ' Con la mesa lista, ya puedes armar obras más grandes.' : ' Cuando tengas los recursos (y llegue el día), tu refugio podrá crecer.'}</p>
           <button id="btn-cerrar-obra" class="btn-yermo-primary" style="width: 100%; padding: 10px;">Continuar</button>
         </div>`;
       modalContent.querySelector('#btn-cerrar-obra')?.addEventListener('click', () => modalContainer.classList.add('hidden'));
