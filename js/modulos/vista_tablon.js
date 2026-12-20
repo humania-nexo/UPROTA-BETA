@@ -2,6 +2,8 @@
  * Vista: Tablón Principal (Torta de 21 Días, Sendas, Cadenas y Faros)
  */
 
+import { escaparHtml } from '../core/nombre.js';
+import { ModalAporteFaro } from './modal_aporte_faro.js';
 import { sugerirPilar } from '../data/sugerencia_pilar.js';
 import { estadoApp } from '../core/estado.js';
 import { SendasEngine, registrarHistorial, evaluarSendaTorta } from '../core/sendas_engine.js';
@@ -76,6 +78,7 @@ export class VistaTablon {
           </div>
           <div class="torta-badge-ventana">Ventana 21 Días</div>
         </div>
+        ${pilares.esDorado ? `<div class="torta-armonia">✨ Armonía: tus cuatro pilares están en equilibrio y tus dones brillan más.</div>` : ''}
 
         <div class="torta-visual-wrap">
           ${this.renderSvgTorta(pilares.porcentajes)}
@@ -125,6 +128,7 @@ export class VistaTablon {
             `).join('')}
           </div>
         ` : ''}
+        <div style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 8px;">✨ Lo que te da cada pilar (tus dones) lo ves en el Refugio.</div>
       </div>
 
       ` : ''}
@@ -256,16 +260,18 @@ export class VistaTablon {
             <div class="faro-header">
               <span class="faro-titulo" style="display: flex; align-items: center; gap: 6px;">
                 <img src="${f.icono || 'assets/sprites/mecanicas/faro_encendido.png'}" alt="Faro" class="emoji-pixel">
-                <span>${f.nombre}</span>
+                <span>${escaparHtml(f.nombre)}</span>
               </span>
               <span class="slots-counter">${f.tipoModalidad === 'tiempo' ? '6 Meses (5%)' : `$${f.montoAcumulado}/$${f.montoMeta}`}</span>
             </div>
             <div class="faro-progreso-barra-wrap">
-              <div class="faro-progreso-barra" style="width: ${f.tipoModalidad === 'tiempo' ? Math.min(100, (f.checkpointsLogrados / 12) * 100) : (f.porcentajeCompletado || 0)}%;"></div>
+              <div class="faro-progreso-barra" style="width: ${f.tipoModalidad === 'tiempo' ? Math.min(100, (f.checkpointsRegistrados / (f.checkpointsTotales || 12)) * 100) : (f.porcentajeCompletado || 0)}%;"></div>
             </div>
             <div class="faro-meta-row">
-              <span>${f.tipoModalidad === 'tiempo' ? `${f.checkpointsLogrados} checkpoints logrados` : `${Math.round(f.porcentajeCompletado || 0)}% completado`}</span>
-              <button class="btn-yermo-secondary" style="padding: 2px 8px; font-size: 0.72rem;" data-faro-idx="${index}">+ Aportar</button>
+              <span>${f.tipoModalidad === 'tiempo' ? `${f.checkpointsRegistrados || 0}/${f.checkpointsTotales || 12} quincenas · ${f.checkpointsLogrados} con ahorro` : `${Math.round(f.porcentajeCompletado || 0)}% completado`}</span>
+              ${f.completado
+                ? `<span style="font-size: 0.74rem; color: var(--oro-torta-glow); display: inline-flex; align-items: center; gap: 4px;"><img src="assets/sprites/ui/ui_trofeo_festival_farol.png" alt="" class="pixel-icon icon-16"> Cumplido</span>`
+                : `<button class="btn-yermo-secondary" style="padding: 2px 8px; font-size: 0.72rem;" data-faro-idx="${index}">${f.tipoModalidad === 'tiempo' ? '+ Reportar' : '+ Aportar'}</button>`}
             </div>
           </div>
         `).join('')}
@@ -436,6 +442,11 @@ export class VistaTablon {
     if (btnCadena) {
       btnCadena.addEventListener('click', () => this.abrirModalCrearCadena());
     }
+
+    // Aportar a un Faro (el botón existía pero no hacía nada: Claudia, 19 dic 2026)
+    this.contenedor.querySelectorAll('[data-faro-idx]').forEach(btn => {
+      btn.addEventListener('click', () => ModalAporteFaro.abrir(Number(btn.getAttribute('data-faro-idx'))));
+    });
 
     // Crear Faro
     const btnFaro = this.contenedor.querySelector('#btn-nuevo-faro');
@@ -1048,9 +1059,9 @@ export class VistaTablon {
       if (res.cadena.diasLimpiosConsecutivos >= 21 && diasPrevios < 21) {
         ModoFiestaEngine.activar({
           tipo: 'cadena',
-          titulo: '¡CADENA ROTA Y DESTRUIDA!',
+          titulo: '¡21 DÍAS LIBRE!',
           subtitulo: cadena.nombreLore || cadena.nombre,
-          detalle: `¡Has completado 21 días limpios consecutivos! Has cruzado el Puente que Tiembla y vencido a "${cadena.accionReal || cadena.nombre}". ¡El Refugio celebra con alegría tu libertad!`
+          detalle: `¡21 días limpios seguidos! Cruzaste el Puente que Tiembla frente a "${cadena.accionReal || cadena.nombre}". Si algún día tropiezas, estos 21 días siguen siendo tuyos: nadie te los quita. ¡El Refugio celebra tu libertad!`
         });
       }
     });

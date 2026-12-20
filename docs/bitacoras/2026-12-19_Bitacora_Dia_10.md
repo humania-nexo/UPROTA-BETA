@@ -210,3 +210,14 @@
   - Los huertos y despensas dan 3 o 4 raciones (antes 2 o 3): en la simulación, quien tiene caídas se quedaba atrapado buscando agua y comida.
 - **Simulación de 130 días:** constante llega a los niveles 1 a 4 los días 12, 26, 60 y 100; con caídas, nivel 3 entre los días 85 y 91 sin atorarse.
 - Versión 3.14.0.
+
+### 📍 [ENTRADA 19 - MODO FIESTA ESPECIAL, FAROS QUE SÍ AVANZAN Y DESTELLO DORADO (CLAUDIA)]
+- **Contexto (Director):** «Lo bonito del modo fiesta es que sea poco… El modo fiesta lo vamos a guardar para las sendas ya afianzadas, para las cadenas rotas y para los faros… y para la despedida. Así que se va a mantener especial.» Para los niveles: «La recompensa del nivel va a ser ver el refugio más grande y quizás un mensaje». Para la Torta Dorada: «que de verdad haya un destello en la torta dorado o algo que reluzca en la armonía». El botón de prueba se queda por ahora («era para yo probarlo»).
+- **Lo que encontré:** el botón «+ Aportar» de los Faros se mostraba pero no hacía nada, así que ningún Faro podía avanzar ni cumplirse. Además, la Torta mostraba cuatro bonos por pilar (Resistencia Física, Agudeza Mental, Calma Interior, Manos Hábiles) que nunca se aplicaban.
+- **Lo que se hizo:**
+  - `js/modulos/modal_aporte_faro.js` (nuevo): Faro por monto, anotas cuánto apartaste; Faro regular, reportas cada quincena sin castigo («Sí, lo aparté», «no hubo ingreso», «esta vez no pude, pero sigo»). Al cumplirse, Modo Fiesta de Faro con el trofeo del farol de Pix, y el Faro queda marcado «Cumplido».
+  - `js/modulos/modo_fiesta.js`: cada fiesta se ve distinta (senda afianzada en verde, Cadena en azul, Faro en oro y la despedida con todos los colores). El confeti dura 8 segundos y, si el celular pide reducir movimiento, no hay rebote y cae menos confeti.
+  - La Cadena a los 21 días dice «¡21 días libre!» en vez de «¡Cadena rota y destruida!», y recuerda que esos días no se pierden con un tropiezo.
+  - Torta Dorada: destello que cruza la Torta y la línea «Armonía» (sin animación si el celular pide menos movimiento).
+  - Los cuatro bonos por pilar que no funcionaban se quitaron: los reemplazan los dones, que sí funcionan.
+- Versión 3.15.0.

@@ -159,3 +159,44 @@
   color: var(--oro-torta-glow);
   background: rgba(245, 158, 11, 0.1);
 }
+
+/* Destello de la Torta Dorada (Armonía). Decisión del Director (19 dic 2026): la
+   Torta Dorada no lleva Modo Fiesta; "puede ser que de verdad haya un destello en la
+   torta dorado o algo que reluzca en la armonía". */
+.torta-container.es-dorada .torta-visual-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.torta-container.es-dorada .torta-visual-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 236, 170, 0.55) 50%, transparent 60%);
+  transform: translateX(-120%);
+  animation: destelloDorado 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.torta-container.es-dorada .torta-svg-wrap svg,
+.torta-container.es-dorada .torta-visual-wrap svg {
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.55));
+}
+.torta-armonia {
+  font-size: 0.76rem;
+  color: var(--oro-torta-glow);
+  text-align: center;
+  margin: -4px 0 10px 0;
+  animation: brilloArmonia 2.4s ease-in-out infinite;
+}
+@keyframes destelloDorado {
+  0%, 55% { transform: translateX(-120%); }
+  80%, 100% { transform: translateX(120%); }
+}
+@keyframes brilloArmonia {
+  0%, 100% { text-shadow: 0 0 4px rgba(251, 191, 36, 0.3); }
+  50% { text-shadow: 0 0 12px rgba(251, 191, 36, 0.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .torta-container.es-dorada .torta-visual-wrap::after,
+  .torta-armonia { animation: none; }
+}
