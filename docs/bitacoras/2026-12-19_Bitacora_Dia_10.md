@@ -237,3 +237,8 @@
 - **Pedido del Director:** ilustrar los eventos semanales («no es lo mismo hablar de saqueadores que mostrar un pixel art»). Acordamos empezar por los de los niveles 0 a 4, que ya son definitivos, en tandas que él aprueba.
 - **Lo que se hizo:** script `tools/graficos/ilustraciones_eventos.py` (128×96, paleta de las escenas de Pix, sin contorno). Tanda 1 aprobada por el Director («Bien»): El Rincón Roído, La gotera, El zorro ladronzuelo y La noche más fría. Se muestran arriba del aviso y del resultado (`js/data/ilustraciones_eventos.js`). Tanda 2 dibujada (chatarreo, humedad, huellas que parecen raíces, lluvia generosa), esperando visto bueno.
 - Versión 3.17.0.
+
+### 📍 [ENTRADA 23 - ILUSTRACIONES DE EVENTOS, TANDA 2 (CLAUDIA)]
+- El Director aprobó la tanda 2 («Bien»): El chatarreo disputado, La humedad en el almacén, Huellas que parecen raíces (sin mostrar a los Verdes) y La lluvia generosa. Ya salen en el juego.
+- Tanda 3 dibujada (niveles 3 y 4: caminante, avispas, canto en la noche, helada, pozo enlodado con la silueta verde, termitas, biblioteca inundada), esperando visto bueno.
+- Versión 3.17.1.

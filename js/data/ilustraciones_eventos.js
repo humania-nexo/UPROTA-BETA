@@ -5,7 +5,8 @@
  * Se agregan por tandas: un evento sin ilustración se muestra como antes.
  */
 export const ILUSTRACIONES_EVENTOS = new Set([
-  'rincon_royido', 'ev_gotera', 'ev_zorro', 'ev_noche_fria'
+  'rincon_royido', 'ev_gotera', 'ev_zorro', 'ev_noche_fria',
+  'ev_chatarreo', 'ev_humedad', 'ev_huellas_raices', 'ev_lluvia_generosa'
 ]);
 
 /** Ruta de la ilustración de un evento (también de su aviso: 'aviso_<id>'), o null. */
