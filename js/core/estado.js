@@ -14,6 +14,7 @@ import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
 import { FuncionesTablonEngine } from '../mundo/funciones_tablon.js';
 import { LazosEngine } from '../mundo/lazos.js';
 import { ProyectosEngine } from '../mundo/proyectos_engine.js';
+import { SustentoEngine } from '../mundo/sustento.js';
 import { partidaSinRespaldos, aplanarRespaldos } from './respaldos.js';
 import { fechaLocal, diasEntre } from './fecha.js';
 import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
@@ -196,19 +197,8 @@ export class EstadoApp {
       }
       this.datos.misionRealizadaHoy = false;
 
-      // Consumo biológico diario realista (2L de agua y 1 ración)
-      if (this.datos.recursos.aguaLitros >= 2) {
-        this.datos.recursos.aguaLitros -= 2;
-      } else {
-        this.datos.recursos.aguaLitros = 0; // Deshidratación
-      }
-
-      if (this.datos.recursos.provisiones >= 1) {
-        this.datos.recursos.provisiones -= 1;
-      } else {
-        this.datos.recursos.provisiones = 0;
-        this.datos.recursos.moral = Math.max(0, this.datos.recursos.moral - 2);
-      }
+      // Agua y comida del día, ausencias racionadas y mejoras de las obras (ver sustento.js)
+      this.datos.lineasSustento = SustentoEngine.pasarDias(this.datos, diasPasados);
 
       LazosEngine.beneficioDiario(this.datos);
 
