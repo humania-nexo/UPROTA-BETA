@@ -18,6 +18,7 @@ import { ModalModuloNuevo } from './modulos/modal_modulo_nuevo.js';
 import { ModalHidratacion } from './modulos/modal_hidratacion.js';
 import { HidratacionEngine } from './mundo/hidratacion.js';
 import { ModulosEngine } from './mundo/modulos_desbloqueo.js';
+import { CuadernoEngine } from './mundo/cuaderno_refugio.js';
 import { ModalOnboarding } from './modulos/modal_onboarding.js';
 import { ModalCentroAyuda } from './modulos/modal_centro_ayuda.js';
 import { SplashScreen } from './modulos/splash_screen.js';
@@ -136,7 +137,14 @@ class App {
 
     const btnAmbiente = document.getElementById('btn-ambiente-top');
     if (btnAmbiente) {
-      btnAmbiente.addEventListener('click', () => {
+      btnAmbiente.addEventListener('click', async () => {
+        // La Calma (paisajes de sonido) llega con la radio (Director, dic 2026).
+        // Antes de eso el botón solo enciende o silencia los sonidos de la app.
+        if (!CuadernoEngine.calmaDisponible(estadoApp.datos)) {
+          await this.alternarSilencio(!audioProcedural.silenciado);
+          if (!audioProcedural.silenciado) audioProcedural.playClick();
+          return;
+        }
         this.mostrarModalAmbienteSonoro();
       });
     }
@@ -172,7 +180,7 @@ class App {
           <h3 style="color: var(--oro-torta-glow); font-size: 1.05rem; margin: 0;">Sonido y Paisajes de Calma</h3>
         </div>
         <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 12px;">
-          Sintetizados en tiempo real mediante Web Audio API para aislarte del ruido, concentrarte al estudiar/trabajar o calmar la mente antes de dormir.
+          Tu radio también sintoniza paisajes tranquilos: para meditar, leer, estudiar o calmar la mente antes de dormir.
         </p>
 
         <!-- SELECCIÓN DE PAISAJE -->
@@ -272,7 +280,18 @@ class App {
     if (ico) ico.textContent = silenciado ? '🔇' : '🔊';
     const nombres = { fogon: 'Fogón', lluvia: 'Lluvia', radio_portadora: 'Radio' };
     const txt = document.getElementById('txt-ambiente-top');
-    if (txt) txt.textContent = ambiente ? `${nombres[ambiente] || 'Sonando'} ⏹` : (silenciado ? 'Silencio' : 'Calma');
+    const calma = CuadernoEngine.calmaDisponible(estadoApp.datos);
+    if (txt) {
+      txt.textContent = ambiente ? `${nombres[ambiente] || 'Sonando'} ⏹` : (silenciado ? 'Silencio' : 'Calma');
+      // Sin radio todavía: solo el icono (encender o silenciar), sin la palabra Calma
+      txt.style.display = (calma || ambiente) ? '' : 'none';
+    }
+    const btn = document.getElementById('btn-ambiente-top');
+    if (btn) {
+      const etiqueta = calma ? 'Sonido: paisajes de calma (fogón, lluvia, radio) y silenciar' : (silenciado ? 'Activar el sonido de la app' : 'Silenciar los sonidos de la app');
+      btn.title = etiqueta;
+      btn.setAttribute('aria-label', etiqueta);
+    }
   }
 
   async alternarSilencio(valor) {
@@ -318,6 +337,7 @@ class App {
     // Antes de decirle su nombre a Don Chui, la cabecera no dice "Prota"
     if (nombreElem) nombreElem.textContent = estado.perfil?.nombreElegido ? estado.perfil.nombre : 'Sobreviviente';
     if (nivelElem) nivelElem.textContent = `Nivel ${estado.nivelRefugio} - ${estadoApp.infoNivelRefugio.nombre}`;
+    this.actualizarBotonesAudio();
 
     // Actualizar chips de recursos
     const resProv = document.getElementById('res-provisiones');
