@@ -242,3 +242,7 @@
 - El Director aprobó la tanda 2 («Bien»): El chatarreo disputado, La humedad en el almacén, Huellas que parecen raíces (sin mostrar a los Verdes) y La lluvia generosa. Ya salen en el juego.
 - Tanda 3 dibujada (niveles 3 y 4: caminante, avispas, canto en la noche, helada, pozo enlodado con la silueta verde, termitas, biblioteca inundada), esperando visto bueno.
 - Versión 3.17.1.
+
+### 📍 [ENTRADA 24 - ILUSTRACIONES DE EVENTOS, TANDA 3 (CLAUDIA)]
+- El Director aprobó la tanda 3 («Ok»): los 7 eventos de los niveles 3 y 4. Con eso quedan ilustrados los 15 eventos que existen hoy (14 semanales y el Rincón Roído). Los de los niveles 5 a 10 se dibujarán cuando se escriban.
+- Versión 3.17.2.

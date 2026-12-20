@@ -6,7 +6,8 @@
  */
 export const ILUSTRACIONES_EVENTOS = new Set([
   'rincon_royido', 'ev_gotera', 'ev_zorro', 'ev_noche_fria',
-  'ev_chatarreo', 'ev_humedad', 'ev_huellas_raices', 'ev_lluvia_generosa'
+  'ev_chatarreo', 'ev_humedad', 'ev_huellas_raices', 'ev_lluvia_generosa',
+  'ev_caminante', 'ev_avispas', 'ev_canto_noche', 'ev_helada', 'ev_pozo_enlodado', 'ev_termitas', 'ev_biblioteca_inundada'
 ]);
 
 /** Ruta de la ilustración de un evento (también de su aviso: 'aviso_<id>'), o null. */
