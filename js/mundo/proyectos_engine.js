@@ -129,12 +129,13 @@ export class ProyectosEngine {
     if (candidatos.length === 0) return { hallazgos: extra, lineas: lineasExtra };
 
     // El ingenio de la Mente (sendas) te hace reconocer una pieza más por salida
-    const max = (lugar === 'casas' ? 2 : 1) + (DonesEngine.tieneIngenio(datos) ? 1 : 0);
+    const ingenio = DonesEngine.ingenioPiezas(datos);
+    const max = (lugar === 'casas' ? 2 : 1) + ingenio.piezaExtra;
     const hallazgos = [];
     for (const item of candidatos) {
       if (hallazgos.length >= max) break;
       const fallos = datos.taller.intentosFallidos[item.id] || 0;
-      const prob = DonesEngine.tieneIngenio(datos) ? PROB_HALLAZGO + 0.2 : PROB_HALLAZGO;
+      const prob = PROB_HALLAZGO + ingenio.probExtra;
       if (fallos >= 1 || Math.random() < prob) {
         hallazgos.push({ id: item.id, tipo: item.tipo, nombre: item.nombre });
         delete datos.taller.intentosFallidos[item.id];

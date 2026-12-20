@@ -73,7 +73,8 @@ export class SustentoEngine {
       r.provisiones -= comida;
     } else {
       r.provisiones = 0;
-      r.moral = Math.max(0, (r.moral || 0) - 2); // hambre: baja el ánimo, nunca más
+      // hambre: baja el ánimo, nunca más; con el ánimo del Espíritu encendido, aguantas
+      if (!DonesEngine.aguantaHambre(datos)) r.moral = Math.max(0, (r.moral || 0) - 2);
     }
     if (dias > cobrados) lineas.push('Mientras no estabas, el refugio racionó el agua y la comida.');
     return lineas;

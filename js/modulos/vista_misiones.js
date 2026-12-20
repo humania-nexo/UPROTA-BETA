@@ -102,7 +102,7 @@ ${this.pistaProyecto(estado, 'tipo_a')}
               <span class="slots-counter">Sin Riesgo</span>
             </div>
             <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.4;">
-              Sales solo a buscar de comer: huertos con maleza, árboles frutales y despensas olvidadas. Trae 2 o 3 raciones.
+              Sales solo a buscar de comer: huertos con maleza, árboles frutales y despensas olvidadas. Trae 3 o 4 raciones.
             </p>
 ${this.pistaProyecto(estado, 'tipo_comida')}
             <button class="btn-yermo-secondary btn-despachar-mision" style="width: 100%; padding: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;" data-mision-tipo="tipo_comida" data-mision-destino="Huertos y despensas abandonadas">
