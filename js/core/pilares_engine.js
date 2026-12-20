@@ -102,35 +102,9 @@ export class PilaresEngine {
 
     const bonos = [];
 
-    // --- BONOS ESPECÍFICOS POR PILAR ACUMULADO (2+ fuentes en un pilar) ---
-    if (conteo.cuerpo >= 2) {
-      bonos.push({
-        id: 'bono_pilar_cuerpo',
-        titulo: '🏃 Resistencia Física',
-        desc: '−5% probabilidad de herida en exploraciones del Yermo.'
-      });
-    }
-    if (conteo.mente >= 2) {
-      bonos.push({
-        id: 'bono_pilar_mente',
-        titulo: '📜 Agudeza Mental',
-        desc: '+10% avance en proyectos de planos y lectura.'
-      });
-    }
-    if (conteo.espiritu >= 2) {
-      bonos.push({
-        id: 'bono_pilar_espiritu',
-        titulo: '🔥 Calma Interior',
-        desc: '+2 puntos de moral y mayor resguardo en El Hogar.'
-      });
-    }
-    if (conteo.taller >= 2) {
-      bonos.push({
-        id: 'bono_pilar_taller',
-        titulo: '🛠️ Manos Hábiles',
-        desc: '+10% eficiencia al reparar y craftear herramientas.'
-      });
-    }
+    // Los bonos por pilar (Resistencia Física, Agudeza Mental, Calma Interior, Manos
+    // Hábiles) se mostraban pero nunca se aplicaban. Desde v3.15.0 los reemplazan los
+    // dones de cada pilar, que sí funcionan (js/mundo/dones_pilares.js, tarjeta en el Refugio).
 
     // Si es el inicio básico (4 sendas), mantener como base de partida
     if (totalPuntos <= 4) {
