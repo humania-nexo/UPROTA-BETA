@@ -227,6 +227,7 @@ export class EstadoApp {
   }
 
   async guardar() {
+    if (this.reiniciando) return; // Tabula Rasa en curso: no volver a escribir la partida vieja
     await MotorDB.guardar('estado_app', EstadoApp.CLAVE_ESTADO, this.datos);
     this.notificar();
   }
@@ -505,8 +506,18 @@ export class EstadoApp {
   }
 
   async reiniciarProgresoCompleto() {
+    this.reiniciando = true;
+    // Con tiempo límite: si el navegador no responde, igual se recarga.
+    const conLimite = (promesa, ms) => Promise.race([promesa, new Promise(r => setTimeout(r, ms))]);
     try {
-      await MotorDB.limpiarTodo();
+      // 1) Vaciar las tiendas: funciona aunque haya otra pestaña de UPROTA abierta.
+      await conLimite(MotorDB.vaciarTiendas(), 3000);
+    } catch (e) {
+      console.warn('Error vaciando la base:', e);
+    }
+    try {
+      // 2) Intentar además borrar la base entera, sin quedarse esperando.
+      await conLimite(MotorDB.limpiarTodo(), 1500);
     } catch (e) {
       console.warn('Error purgando DB:', e);
     }
