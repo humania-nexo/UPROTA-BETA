@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v10.8';
+const CACHE_NAME = 'uprota-cache-v10.9';
 const ASSETS = [
   './',
   './index.html',
@@ -109,6 +109,18 @@ const ASSETS = [
   './js/modulos/modal_visita.js',
   './js/mundo/dilema_lutier.js',
   './js/modulos/modal_lutier.js',
+  './js/modulos/modal_libro.js',
+  './js/core/portadas_libros.js',
+  './assets/sprites/libros/obj_apoyo_mutuo_kropotkin.png',
+  './assets/sprites/libros/obj_arte_guerra_sun_tzu.png',
+  './assets/sprites/libros/obj_arte_prudencia_gracian.png',
+  './assets/sprites/libros/obj_biblia.png',
+  './assets/sprites/libros/obj_cartas_lucilio_seneca.png',
+  './assets/sprites/libros/obj_cinco_anillos_musashi.png',
+  './assets/sprites/libros/obj_dhammapada.png',
+  './assets/sprites/libros/obj_enquiridion_epicteto.png',
+  './assets/sprites/libros/obj_humano_demasiado_humano.png',
+  './assets/sprites/libros/obj_tao_te_ching.png',
   './js/core/respaldos.js',
   './js/mundo/lazos.js',
   './js/mundo/cuaderno_refugio.js',

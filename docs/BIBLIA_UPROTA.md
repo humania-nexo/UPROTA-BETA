@@ -295,7 +295,7 @@ El año 1 está completo (v4.0.0). Lo siguiente es probarlo en la partida del Di
 ### Por hacer
 
 - [ ] **Grabaciones de David** para la radio (guiones en `docs/GUIONES_PAKARI_RADIO.md` y `docs/ECOS_DE_RADIO.md`).
-- [ ] **Portadas ilustradas de los 10 libros** (idea del Director, 21 dic).
+- [x] **Portadas ilustradas de los 10 libros** (idea del Director, 21 dic), vistas de tres cuartos: salen al recibir el libro y en el estante de El Hogar.
 - [ ] **Expediciones de 24 horas y red local:** sus datos y diseño existen, pero falta conectarlos al juego.
 - [ ] **Economía al final del año:** el jugador constante acaba con mucha agua, comida y ánimo; revisar después de la partida del Director.
 - [ ] **Hábitos sin castigo, lo que falta:** pausa gratis (enfermedad o viaje), días de descanso planeados, «resistí una tentación» y opcionales como «solo por hoy» o dinero ahorrado por cadena.
@@ -343,4 +343,4 @@ Propuesta para las fases de los Fitolantros: usar la Cronología como guía y re
 | 21 dic 2026 | Las obras aparecen desde el día 3 y la lista se marca sola; botón «Buscar actualización» con reloj girando; conservas (salazón y encurtidos, especias opcionales); tope de 12 sendas. Versiones 3.25.2 a 3.26.2. |
 | 21 dic 2026 | Pakari Radio (nombre del Director) con el locutor siervo de los nombres de Dios; lecciones y ecos reescritos con carisma; boletín semanal desde el día 185; las 7 transmisiones del Clan revisadas. Versiones 3.26.3 a 3.28.1. |
 | 21 dic 2026 | La despedida de los días 358 a 364 y el Vivero solo para quien se queda (v3.29.0). Paquetes de ayuda con Don Chui y el vendedor de la Caravana (v3.30.0). Tablas y clavos solo cuando hacen falta (v3.30.1). Ilustraciones de los 13 eventos de los niveles 5 a 10 (v3.31.0). |
-| 21 dic 2026 | Año 1 completo: UPROTA 4.0.0. |
+| 21 dic 2026 | Portadas ilustradas de los 10 libros (idea del Director) y año 1 completo: UPROTA 4.0.0. |

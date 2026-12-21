@@ -12,6 +12,8 @@ import { SabiduriaDiariaEngine, MAX_LIBROS_ACTIVOS } from '../mundo/sabiduria_di
 import { audioProcedural } from '../core/audio_procedural.js';
 import { estadoApp, RELIQUIAS_ACTIVAS } from '../core/estado.js';
 import { LectorLibros } from './lector_libros.js';
+import { ModalLibro } from './modal_libro.js';
+import { htmlPortada } from '../core/portadas_libros.js';
 import { fechaLocal } from '../core/fecha.js';
 
 export class VistaHogar {
@@ -205,7 +207,7 @@ export class VistaHogar {
               <div class="card-yermo" style="background: ${activo ? 'rgba(56, 189, 248, 0.12)' : 'rgba(0,0,0,0.4)'}; border: 1px solid ${activo ? '#38bdf8' : 'var(--border-subtle)'}; padding: 10px;">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
                   <div style="display: flex; align-items: center; gap: 8px;">
-                    <span style="font-size: 1.3rem;">${libro.icono}</span>
+                    <button class="portada-boton btn-ver-portada" data-id="${libro.id}" title="Ver la portada y de qué trata">${htmlPortada(libro, { ancho: 46, titulo: false })}</button>
                     <div>
                       <div style="display: flex; align-items: center; gap: 6px;">
                         <strong style="color: #fff; font-size: 0.86rem;">${libro.nombre}</strong>
@@ -390,6 +392,10 @@ export class VistaHogar {
     }
 
     // Leer libro completo (descarga opcional)
+    // Tocar la portada abre la ficha del libro con su ilustración grande
+    this.contenedor.querySelectorAll('.btn-ver-portada').forEach(btn => {
+      btn.addEventListener('click', () => ModalLibro.mostrar(btn.dataset.id));
+    });
     this.contenedor.querySelectorAll('.btn-leer-libro').forEach(btn => {
       btn.addEventListener('click', () => LectorLibros.abrir(btn.dataset.id));
     });
