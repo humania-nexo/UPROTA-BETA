@@ -16,6 +16,7 @@ import { FuncionesTablonEngine } from '../mundo/funciones_tablon.js';
 import { LazosEngine } from '../mundo/lazos.js';
 import { DilemaLutierEngine } from '../mundo/dilema_lutier.js';
 import { EcosRadioEngine } from '../mundo/ecos_radio.js';
+import { ExcedentesEngine } from '../mundo/excedentes.js';
 import { ProyectosEngine } from '../mundo/proyectos_engine.js';
 import { SustentoEngine } from '../mundo/sustento.js';
 import { partidaSinRespaldos, aplanarRespaldos } from './respaldos.js';
@@ -246,7 +247,7 @@ export class EstadoApp {
       }
 
       // El Lutier (regreso con la orquesta) y los Ecos de Radio de lo que decidiste
-      const ecos = [...DilemaLutierEngine.procesar(this.datos), ...EcosRadioEngine.procesar(this.datos), ...EventosSemanalesEngine.procesarSecuelas(this.datos)];
+      const ecos = [...DilemaLutierEngine.procesar(this.datos), ...EcosRadioEngine.procesar(this.datos), ...EventosSemanalesEngine.procesarSecuelas(this.datos), ...ExcedentesEngine.procesar(this.datos)];
       if (ecos.length > 0) {
         this.datos.eventosPendientes = [...(this.datos.eventosPendientes || []), ...ecos];
       }

@@ -23,6 +23,7 @@
  */
 
 import { DIALOGOS_LUTIER } from './dialogos_lutier.js';
+import { VISITAS_NECESITADAS } from './visitas_necesitadas.js';
 
 const LETRAS = ['A', 'B', 'C', 'D'];
 const NOMBRE_CORTO_LUTIER = {
@@ -121,10 +122,25 @@ const ecosSemanales = [
   }
 ];
 
+/** Visitas necesitadas (excedentes): dar mucho trae eco y secuela; dar poco, solo eco;
+ *  decir que no, nada (no se castiga: lo que pesa es la comida que se echa a perder). */
+const ecosVisitas = VISITAS_NECESITADAS.flatMap(v => [
+  {
+    id: `visita_${v.id}_mucho`, evento: `${v.quien} (excedentes)`, opcion: 'A · Llenarles el morral',
+    dias: v.ecoMucho.dias, texto: v.ecoMucho.texto, grabacion: null,
+    despues: v.secuela ? `A los ${v.secuela.dias} días: ${v.secuela.titulo.toLowerCase()}.` : null,
+    secuela: v.secuela || null
+  },
+  {
+    id: `visita_${v.id}_poco`, evento: `${v.quien} (excedentes)`, opcion: 'B · Darles algo para el camino',
+    dias: v.ecoPoco.dias, texto: v.ecoPoco.texto, grabacion: null
+  }
+]);
+
 export const ECOS_CATALOGO = [
   ...ecosLutier,
-  ...ecosSemanales
-  // Próximo: donar excedentes a quien llega (idea del Director, 20 dic).
+  ...ecosSemanales,
+  ...ecosVisitas
 ];
 
 export function ecoDelCatalogo(id) {
