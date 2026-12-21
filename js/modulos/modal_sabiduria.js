@@ -189,7 +189,9 @@ export class TourGuiado {
   static pasoActual = 0;
   static overlayEl = null;
 
-  static pasos = [
+  static pasos = [];
+
+  static todosLosPasos = [
     {
       selector: '.torta-container',
       titulo: 'Torta de Equilibrio',
@@ -236,10 +238,23 @@ export class TourGuiado {
     if (window.app && typeof window.app.cambiarTab === 'function') {
       window.app.cambiarTab('tablon');
     }
-    setTimeout(() => {
+    // Esperar a que no haya ninguna ventana abierta encima y contar solo los pasos
+    // que existen hoy en pantalla (al empezar, la Torta y las Cadenas aún no están):
+    // antes la guía saltaba de golpe al «4 / 5» (Director, dic 2026).
+    let espera = 0;
+    const arrancar = () => {
+      const modal = document.getElementById('modal-container');
+      if (modal && !modal.classList.contains('hidden') && espera < 40) {
+        espera++;
+        setTimeout(arrancar, 300);
+        return;
+      }
+      this.pasos = TourGuiado.todosLosPasos.filter(p => document.querySelector(p.selector));
+      this.pasoActual = 0;
       this.crearOverlay();
       this.mostrarPaso(this.pasoActual);
-    }, 150);
+    };
+    setTimeout(arrancar, 300);
   }
 
   static crearOverlay() {
