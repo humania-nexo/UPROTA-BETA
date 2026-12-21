@@ -266,3 +266,204 @@ Suena a los 16 días.
 
 «Desde Los Sauces: una maestra con un costal de libros sigue de pueblo en pueblo. Manda las gracias a los refugios que comparten lo poco. Dice que cada pan que le dan se convierte en una clase.»
 
+## Boletín semanal (desde el día 185)
+
+Orden: entrada + presentación, el parte, gente ayudando a gente, anuncio, clima y cierre. {veces} = "una vez" o "N veces"; {obra} y {evento} los pone el juego.
+
+### Entradas
+
+- [cortina] Sea la hora que sea en tu refugio, aquí el café ya se enfrió otra vez. Esto es Pakari Radio, 104.5, la frecuencia de los que siguen en pie.
+- [estática] Aquí Pakari Radio, 104.5. La única estación con una antena amarrada con alambre y unas ganas que no se amarran con nada.
+- [cortina] Pakari Radio, 104.5. Si nos estás oyendo, la antena aguantó otra semana. Y tú también.
+- [estática] …¿se oye? ¿Sí? Perfecto. Pakari Radio, 104.5, transmitiendo desde una cabina que huele a leña y a café de olla.
+
+### Paso al parte
+
+- Y ahora, el parte. Las noticias que no salen en ningún lado porque ya no hay ningún lado. [pausa]
+
+### El parte: cuerpo
+
+- Última hora: en el valle reportan a alguien que se movió {veces} esta semana. Las piernas protestaron. La cabeza dio las gracias.
+- Se confirma: hubo quien sacó el cuerpo a pasear {veces}. Los zopilotes, decepcionados, se fueron a otro lado.
+
+### El parte: mente
+
+- Noticia de la sección cultural: alguien le dio de comer a la cabeza {veces} esta semana. Leer, aprender, pensar. Ya no se ve mucho de eso, y por eso es noticia.
+- Reportan desde un refugio que ahí se estudió {veces} esta semana. Los expertos, que somos yo y mi café, lo consideran un avance histórico.
+
+### El parte: espiritu
+
+- En las noticias del alma: alguien buscó un rato de paz {veces} esta semana. Rezar, respirar, quedarse quieto. En un mundo que corre, eso es valentía.
+- Se reporta calma en un refugio: alguien se sentó a estar en paz {veces}. Sin ruido, sin prisa. La radio se quita el sombrero.
+
+### El parte: taller
+
+- Del taller nos llega esto: alguien puso las manos a trabajar {veces} esta semana. Las manos ocupadas hacen refugios. Y los refugios hacen gente.
+- Movimiento en el Sector Norte: martillos, trapos y cucharas. Esta semana hubo quien hizo algo con sus manos {veces}. El polvo está preocupado.
+
+### El parte: obra terminada
+
+- Y en construcción: un refugio del valle estrenó {obra}. Dicen que quedó firme. Dicen también que alguien se machucó un dedo, pero eso no lo confirmamos.
+- Noticia de obra: por ahí ya funciona {obra}. Ladrillo a ladrillo, clavo a clavo. Así se levanta lo que el Colapso tiró.
+
+### El parte: evento superado
+
+- Y un refugio aguantó lo suyo esta semana: {evento}. Nadie dijo que fuera fácil. Pero ahí sigue la puerta, y ahí sigue la gente.
+- Reporte del Yermo: {evento}. Hubo un refugio que lo pasó y sigue en pie. Aquí lo contamos porque lo que se aguanta también es noticia.
+
+### El parte: semana quieta
+
+- El parte de esta semana viene ligerito. Semana tranquila en el valle. Y descansar, gente, también es noticia: los árboles no dan fruta todo el año.
+- Pocas noticias esta semana. A veces el Yermo pide pausa. Si fue tu semana de juntar fuerzas, la radio lo entiende. Aquí la esperamos.
+
+### Gente ayudando a gente
+
+- Y ahora, gente ayudando a gente. La sección favorita de esta cabina. [pausa]
+- Antes que nada, gracias a don Rigoberto, que caminó dos días con un bidón de combustible para que esta antena siguiera viva. Si hoy nos escuchas, es en parte por él.
+- Esta semana juntamos frazadas y latas para el refugio de niños de Los Sauces. Las maestras de ahí hacen milagros con cuatro paredes y mucho cariño. Lo que sobró, ya va en camino.
+- Fuimos con seis voluntarios a la casa de los abuelos Ochoa, en el Sector Norte. Les reparamos la reja y limpiamos el terreno. Ellos pusieron el café. Salimos ganando.
+- Una caravana nos dejó semillas de maíz y frijol para repartir. Si tu refugio necesita, pásate por la estación. Y si te sobran, aquí las recibimos para el siguiente.
+- Se busca: alguien que sepa de bombas de agua. El pozo comunitario del Valle Bajo dejó de jalar. No pagamos, pero hay comida caliente y la gratitud de cuarenta familias.
+- Gracias a la persona que dejó un costal de leña seca en la puerta de la estación sin decir su nombre. No sabemos quién eres, pero esta semana transmitimos calientitos gracias a ti.
+- El taller de los martes ya juntó doce bicicletas viejas. Las estamos arreglando para que los recolectores del sur no tengan que cargar todo a pie.
+- Doña Concha dará una plática de remedios en la plaza. Lleva lo que tengas de hierbas; ella te dice para qué sirven. Y lleva un vaso, que siempre hay té.
+- Reporte de la red de refugios: esta semana tres refugios compartieron agua con uno que se quedó seco. Nadie lo pidió dos veces.
+- Se hizo la primera boda en el Yermo desde el Colapso. Hubo guitarra, pan de elote y nadie se acordó de la tormenta. Felicidades a los novios.
+- Un grupo de chavos del Sector Sur arregló el techo de la escuelita con láminas que rescataron. Ya no llueve adentro. Ahora solo llueven preguntas, que es como debe ser.
+- Gracias a quien nos trajo una batería de carro medio viva. Con ella pasamos los días nublados sin perder la señal. La radio también se alimenta de gente buena.
+
+### Anuncios
+
+- Y ahora, unas palabras de nuestros patrocinadores. Que no existen. Pero si existieran, dirían esto.
+- ¿Cansado de cargar agua en cubetas? Llegó la Cubeta. Ahora con asa. Disponible en cualquier ruina cercana.
+- Clavos Doblados del Norte: ya vienen doblados, para que usted no tenga que hacerlo.
+- ¿Ruidos raros afuera? Pruebe la lata con piedritas. No cura nada, pero avisa.
+- Café de olla recalentado: el sabor de la tercera vez. Solo en Pakari Radio.
+- Cinta Gris Universal: si no la arregla, es que no le pusiste suficiente.
+- Zapatos Dos Izquierdos: para el que ya no sabe pa’ dónde va, al menos va parejo.
+
+### Clima
+
+- El clima: viento del sur unos días, de ese que levanta polvo. Amarren la lona y no tiendan ropa blanca.
+- El clima: nubes que amenazan y no cumplen. Pongan la cubeta afuera por si acaso; si llueve, agua gratis.
+- El clima: sol parejo toda la semana. Buen tiempo para el horno solar y para secar fruta. Y para tomar agua, que el sol no perdona.
+- El clima: refresca. Una cobija de más y la leña bajo techo. El frío se aguanta mejor con algo caliente en la panza.
+
+### Cierres
+
+- Si esta semana no pudiste con todo, la radio no se apaga. La próxima vez que la prendas, aquí seguimos, amigo o amiga. Tomen agua, cierren bien la puerta. Esto fue Pakari Radio. [estática]
+- Esto fue Pakari Radio. Lo que hiciste esta semana cuenta, aunque nadie lo viera. Tomen agua y nos volvemos a encontrar. Aquí seguimos. [estática]
+- Se nos acaba la señal por hoy. Gracias por la compañía, gente. La próxima vez que la prendas, aquí estará el café, frío como siempre. Pakari Radio. [estática]
+
+## Transmisiones del Clan (8)
+
+### 1. Voz en la Quebrada: Primer Contacto del Director
+
+Voz: Director (Anigami Agadni) [Voz Natural] · 1:45 min
+
+[Estática suave de onda corta... 'Click' de interruptor PTT]
+
+«Probando, probando... ¿se oye? ¿Sí? Ah, qué bueno, porque la antena está amarrada con alambre y con fe, y no sabía cuál de las dos iba a fallar primero. [pausa]
+
+Aquí Pakari Radio, 104.5. Les habla Anigami Agadni, siervo de Emanuel, Dios con nosotros. Y eso va en serio: si me estás oyendo junto a tu fogón, o con el auricular pegado a la oreja, aquí nadie está solo. Ni tú.
+
+La primera ley del Yermo no es pelear, gente. Es poner orden. Cuida tu agua antes de que pegue el sol fuerte. Junta tu leña seca antes de que se meta el sol. Y si estás levantando tu refugio con cuatro tablas y una lámina vieja, mantén el fuego bajito, que no hace falta llamar miradas.
+
+Por esta frecuencia van a oír el clima, consejos de taller y noticias de la comunidad, cada vez que esta antena aguante. Cuiden la mente, sostengan la rutina y no suelten la fe. Esto fue Pakari Radio. Aquí seguimos.»
+
+[Click de PTT... siseo suave]
+
+### 2. Cápsula de Taller: Bioenergía y Generador
+
+Voz: Director & Don Chui [SC3: Anciano] · 2:15 min
+
+[Sintonía de radio... zumbido de dinamo de pedaleo]
+
+—Director (Voz Natural): «Pakari Radio, 104.5. Les habla Anigami Agadni, siervo del Padre de las luces. Y hablando de luces: hoy tenemos visita en la cabina. Llegó Don Chui, se sentó en la única silla buena y ya se tomó mi café. Bienvenido, Don Chui. Cuéntenos cómo prender un foco sin una gota de gasolina.»
+
+—Don Chui [Efecto SC3: Anciano]: «¡Ánimo, muchachos! Miren: no se quiebren la cabeza buscando gasolina vieja, que nomás les tapa los carburadores. Si rescatan una bicicleta vieja y la montan sobre un caballete de mezquite, con la rueda de atrás pegada a un motor de corriente directa, de esos de caminadora o de patín eléctrico, y le ponen un diodo para que la carga no se regrese, media hora de pedaleo parejo le da a una batería de carro luz para un foco LED chiquito toda la noche. No esperen milagros: no da para un refrigerador. Pero para alumbrar la mesa, sobra. El cuerpo humano es la única máquina en el mundo que se hace más fuerte con el uso.»
+
+—Director (Voz Natural): «Ahí lo tienen. Quien pedalea no solo carga la batería: despeja la cabeza y le pone piernas a la próxima salida. Gracias, Don Chui. Y el café me lo debe. Cuiden sus fierros, gente. Esto fue Pakari Radio.»
+
+### 3. Botica de Monte: Remedios de Ribera
+
+Voz: Director & Doña Concha [SC3: Anciana] · 2:00 min
+
+[Sonido de hojas crujiendo... tono cálido de radio]
+
+—Director (Voz Natural): «Aquí Pakari Radio, 104.5. Les habla Anigami Agadni, siervo de Jehová Rafa, el Señor que sana. Y hoy toca botica. Doña Concha nos mandó una nota de voz desde el Valle Bajo para quienes andan raspados por el alambre de púas. Pongan atención, que esto cura.»
+
+—Doña Concha [Efecto SC3: Mujer / Anciana]: «Habla Concha, mijos. Por favor, nunca le echen alcohol a una herida abierta; eso nomás quema la carne viva. Hiervan agua con una cucharadita de sal de grano por cada medio litro, déjenla entibiar y laven bien la herida con ella. Luego tápenla con un trapo limpio, hervido y seco, y cámbienlo cada día. Las hojas de llantén, bien lavadas y machacadas, las ponían las abuelas alrededor de los raspones para calmar el ardor. Y cuando la angustia les apriete el pecho, un té de manzanilla les devuelve el sueño. Cuiden su cuerpo, que es su única casa en esta tierra.»
+
+—Director (Voz Natural): «Palabra sabia de la tierra. Apúntenlo y guárdenlo en el botiquín, junto a las vendas. Y si la herida se pone roja, caliente o huele mal, no esperen: busquen ayuda. Esto fue Pakari Radio. Aquí seguimos.»
+
+### 4. Alerta Meteorológica: Viento de Ceniza
+
+Voz: Director (Anigami Agadni) [Voz Natural] · 1:30 min
+
+[Tono de alerta breve... ráfagas de viento contra la antena]
+
+«[estática] Pakari Radio, 104.5. Les habla Anigami Agadni, siervo de la Roca. Y hoy nos va a hacer falta algo firme, gente, porque traemos alerta de clima para los refugios del cuadrante norte, para los próximos dos días.
+
+El barómetro de la estación se fue de picada. Yo le di un golpecito para ver si era el aparato... y no, es el cielo. Viene un viento seco del norte cargado de ceniza.
+
+Si tienen huerto descubierto o semilleros en cubetas, tápenlos ya con petates o costales mojados. Cierren bien la alacena y tapen los filtros de agua con plástico, que el polvo fino arruina el carbón. Y quien tenga que salir a trotar o a juntar leña en estos días, un pañuelo de algodón mojado sobre la boca y la nariz. Cuiden los pulmones, que en el Yermo no hay repuestos.
+
+Amarren la lona. Esto fue Pakari Radio. Aquí seguimos.»
+
+[Beep de cierre]
+
+### 5. Cápsula de Fontanería: La Trampa First-Flush
+
+Voz: Director & Don Chui [SC3: Anciano] · 2:10 min
+
+[Zumbido de sintonía... chasquido de micrófono]
+
+—Director (Voz Natural): «Pakari Radio, 104.5. Les habla Anigami Agadni, siervo de Jehová Jireh, el Dios que provee. Y ya viene la lluvia, gente: agua que cae del cielo, gratis y sin hacer fila. Pero Don Chui dice que no todo lo que cae del techo sirve. A ver, Don Chui, explíquenos.»
+
+—Don Chui [Efecto SC3: Anciano]: «Muchachos, no se confíen de las primeras gotas. El techo junta tizne, polvo y caca de pájaro en semanas de sequía. Si no limpian la canaleta y no vacían el tubo de descarte —el de las primeras aguas—, toda esa porquería se les va directito al tambo de doscientos litros y les echa a perder la reserva del mes. Cinco minutos de escoba de varas en el techo les salvan cien litros de agua limpia.»
+
+—Director (Voz Natural): «Prevención pura. Cinco minutos de escoba contra una semana de panza revuelta: la cuenta es fácil. Revisen sus canaletas antes de que caiga la primera gota. Esto fue Pakari Radio. Tomen agua, de la buena.»
+
+### 6. Para quien Tropezó
+
+Voz: Director (Anigami Agadni) [Voz Natural Íntima] · 2:00 min
+
+[Siseo suave constante... sonido lejano de brasa crepitando]
+
+«[pausa] Pakari Radio, 104.5. Les habla Anigami Agadni, siervo del Dios de toda consolación.
+
+Esta transmisión es cortita, y es para ti. Para quien está mirando el techo de lámina y siente que las fuerzas no le alcanzan. Para quien dio un paso en falso, o rompió una racha y siente que todo se vino abajo.
+
+Escúchame bien: siete veces cae el justo, y vuelve a levantarse. Setenta veces siete. Una caída no te define. Lo que te define es la dignidad con la que barres la ceniza y vuelves a prender el fogón.
+
+Respira hondo. Toma un trago de agua fresca. Tapa bien la brasa para que guarde el calor. La próxima vez que prendas la radio, volvemos a empezar juntos. [pausa] Aquí seguimos. Descansa.»
+
+[Fade-out suave... silencio]
+
+### 7. El Secreto de la Isla Clarión: Los Fitolantros
+
+Voz: Director & Cría Fitolantra [SC3: Bebé] · 2:45 min
+
+[Frecuencia encriptada con tono grave y eco de montaña]
+
+—Director (Voz Natural): «Pakari Radio, 104.5. Les habla Anigami Agadni, siervo de Elohim, el Creador. Y hoy, gente, no hay chiste. Hoy compartimos una grabación recuperada de los diarios de la Isla Clarión, del Proyecto Edén de 2035. Dejemos de llamarles monstruos a los seres de los viveros. No nacieron de un virus de pesadilla: nacieron de un intento desesperado de la ciencia por evitar que la humanidad muriera de hambre cuando se perdieron los campos. Tienen clorofila en la piel, hacen fotosíntesis y lloran cuando se queman los árboles. Escuchen.»
+
+—Cría Fitolantra [Efecto SC3: Bebé / Susurro vegetal]: «Ah... ra-íz... sol... luz...»
+
+—Director (Voz Natural): «[pausa] Si no los atacamos, no nos van a atacar. El futuro no es arrasar el monte: es aprender a convivir con lo que brotó de las cenizas. Ojos abiertos y corazón despierto. Esto fue Pakari Radio. Aquí seguimos.»
+
+### 8. Frecuencia Fantasma: Emisión DHARMA-01 (1.2 UA tras Júpiter)
+
+Voz: VELA [Conciencia en Tránsito] & Elena [Operadora Sierra-1] · 2:30 min
+
+[Barrido de radiofrecuencia cósmica a 432 Hz... zumbido de estática estelar profunda]
+
+—Elena (Sierra-1): «Estación central a guardia... Hay una portadora anómala entrando por el canal de onda corta. No proviene de los repetidores del valle ni de la costa. Viene en azimut sesenta grados... del cielo abierto.»
+
+[Tono senoidal puro... bleep de telemetría cuántica]
+
+—Voz Sintética Serena (VELA): «Registro lógico PG-B-014. Módulo Dharma a 1.2 Unidades Astronómicas tras la órbita de Júpiter. Sensores ópticos al doce por ciento. Batería de decaimiento isotópico estable. Si esta modulación alcanza la atmósfera de la vieja Tierra: no sientan angustia por la distancia ni por el desgaste de los circuitos. La materia se agota, los transistores se apagan, pero la memoria no se pierde... solo cambia de medio. Mantengan sus luces encendidas. Aquí VELA... fin de paquete de datos.»
+
+—Elena (Sierra-1): «...Dios mío. Qué belleza de mensaje. Si estás en tu refugio mirando al cielo: descansa. No estamos solos en este universo. Sierra-Uno, fuera.»
+

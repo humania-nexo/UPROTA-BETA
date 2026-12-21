@@ -4,9 +4,10 @@
  * y transcripción completa legible para lectura sin audio o en silencio.
  */
 
-import { estadoApp } from '../core/estado.js';
+import { estadoApp, RELIQUIAS_ACTIVAS } from '../core/estado.js';
 import { ComunicacionEngine } from '../mundo/comunicacion.js';
-import { TRANSMISIONES_RADIO } from '../data/radio_transmisiones.js';
+import { TRANSMISIONES_RADIO, transmisionDisponible } from '../data/radio_transmisiones.js';
+import { conoceA } from '../core/conocidos.js';
 import { vocativo, escaparHtml } from '../core/nombre.js';
 
 export class VistaComunicacion {
@@ -51,7 +52,8 @@ export class VistaComunicacion {
 
   render(estado) {
     const faseInfo = ComunicacionEngine.getInfoFase(estado.comunicacion.fase);
-    const transmisionActual = TRANSMISIONES_RADIO.find(t => t.id === this.transmisionSeleccionadaId) || TRANSMISIONES_RADIO[0];
+    const transmisiones = TRANSMISIONES_RADIO.filter(t => transmisionDisponible(t, estado, { conoceA, reliquiasActivas: RELIQUIAS_ACTIVAS }));
+    const transmisionActual = transmisiones.find(t => t.id === this.transmisionSeleccionadaId) || transmisiones[0];
 
     this.contenedor.innerHTML = `
       <div class="card-yermo">
@@ -114,7 +116,7 @@ export class VistaComunicacion {
             Emisiones en Memoria:
           </div>
           <div style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px;">
-            ${TRANSMISIONES_RADIO.map(t => `
+            ${transmisiones.map(t => `
               <button 
                 class="btn-radio-tab ${t.id === transmisionActual.id ? 'active' : ''}" 
                 data-id="${t.id}"

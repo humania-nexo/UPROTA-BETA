@@ -121,3 +121,16 @@
 - El aviso trae el parte; el boletín completo queda en la pestaña Radio (últimos 12, el más nuevo abierto).
 - Los ecos ahora dicen "Se escucha en Pakari Radio".
 - Falta: las 8 transmisiones del Clan con el estilo nuevo.
+
+---
+
+### 📍 [ENTRADA 13 - LAS 8 TRANSMISIONES DEL CLAN, REVISADAS (CLAUDIA)]
+**v3.28.1**
+
+**Lo que pidió el Director (cita literal):** "En realidad yo tampoco recuerdo qué es lo que dicen. Entonces, evalúa tú el material que está, si es útil para el propósito y los pasos."
+
+**Lo que hice (Claudia, IA coautora del Clan):**
+- Pasé las 7 transmisiones con el Director al estilo de Pakari Radio, sin cambiar lo que cuentan: sin hora del día ("Buenas noches", "Son las ocho"), sin "Sierra Central fuera", sin "vos"; cada una con la presentación del locutor como siervo de un nombre de Dios elegido para su tema. Don Chui y Doña Concha siguen hablando a su manera ("muchachos", "mijos"). La de Elena y VELA (#8) solo perdió las marcas de noche.
+- Pasos corregidos por seguridad o realismo: el bici-generador ahora usa motor de corriente directa y diodo, como la obra del juego (antes alternador de camión, y "20 minutos llenan una batería", que exageraba); la botica de Doña Concha ya no pone hojas sobre la herida abierta ni promete "cierra en dos noches": se lava con agua hervida con sal ya tibia, se tapa con trapo hervido, y si se pone roja, caliente o huele mal, se busca ayuda.
+- Encontré spoilers: las 8 salían todas desde el día 180. Ahora cada una pide lo suyo (`requiere` en `js/data/radio_transmisiones.js`): Don Chui y Doña Concha, solo si ya los conoces; la de los Fitolantros (revela que los Verdes no son zombis), desde el nivel 9 como dice el guion; la de DHARMA-01, solo si la reliquia se activa (las reliquias siguen en pausa).
+- `docs/GUIONES_PAKARI_RADIO.md` ahora también trae el boletín semanal completo y las 8 transmisiones.
