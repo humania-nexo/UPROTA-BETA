@@ -153,17 +153,13 @@ export class CronologiaEngine {
     if (dia >= 150 && !estado.npcsConocidos?.includes('lutier_anciano')) {
       if (!estado.npcsConocidos) estado.npcsConocidos = [];
       estado.npcsConocidos.push('lutier_anciano');
-      // Guion del año 1 (aprobado por el Director): al irse, el Lutier deja el Tao Te Ching
-      const traeTao = !estado.objetosSabiduriaInventario.includes('obj_tao_te_ching');
-      if (traeTao) estado.objetosSabiduriaInventario.push('obj_tao_te_ching');
+      // El Tao Te Ching llega al resolver su dilema (js/mundo/dilema_lutier.js)
       eventosActivados.push({
         id: 'evento_lutier_visita',
         titulo: 'La Melodía Perdida: El Lutier',
         npc: 'El Lutier Anciano',
         icono: 'assets/sprites/npcs/npc_lutier_anciano_idle.png',
-        desc: 'El Lutier busca madera curada para devolver la música al Yermo.' + (traeTao
-          ? ' Antes de irse saca de su morral un librito gastado: «Lo más blando del mundo vence a lo más duro. El agua no pelea, y aun así gasta la piedra». Es el Tao Te Ching. 📖 El libro ya está en tu inventario de sabiduría.'
-          : '')
+        desc: 'Esta noche alguien anda en tu patio, junto a la madera. Tendrás que decidir qué hacer.'
       });
     }
 

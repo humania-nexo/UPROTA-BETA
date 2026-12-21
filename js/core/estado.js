@@ -14,6 +14,8 @@ import { RELIQUIAS_BODEGA } from '../data/reliquias_bodega.js';
 import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
 import { FuncionesTablonEngine } from '../mundo/funciones_tablon.js';
 import { LazosEngine } from '../mundo/lazos.js';
+import { DilemaLutierEngine } from '../mundo/dilema_lutier.js';
+import { EcosRadioEngine } from '../mundo/ecos_radio.js';
 import { ProyectosEngine } from '../mundo/proyectos_engine.js';
 import { SustentoEngine } from '../mundo/sustento.js';
 import { partidaSinRespaldos, aplanarRespaldos } from './respaldos.js';
@@ -241,6 +243,12 @@ export class EstadoApp {
       const eventos = CronologiaEngine.evaluarProgreso(this.datos) || [];
       if (eventos.length > 0) {
         this.datos.eventosPendientes = [...(this.datos.eventosPendientes || []), ...eventos];
+      }
+
+      // El Lutier (regreso con la orquesta) y los Ecos de Radio de lo que decidiste
+      const ecos = [...DilemaLutierEngine.procesar(this.datos), ...EcosRadioEngine.procesar(this.datos)];
+      if (ecos.length > 0) {
+        this.datos.eventosPendientes = [...(this.datos.eventosPendientes || []), ...ecos];
       }
 
       // Eventos semanales del refugio (aviso un día antes, se resuelven al siguiente)

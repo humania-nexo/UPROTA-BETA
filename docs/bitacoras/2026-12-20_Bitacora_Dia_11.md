@@ -66,3 +66,10 @@
 - Cada entrega pide haber conocido antes al personaje, y si ese día no se abre la app, espera a la próxima visita. Con las que ya existían (Biblia día 60, Epicteto y Séneca por evento, Tao día 150, Sun Tzu día 290) llegan los 10. Lo comprobé simulando del día 1 al 366.
 - Idea del Director anotada para el balance de excedentes: cuando sobre comida, que lleguen personas necesitadas y el jugador decida si dona. Con el huerto, enseñar a conservar (secar al sol, vinagre). Si no dona ni aprendió a conservar, que parte de la comida se eche a perder, para que pese.
 - Versión 3.20.0.
+
+### 📍 [10. ECOS DE RADIO Y EL DILEMA DEL LUTIER (CLAUDIA)]
+- Idea del Director: «hay eventos que pasan durante el juego y después en la radio se nombra… ni siquiera que se note que fue el jugador». Y luego: «Opción A del evento tal, opción B del evento tal… dentro de tantos días sale este eco… solo va a escuchar según la decisión que tomó».
+- Hecho un sistema general de ecos (`js/mundo/ecos_radio.js`) con sus partituras en una sola lista (`js/data/ecos_catalogo.js`, resumida en `docs/ECOS_DE_RADIO.md`): por evento y opción, a cuántos días suena, qué dice y un lugar para la grabación futura del Director. Si el eco madura antes de que exista la radio (día 180), espera.
+- La pantalla del dilema del Lutier (`js/modulos/modal_lutier.js`, lógica en `js/mundo/dilema_lutier.js`) ya existe: aparece la noche del día 150 con sus tres opciones (patrulla, trabajo, perdón con donación), cada una con su resultado, su eco y el Tao Te Ching. Si se le perdona, a los 55 días vuelve con cinco músicos (El Lago de los Cisnes) y se queda a vivir: +1 de ánimo cada 3 días.
+- En la Radio, nueva sección «Ecos del Yermo» con lo que ya se escuchó. Corregido "Ten paciencia, Prota": ahora usa el nombre si la persona lo dio.
+- Versión 3.21.0.
