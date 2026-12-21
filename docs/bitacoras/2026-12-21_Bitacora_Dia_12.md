@@ -162,3 +162,14 @@
 - Cada cosa va a una causa de vecinos de la radio: la comida al comedor de Los Sauces, el agua al Valle Bajo, las tablas a la escuelita, los clavos a los abuelos Ochoa. Donar da +1 de ánimo, y días después la radio cuenta en qué se usó, sin decir quién donó.
 - La radio promueve: cada boletín trae la "Colecta de la semana" y Don Chui dice que salió en Pakari Radio (solo si ya hay radio).
 - Vendedor del Enclave (nivel 7, cada 14 días): un comerciante de la Caravana de la Sal compra solo una parte de la comida que sobra (hasta 6 raciones) y paga con una pieza o herramienta que te falta para tus obras. Si aun así sobra, se lo dice.
+
+---
+
+### 📍 [ENTRADA 16 - YA NO SOBRAN TABLAS NI CLAVOS (CLAUDIA)]
+**v3.30.1**
+
+**Por qué:** en la simulación del año, quien juega constante terminaba con unas 300 tablas y 360 clavos, mientras que todas las obras juntas piden 53 tablas y 106 clavos. La causa: cada salida a las ruinas cargaba de 1 a 3 de cada uno, aunque no hicieran falta. El Director ya lo había dicho el 20 dic: "no voy a recoger cada tabla que vea... Las tablas las voy a empezar a buscar cuando de verdad sienta que vaya a hacer algo con tablas".
+
+**Lo que hice (Claudia, IA coautora del Clan):**
+- `ProyectosEngine.materialesQueFaltan`: se buscan tablas o clavos solo si lo que tienes no cubre lo que piden tus obras activas más un colchón (6 tablas, 10 clavos). Si no, en la ruina "dejaste las tablas donde estaban" y a lo mucho te traes una que venía a la mano (12%).
+- Simulación del año (constante, semilla 42): mismos días de subida de nivel (11, 26, 60, 100, 150, 190, 225, 255, 290, 340) y las mismas obras; las tablas quedan entre 7 y 14 y los clavos en unos 50 al final. Con el estilo de caídas el avance es idéntico al de antes y terminan en 18 tablas y 20 clavos (antes 126 y 137).

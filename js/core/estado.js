@@ -223,7 +223,7 @@ export class EstadoApp {
         // La fuerza del Cuerpo (sendas) suma kilos; el hacha permite traer troncos
         const informe = MisionesEngine.resolverMision(
           this.datos.misionDespachadaHoy,
-          DonesEngine.opcionesMision(this.datos),
+          { ...DonesEngine.opcionesMision(this.datos), ...ProyectosEngine.materialesQueFaltan(this.datos) },
           pilares.esDorado
         );
         // Modo historia: con un proyecto en mente, el Prota busca piezas y herramientas
