@@ -28,9 +28,30 @@ export const RELIQUIAS_ACTIVAS = false;
 
 export class EstadoApp {
   static CLAVE_ESTADO = 'uprota_estado_v1';
+  static CLAVE_RENACER = 'uprota_renacer_en';
+
+  /** ¿Hubo un Tabula Rasa después de abrir esta pestaña? Si sí, no guardar y recargar. */
+  renacioEnOtraPestana() {
+    let marca = 0;
+    try { marca = Number(localStorage.getItem(EstadoApp.CLAVE_RENACER) || 0); } catch (e) {}
+    if (marca > this.cargadoEn && !this.reiniciando) {
+      this.reiniciando = true;
+      window.location.reload();
+    }
+    return marca > this.cargadoEn;
+  }
 
   constructor() {
     this.suscriptores = [];
+    // Tabula Rasa con varias pestañas abiertas (Director, dic 2026): otra pestaña viva
+    // volvía a guardar la partida vieja encima de la nueva. Cada pestaña recuerda cuándo
+    // se abrió; si después hubo un renacer, deja de guardar y se recarga.
+    this.cargadoEn = Date.now();
+    if (typeof window !== 'undefined') {
+      window.addEventListener('storage', (e) => {
+        if (e.key === EstadoApp.CLAVE_RENACER && e.newValue) this.renacioEnOtraPestana();
+      });
+    }
     this.datos = this.generarEstadoInicial();
     ProyectosEngine.normalizarEstado(this.datos);
     EventosSemanalesEngine.normalizar(this.datos);
@@ -238,7 +259,8 @@ export class EstadoApp {
   }
 
   async guardar() {
-    if (this.reiniciando) return; // Tabula Rasa en curso: no volver a escribir la partida vieja
+    // Tabula Rasa en curso (aquí o en otra pestaña): no volver a escribir la partida vieja
+    if (this.reiniciando || this.renacioEnOtraPestana()) return;
     await MotorDB.guardar('estado_app', EstadoApp.CLAVE_ESTADO, this.datos);
     this.notificar();
   }
@@ -518,6 +540,7 @@ export class EstadoApp {
 
   async reiniciarProgresoCompleto() {
     this.reiniciando = true;
+    try { localStorage.setItem(EstadoApp.CLAVE_RENACER, String(Date.now())); } catch (e) {}
     // Con tiempo límite: si el navegador no responde, igual se recarga.
     const conLimite = (promesa, ms) => Promise.race([promesa, new Promise(r => setTimeout(r, ms))]);
     try {
@@ -535,6 +558,8 @@ export class EstadoApp {
     try {
       localStorage.clear();
       sessionStorage.clear();
+      // Aviso para las otras pestañas abiertas: que no guarden la partida vieja
+      localStorage.setItem(EstadoApp.CLAVE_RENACER, String(Date.now()));
     } catch (e) {}
     window.location.reload();
   }

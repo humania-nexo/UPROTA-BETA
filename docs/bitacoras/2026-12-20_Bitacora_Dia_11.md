@@ -36,3 +36,10 @@
 - **Sin fallas falsas:** un día sin hacer una senda que no tocaba ya no cuenta como falla ni rompe la racha. En el repaso de la mañana solo sale si tocaba ayer (días fijos) o si aún no llega a su meta de la semana, con la nota «solo si la hiciste».
 - Código: `js/core/sendas_engine.js` (metaSemanal, tocaEnFecha, hechasEnSemana, textoFrecuencia), `js/modulos/vista_tablon.js`, `js/modulos/modal_sabiduria.js`.
 - Versión 3.19.0.
+
+### 📍 [ENTRADA 6 - TABULA RASA CON VARIAS PESTAÑAS Y VERSIONES QUE NO SE MEZCLAN (CLAUDIA)]
+- El Director volvió a renacer: «tomó la orden, pero se quedó guindado», con tres pestañas del menú y la ventana vacía. Antes, el trote no se marcaba porque el celular aún tenía la versión anterior en caché.
+- Lo reproduje: con dos pestañas de UPROTA abiertas, la que no se reinició volvía a guardar la partida vieja encima de la nueva. Por eso reaparecían el día y las pestañas de antes, a medio borrar.
+- Arreglo (`js/core/estado.js`): Tabula Rasa deja una marca con la hora. Cualquier otra pestaña abierta antes de esa hora deja de guardar y se recarga, en cuanto se entera o cuando intenta guardar. Probado con dos pestañas: la partida queda en el día 1 y sale la bienvenida.
+- Arreglo (`js/app.js`): cuando llega una versión nueva, la app se recarga una sola vez. Así no se mezclan archivos viejos y nuevos de la caché.
+- Versión 3.19.1.

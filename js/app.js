@@ -394,6 +394,15 @@ class App {
 
   registrarServiceWorker() {
     if ('serviceWorker' in navigator) {
+      // Cuando llega una versión nueva, recargar una vez para no mezclar archivos viejos
+      // y nuevos (el Director vio cambios que no aparecían por la caché, dic 2026).
+      const habiaControlador = !!navigator.serviceWorker.controller;
+      let recargado = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!habiaControlador || recargado) return;
+        recargado = true;
+        window.location.reload();
+      });
       navigator.serviceWorker.register('./sw.js')
         .then((reg) => {
           console.log('Service Worker de UPROTA registrado con éxito.');
