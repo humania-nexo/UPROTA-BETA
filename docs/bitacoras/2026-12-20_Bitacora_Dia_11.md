@@ -103,3 +103,7 @@
 - El bebedero es el corazón del asedio: si no se deja agua afuera, vuelven a forzar el muro y el evento regresa cada semana. Si se deja, beben, cantan una canción de cuna y no vuelven a forzar; la decisión se guarda en `datos.verdes.bebedero` para los finales.
 - Nuevos ecos por opción en el catálogo y en `docs/ECOS_DE_RADIO.md`. Simulé el año: los eventos y defensas llegan en su nivel. Las ilustraciones de estos eventos van al final, como se acordó.
 - Versión 3.25.0.
+
+### 📍 [CIERRE DE LA JORNADA 11 (CLAUDIA)]
+- Jornada de prueba real: el Director empezó su partida nueva y fue reportando detalles uno por uno (v3.18.1 a v3.20.0). Después, el modo historia avanzó hasta cubrir el año: ecos de radio con partituras por opción, el dilema del Lutier, excedentes y visitas necesitadas, obras de los niveles 6 a 10 y defensas sin armas con el asedio y el bebedero (v3.21.0 a v3.25.0).
+- Pendientes para la siguiente jornada: radio semanal desde el día 185, la despedida del día 365, ilustraciones de los eventos de los niveles 5 a 10, el balance de tablas y clavos que sobran, y lo que el Director encuentre en su partida.
