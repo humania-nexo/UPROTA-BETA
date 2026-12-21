@@ -3,8 +3,9 @@
 adornos en la portada»). Dibujadas por Claudia (IA del equipo de SAPIENSIA Clan)
 con la paleta de Pix.
 
-Cada portada: piel de color propio, lomo con nervios, doble filete dorado, esquineras,
-un emblema al centro y una placa vacía abajo. El título NO va en los píxeles: el juego
+Cada portada: piel de color propio, doble filete dorado, esquineras, un emblema al centro
+y una placa vacía abajo. El libro se ve ligeramente girado (petición del Director): la
+portada, el lomo con sus nervios a la izquierda y el canto de las hojas arriba. El título NO va en los píxeles: el juego
 lo escribe en letra real sobre la placa (css .portada-libro), para que siempre se lea.
 
 Uso, desde la raíz del repo:  python3 tools/graficos/portadas_libros.py
@@ -97,7 +98,47 @@ class Portada:
         for x in (43,): self.p(x, y0 - 2, ORO2); self.p(x - 1, y0 - 1, ORO); self.p(x + 1, y0 - 1, ORO)
 
     def guardar(self, nombre):
-        os.makedirs(OUT, exist_ok=True); self.im.save(OUT + nombre + '.png')
+        os.makedirs(OUT, exist_ok=True); en_tres_cuartos(self).save(OUT + nombre + '.png')
+
+
+DX, DY = 12, 7          # cuánto se ve del lomo (ancho) y del canto de arriba (alto)
+FX0, FX1, FY1 = 11, 75, 107   # recorte de la tapa dibujada de frente
+
+
+def en_tres_cuartos(P):
+    """Gira el libro: la tapa de frente, el lomo como un paralelogramo a la izquierda
+    y el canto de las hojas arriba (proyección oblicua, sin deformar los píxeles)."""
+    tapa = P.im.crop((FX0, 0, FX1 + 1, FY1 + 1))
+    fw, fh = tapa.size
+    out = Image.new('RGBA', (fw + DX, fh + DY), (0, 0, 0, 0)); px = out.load()
+    lomo, lomo2, lomo_luz = P.oscuro, mezcla(P.oscuro, (0, 0, 0), 0.35), mezcla(P.piel, (255, 240, 200), 0.1)
+    hoja, hoja2 = (241, 229, 200), (205, 190, 160)
+    # canto de arriba: hojas entre la tapa trasera y la delantera
+    for y in range(DY):
+        x0 = round(y * DX / DY)
+        for x in range(x0, x0 + fw):
+            c = hoja if y % 2 else hoja2
+            if y == 0: c = lomo                          # borde de la tapa trasera
+            if x - x0 > fw - 3: c = P.piel if y else lomo   # la tapa sobresale un poco
+            px[x, y] = c + (255,)
+    # lomo: un paralelogramo de la arista trasera a la delantera
+    for x in range(DX):
+        t = x / DX
+        y0 = round(t * DY)
+        for y in range(y0, y0 + fh):
+            yy = y - y0
+            c = lomo if x > 1 else lomo2
+            if x == DX - 1: c = lomo2                    # el pliegue con la tapa
+            if any(b <= yy <= b + 2 for b in (12, 34, 72, 94)):
+                c = lomo_luz if yy in (12, 34, 72, 94) else P.piel   # nervios
+            elif 18 <= yy <= 90 and x == DX // 2 and yy % 4 == 0:
+                c = ORO
+            px[x, y] = c + (255,)
+    out.alpha_composite(tapa, (DX, DY))
+    # luz suave sobre la tapa del lado del lomo
+    for y in range(DY, DY + fh):
+        r, g, b, a = px[DX, y]; px[DX, y] = (min(255, r + 25), min(255, g + 20), min(255, b + 15), a)
+    return out
 
 
 CX, CY = 43, 38   # centro del emblema
