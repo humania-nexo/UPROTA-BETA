@@ -211,6 +211,10 @@ export class VistaRefugio {
 
   /** Qué le falta al refugio para crecer: recursos, proyecto y día mínimo. */
   renderRequisitosNivel(estado, ev) {
+    // Antes de que se abran las Misiones (día 3) no hay obras ni Mesa de trabajo
+    // a la vista: solo se muestra la descripción del refugio, sin instrucciones
+    // que lleven a algo que todavía no existe (pedido del Director, 21 dic).
+    if (!ModulosEngine.disponible(estado, 'misiones')) return '';
     const sig = NIVELES_REFUGIO[estado.nivelRefugio + 1];
     if (!sig) return `<div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Tu refugio llegó a la cima.</div>`;
     const lineas = [];
