@@ -49,3 +49,9 @@
 - Causa: la guía tenía 5 pasos fijos, entre ellos la Torta y las Cadenas, que al empezar aún no están en el Tablón. Los saltaba sin ajustar el conteo, y podía arrancar mientras otra ventana seguía abierta encima.
 - Arreglo (`js/modulos/modal_sabiduria.js`, TourGuiado): espera a que no haya ninguna ventana abierta y arma la lista solo con lo que existe en pantalla. Al empezar ahora dice 1 / 3, 2 / 3, 3 / 3 (Sendas, Almacén, Un paso a la vez).
 - Versión 3.19.2.
+
+### 📍 [ENTRADA 8 - SUGERIR INSTALARLA EN LA PANTALLA DE INICIO (IDEA DEL DIRECTOR)]
+- El Director: para no tener la app abierta en varias pestañas, él la instaló y la abre desde el ícono. Propuso que la guía lo sugiera.
+- La guía suma un último paso, solo si la app no está instalada: «Tenla en tu pantalla de inicio», que apunta a Ayuda → Instalar (pestaña que ya existía) y pide abrirla solo desde el ícono.
+- Al arrancar, la app pide al navegador guardar los datos de forma persistente (`navigator.storage.persist`), para que no los borre si falta espacio.
+- Versión 3.19.3.

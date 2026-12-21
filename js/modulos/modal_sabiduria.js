@@ -221,6 +221,15 @@ export class TourGuiado {
       titulo: 'Un Paso a la Vez',
       icono: 'assets/sprites/ui/tab_refugio.png',
       texto: () => ModulosEngine.textoGuiaNavegacion(estadoApp.datos)
+    },
+    {
+      // Sugerir instalarla (idea del Director, dic 2026): desde el ícono no hay pestañas
+      // repetidas que se pisen la partida, y el navegador cuida mejor los datos.
+      selector: '#btn-centro-ayuda',
+      condicion: () => !TourGuiado.estaInstalada(),
+      titulo: 'Tenla en tu pantalla de inicio',
+      icono: 'assets/sprites/ui/ico_info.png',
+      texto: 'Instala UPROTA como una app: en Ayuda → Instalar. Se abre a pantalla completa, funciona sin internet y tu partida queda mejor protegida. Desde entonces ábrela solo con su ícono, no en pestañas del navegador.'
     }
   ];
 
@@ -249,7 +258,7 @@ export class TourGuiado {
         setTimeout(arrancar, 300);
         return;
       }
-      this.pasos = TourGuiado.todosLosPasos.filter(p => document.querySelector(p.selector));
+      this.pasos = TourGuiado.todosLosPasos.filter(p => (!p.condicion || p.condicion()) && document.querySelector(p.selector));
       this.pasoActual = 0;
       this.crearOverlay();
       this.mostrarPaso(this.pasoActual);
@@ -355,6 +364,11 @@ export class TourGuiado {
         this.mostrarPaso(this.pasoActual);
       });
     }, 60);
+  }
+
+  /** ¿Se abrió desde el ícono instalado y no desde una pestaña del navegador? */
+  static estaInstalada() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
 
   static async finalizar() {
