@@ -7,7 +7,8 @@
  *
  * Reglas:
  * - La despensa guarda bien hasta LIMITE_BASE raciones. Cada saber de conservación la
- *   agranda: la alacena colgante (lejos de los ratones) y el horno solar (secar al sol).
+ *   agranda: la alacena colgante (lejos de los ratones), el horno solar (secar al sol) y
+ *   el deshidratador del invernadero (nivel 8).
  * - Cada 7 días, si hay más comida de la que se puede guardar, se pierde la mitad de lo
  *   que sobra. Nunca toca lo que sí cabe: no deja a nadie sin comer. Para no repetir el
  *   mismo aviso cada semana, se cuenta como mucho cada DIAS_ENTRE_AVISOS (suma lo perdido).
@@ -23,6 +24,7 @@ import { EcosRadioEngine } from './ecos_radio.js';
 export const LIMITE_BASE = 20;
 export const EXTRA_ALACENA = 12;
 export const EXTRA_HORNO = 12;
+export const EXTRA_DESHIDRATADOR = 12;
 export const UMBRAL_VISITA = 14;
 export const NIVEL_VISITAS = 3;
 export const DIAS_ENTRE_VISITAS = 14;
@@ -50,7 +52,8 @@ export class ExcedentesEngine {
   static limite(datos) {
     return LIMITE_BASE
       + (hecho(datos, 'proy_alacena_letrina') ? EXTRA_ALACENA : 0)
-      + (hecho(datos, 'proy_horno_solar') ? EXTRA_HORNO : 0);
+      + (hecho(datos, 'proy_horno_solar') ? EXTRA_HORNO : 0)
+      + (hecho(datos, 'proy_invernadero') ? EXTRA_DESHIDRATADOR : 0);
   }
 
   /** Al cambiar de día: revisa lo que se echa a perder y si llega alguien. Devuelve avisos. */

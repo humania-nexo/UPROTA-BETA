@@ -104,7 +104,7 @@ export const NIVELES_REFUGIO = [
     diaMinimo: 190, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Taller de Restauración",
     icono: "🛠️",
-    descripcion: "Electrólisis y forja rústica. La bicicleta incorpora parrilla delantera y alforjas dobles de lona impermeable.",
+    descripcion: "Banco de taller con tornillo de banco y baño de electrólisis: lo que estaba oxidado vuelve a servir.",
     bolsaTipo: "Bicicleta con Parrilla y Alforjas Dobles de Lona",
     capacidadBolsaKg: 42.0,
     espaciosBolsa: 20,
@@ -119,7 +119,7 @@ export const NIVELES_REFUGIO = [
     diaMinimo: 225, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Enclave Comercial",
     icono: "🐪",
-    descripcion: "Parada de la Caravana de la Sal. La bicicleta se blinda con alforjas de cuero y neumáticos antipinchazos reforzados.",
+    descripcion: "Un molino de tambo gira en la loma y carga la batería con el viento. La Caravana de la Sal hace parada.",
     bolsaTipo: "Bicicleta con Alforjas de Cuero de Yermo",
     capacidadBolsaKg: 48.0,
     espaciosBolsa: 22,
@@ -134,7 +134,7 @@ export const NIVELES_REFUGIO = [
     diaMinimo: 255, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Complejo Autosustentable",
     icono: "🌱",
-    descripcion: "Invernadero y forja avanzada. Se construye el primer Carrito Trailer Remolque de 2 ruedas acoplado al eje trasero.",
+    descripcion: "Invernadero de plástico con riego por goteo y deshidratador solar: comida fresca todo el año.",
     bolsaTipo: "Bicicleta de Carga con Remolque Ligero de Dos Ruedas",
     capacidadBolsaKg: 58.0,
     espaciosBolsa: 25,
@@ -149,7 +149,7 @@ export const NIVELES_REFUGIO = [
     diaMinimo: 290, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "Santuario Comunitario",
     icono: "🏰",
-    descripcion: "Cisterna y biofiltro. El remolque trailer evoluciona con suspensión rústica para cargar vigas enteras y bidones de agua.",
+    descripcion: "Cisterna enterrada y biofiltro de tule: el agua se guarda cuando llueve y se usa dos veces.",
     bolsaTipo: "Bicicleta Taller con Trailer de Carga Pesada",
     capacidadBolsaKg: 70.0,
     espaciosBolsa: 28,
@@ -164,7 +164,7 @@ export const NIVELES_REFUGIO = [
     diaMinimo: 340, // Día de supervivencia desde el que se puede llegar a este nivel
     nombre: "La Ciudadela Libre",
     icono: "👑",
-    descripcion: "Cúspide de la reconstrucción. Carrito Trailer Blindado de Alta Capacidad. El convoy ciclista definitivo del Yermo.",
+    descripcion: "Una antena alta une tu refugio con los demás. Ya no solo sobrevives: eres refugio para otros.",
     bolsaTipo: "Bicicleta Ciudadela con Trailer Blindado de Máxima Carga",
     capacidadBolsaKg: 85.0,
     espaciosBolsa: 32,

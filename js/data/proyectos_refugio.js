@@ -43,6 +43,9 @@ export const HERRAMIENTAS = {
   her_destornillador: { img: 'assets/sprites/emojis/objetos/emoji_destornillador.png', nombre: 'Destornillador de pala', icono: '🪛', lugares: ['casas'], desc: 'Gastado en la punta, pero aún saca tornillos y hace palanca.' },
   her_hacha: { img: 'assets/sprites/emojis/habitos/emoji_hacha.png', nombre: 'Hacha de mango corto', icono: '🪓', lugares: ['casas'], desc: 'Con ella el bosque ya no da solo ramas: da troncos.' },
   her_serrucho: { img: 'assets/sprites/emojis/habitos/emoji_serrucho.png', nombre: 'Serrucho', icono: '🪚', lugares: ['quebrada', 'casas'], desc: 'Tenía los dientes trabados; con la lima volvió a cortar madera.' },
+  her_segueta: { img: 'assets/sprites/emojis/objetos/emoji_segueta.png', nombre: 'Segueta', icono: '🪚', lugares: ['casas'], desc: 'Arco con hoja fina de dientes chicos: corta metal, tubo y plástico.' },
+  her_pala: { img: 'assets/sprites/emojis/objetos/emoji_pala_construccion.png', nombre: 'Pala de punta', icono: '⛏️', lugares: ['casas', 'despensas'], desc: 'Para zanjas, hoyos y mover tierra. Con mango nuevo de rama de mezquite.' },
+  her_cautin: { img: 'assets/sprites/emojis/objetos/emoji_soldadora.png', nombre: 'Cautín y estaño', icono: '🔥', lugares: ['casas'], desc: 'Un cautín de 12 V que se calienta con la batería. Une cables para que no se suelten.' },
   her_llave_inglesa: { img: 'assets/sprites/emojis/objetos/emoji_llave_inglesa.png', nombre: 'Llave inglesa', icono: '🔧', lugares: ['casas'], desc: 'Ajusta tuercas de cualquier tamaño: ejes, soportes y bornes de batería.' }
 };
 
@@ -75,7 +78,36 @@ export const PIEZAS = {
   pie_cable_cobre: { img: 'assets/sprites/emojis/objetos/emoji_cable_empalme.png', nombre: 'Cable de cobre grueso', lugares: ['casas'], desc: 'Del cobre que sobra de bobinas y aparatos (como el del chatarrero). Para unir motor, diodo y batería.' },
   pie_diodo: { img: 'assets/sprites/emojis/objetos/emoji_diodo.png', nombre: 'Diodo rectificador', lugares: ['casas'], desc: 'Una pieza chica de un cargador o un radio viejo. Deja pasar la corriente en un solo sentido.' },
   pie_bateria_auto: { img: 'assets/sprites/emojis/objetos/emoji_bateria_auto.png', nombre: 'Batería de auto de 12 V', lugares: ['casas'], desc: 'De un coche abandonado. Aunque esté baja, si no está rota se puede volver a cargar.' },
-  pie_foco_led: { img: 'assets/sprites/emojis/objetos/emoji_foco_led.png', nombre: 'Foco LED de 12 V', lugares: ['casas'], desc: 'De una camioneta o una lámpara de campamento. Gasta muy poco.' }
+  pie_foco_led: { img: 'assets/sprites/emojis/objetos/emoji_foco_led.png', nombre: 'Foco LED de 12 V', lugares: ['casas'], desc: 'De una camioneta o una lámpara de campamento. Gasta muy poco.' },
+  // Banco de taller y electrólisis (nivel 6)
+  pie_cargador_bateria: { img: 'assets/sprites/emojis/objetos/emoji_cargador.png', nombre: 'Cargador de batería de 12 V', lugares: ['casas'], desc: 'De un taller mecánico o una cochera. Da la corriente para la electrólisis.' },
+  pie_sosa_lavar: { img: 'assets/sprites/emojis/objetos/emoji_sosa.png', nombre: 'Sosa de lavar (carbonato de sodio)', lugares: ['casas', 'despensas'], desc: 'Polvo blanco para lavar ropa. Disuelto en agua conduce la corriente.' },
+  pie_chatarra_hierro: { img: 'assets/sprites/emojis/objetos/emoji_varilla.png', nombre: 'Chatarra de hierro (varillas viejas)', lugares: ['casas'], desc: 'Hierro común que se sacrifica: el óxido se va hacia él.' },
+  pie_tornillo_banco: { img: 'assets/sprites/emojis/objetos/emoji_tornillo_banco.png', nombre: 'Tornillo de banco', lugares: ['casas'], desc: 'La prensa que sujeta las piezas mientras trabajas. Pesada, pero vale la pena.' },
+  pie_tina_plastica: { img: 'assets/sprites/emojis/habitos/emoji_cubeta.png', nombre: 'Tina o cubeta de plástico grande', lugares: ['casas'], desc: 'De plástico, nunca de metal: es el baño de la electrólisis.' },
+  // Aerogenerador de tambo (nivel 7)
+  pie_tambo: { img: 'assets/sprites/emojis/objetos/emoji_tambo.png', nombre: 'Tambo de 200 litros', lugares: ['casas'], desc: 'De una gasolinera o una bodega. Bien lavado, cortado a lo largo da las dos aspas.' },
+  pie_varilla_eje: { img: 'assets/sprites/emojis/objetos/emoji_varilla.png', nombre: 'Varilla larga para el eje', lugares: ['casas'], desc: 'Recta y gruesa, del largo del tambo y un poco más.' },
+  pie_rodamientos: { img: 'assets/sprites/emojis/objetos/emoji_rodamiento.png', nombre: 'Dos rodamientos', lugares: ['casas'], desc: 'De una lavadora, un ventilador o la rueda de un carrito. Que giren sin trabarse.' },
+  pie_motor_aero: { img: 'assets/sprites/emojis/objetos/emoji_motor_dc.png', nombre: 'Segundo motor de corriente directa', lugares: ['casas'], desc: 'Otro motor como el del bici-generador, para que el viento cargue la batería.' },
+  pie_diodo_aero: { img: 'assets/sprites/emojis/objetos/emoji_diodo.png', nombre: 'Otro diodo rectificador', lugares: ['casas'], desc: 'Para que la batería no se descargue cuando no hay viento.' },
+  // Invernadero, riego por goteo y deshidratador (nivel 8)
+  pie_tubos_pvc: { img: 'assets/sprites/emojis/objetos/emoji_tubo_pvc.png', nombre: 'Tubos de PVC largos', lugares: ['casas'], desc: 'Doblados en arco, son las costillas del invernadero.' },
+  pie_plastico_grueso: { img: 'assets/sprites/emojis/objetos/emoji_plastico.png', nombre: 'Plástico grueso transparente', lugares: ['casas', 'despensas'], desc: 'De invernadero viejo o de una obra. Mientras más grueso, más dura.' },
+  pie_manguera: { img: 'assets/sprites/emojis/objetos/emoji_manguera.png', nombre: 'Manguera vieja', lugares: ['casas'], desc: 'Con agujeritos de clavo caliente se vuelve riego por goteo.' },
+  pie_malla_sombra: { img: 'assets/sprites/emojis/objetos/emoji_malla_sombra.png', nombre: 'Malla sombra', lugares: ['despensas'], desc: 'Para las horas de más sol y para las charolas del deshidratador.' },
+  pie_semillas: { img: 'assets/sprites/emojis/objetos/emoji_semillas.png', nombre: 'Sobres de semillas', lugares: ['despensas'], desc: 'Jitomate, chile, calabaza, frijol. Se guardan en frasco seco.' },
+  // Cisterna y biofiltro de aguas grises (nivel 9)
+  pie_tinaco: { img: 'assets/sprites/emojis/objetos/emoji_tinaco.png', nombre: 'Tinaco o bidones grandes con tapa', lugares: ['casas'], desc: 'Para guardar agua de lluvia meses, a la sombra y tapada.' },
+  pie_grava_lavada: { img: 'assets/sprites/emojis/objetos/emoji_arena_grava.png', nombre: 'Grava lavada (varios costales)', lugares: ['riachuelo'], desc: 'El lecho del biofiltro. Piedras del tamaño de una nuez.' },
+  pie_plantas_pantano: { img: 'assets/sprites/emojis/naturaleza/emoji_hoja_verde.png', nombre: 'Plantas de pantano (tule, carrizo)', lugares: ['riachuelo'], desc: 'Sus raíces y las bacterias que viven en ellas limpian el agua.' },
+  pie_tubo_desague: { img: 'assets/sprites/emojis/objetos/emoji_tubo_pvc.png', nombre: 'Tubo de desagüe', lugares: ['casas'], desc: 'Lleva el agua del lavadero al biofiltro.' },
+  pie_lona_fondo: { img: 'assets/sprites/emojis/objetos/emoji_lona.png', nombre: 'Lona impermeable para el fondo', lugares: ['casas'], desc: 'Para que el agua del biofiltro no se pierda en la tierra.' },
+  // Red de refugios por radio (nivel 10)
+  pie_antena: { img: 'assets/sprites/emojis/objetos/emoji_antena.png', nombre: 'Antena (de tele o de radio)', lugares: ['casas'], desc: 'Del techo de una casa. Se arma como antena de dipolo.' },
+  pie_cable_coaxial: { img: 'assets/sprites/emojis/objetos/emoji_cable_coaxial.png', nombre: 'Cable coaxial', lugares: ['casas'], desc: 'El cable redondo de la tele. Lleva la señal sin que se pierda.' },
+  pie_radio_banda: { img: 'assets/sprites/emojis/objetos/emoji_radio_portatil.png', nombre: 'Radio de banda civil', lugares: ['casas'], desc: 'De un tráiler o una camioneta de reparto. Para hablar, no solo escuchar.' },
+  pie_semillas_red: { img: 'assets/sprites/emojis/objetos/emoji_semillas.png', nombre: 'Semillas para repartir', lugares: ['despensas'], desc: 'Las mejores de tu huerto, guardadas para otros refugios.' }
 };
 
 /**
@@ -278,5 +310,174 @@ export const PROYECTOS_POR_NIVEL = {
       ],
       guionRadio: 'Buenas noches, Yermo. Hoy les cuento cómo guardar sus piernas en una batería. Una bici vieja sobre un soporte, la rueda de atrás rozando el eje de un motorcito de caminadora, un diodo que deja pasar la corriente en un solo sentido, y una batería de auto que la guarda. Media hora de pedaleo, con calma, alcanza para encender un foco LED toda una noche. Cuídense de no juntar los bornes de la batería: es un ácido y una chispa. Y piensen esto: cada vez que se mueven, iluminan algo.'
     }
+  },
+  6: {
+    id: 'proy_electrolisis',
+    nombre: 'Banco de taller y baño de electrólisis',
+    icono: '🛠️',
+    proponeNpc: 'Don Chui',
+    propuesta: 'Esas herramientas oxidadas que juntaste no están muertas, mijo. Con la batería, sosa de lavar y agua les quitamos el óxido sin tallar.',
+    beneficio: 'Un banco firme con tornillo de banco y un baño que quita el óxido. Cada semana enderezas y limpias clavos viejos: +3 clavos.',
+    recursos: { tablas: 6, clavos: 10 },
+    requiereMesa: true,
+    piezas: ['pie_cargador_bateria', 'pie_sosa_lavar', 'pie_chatarra_hierro', 'pie_tornillo_banco', 'pie_tina_plastica'],
+    herramientas: ['her_alicate', 'her_segueta'],
+    ficha: {
+      queEs: 'Un banco de trabajo con un tornillo de banco para sujetar piezas, y una tina con agua y sosa donde la corriente de una batería quita el óxido de las herramientas sin lijar ni tallar.',
+      comoFunciona: 'El óxido es hierro que se juntó con el oxígeno. En agua con sosa de lavar, la corriente puede pasar. Si la herramienta oxidada va al polo negativo y un pedazo de chatarra al positivo, la corriente afloja el óxido de la herramienta: se vuelve un lodo negro que se quita con un cepillo. La chatarra es la que se gasta. Es lenta pero no come el metal sano.',
+      materiales: ['Tina o cubeta de plástico (nunca de metal)', 'Agua y una cucharada de sosa de lavar por cada litro', 'Cargador de batería de 12 V (o la batería del bici-generador)', 'Chatarra de hierro común para el polo positivo', 'Alambre y pinzas', 'Tablas, clavos y un tornillo de banco para el banco', 'Alicate y segueta'],
+      pasos: [
+        'Arma el banco a la altura de tu cintura, con patas cruzadas para que no se mueva. Atornilla el tornillo de banco en una esquina.',
+        'Llena la tina con agua y disuelve la sosa de lavar. Usa guantes.',
+        'Cuelga la chatarra de hierro en las orillas de la tina. Que no toque la herramienta.',
+        'Cuelga la herramienta oxidada en el centro con un alambre, bien sumergida.',
+        'Conecta el polo negativo (−) del cargador a la herramienta y el positivo (+) a la chatarra.',
+        'Enciende. Salen burbujitas: está funcionando. Déjalo de 6 a 24 horas según el óxido.',
+        'Saca la herramienta, tállala con un cepillo y agua, sécala bien y úntale aceite para que no se vuelva a oxidar.'
+      ],
+      vidaReal: [
+        'Hazlo al aire libre: las burbujas son hidrógeno, que se quema. Nada de fuego ni cigarros cerca.',
+        'Nunca uses acero inoxidable como chatarra: suelta un veneno en el agua.',
+        'Si cambias los polos, se oxida la herramienta en lugar de la chatarra. Revisa dos veces antes de encender.',
+        'Desconecta antes de meter o sacar las manos. Usa guantes y lentes.',
+        'El agua sucia va a la tierra lejos de las plantas que comes, nunca al pozo.'
+      ],
+      guionRadio: 'Buenas noches, Yermo. ¿Tienen un martillo comido por el óxido? No lo tiren. Una cubeta de plástico, agua con sosa de lavar, la herramienta colgada en medio y unos fierros viejos alrededor. Polo negativo a la herramienta, positivo a los fierros, y una batería. Salen burbujitas, y al otro día el óxido se cae como lodo. Háganlo al aire libre, lejos del fuego, y nunca con fierro inoxidable. Lo que parecía basura vuelve a trabajar. Como nosotros.'
+    }
+  },
+  7: {
+    id: 'proy_aerogenerador',
+    nombre: 'Aerogenerador de tambo',
+    icono: '🌀',
+    proponeNpc: 'Don Chui',
+    propuesta: 'El viento de la loma sopla de día y de noche, y a él no le duelen las piernas. Con un tambo partido le hacemos trabajar.',
+    beneficio: 'Un molino de tambo que gira con cualquier viento y carga la batería solo: +10% de carga cada día, aunque no pedalees.',
+    recursos: { tablas: 6, clavos: 12, lena: 6 },
+    requiereMesa: true,
+    piezas: ['pie_tambo', 'pie_varilla_eje', 'pie_rodamientos', 'pie_motor_aero', 'pie_diodo_aero', 'pie_cable_cobre'],
+    herramientas: ['her_segueta', 'her_llave_inglesa', 'her_destornillador'],
+    ficha: {
+      queEs: 'Un aerogenerador de eje vertical, tipo Savonius: un tambo cortado a lo largo en dos mitades que, puestas en forma de S, giran con el viento venga de donde venga.',
+      comoFunciona: 'El viento empuja más fuerte la cara cóncava de cada mitad que la cara redonda, y esa diferencia hace girar el eje. No gira muy rápido, pero tiene mucha fuerza y arranca con poco viento. El eje mueve un motor de corriente directa, que funciona como generador, y el diodo manda la corriente a la batería.',
+      materiales: ['Tambo de 200 L bien lavado', 'Varilla gruesa para el eje', 'Dos rodamientos para arriba y abajo', 'Motor de corriente directa y diodo', 'Cable de cobre', 'Troncos y tablas para la torre', 'Segueta, llave inglesa y destornillador'],
+      pasos: [
+        'Lava el tambo muy bien y déjalo destapado al sol un día, por los restos de combustible.',
+        'Córtalo a lo largo con la segueta en dos mitades. Lima las orillas: cortan como cuchillo.',
+        'Atornilla las dos mitades a dos tapas redondas de madera, desfasadas, para que vistas desde arriba formen una S con un hueco en medio.',
+        'Pasa la varilla por el centro de las tapas y fíjala.',
+        'Arma una torre de troncos de unos 2 metros, lejos de árboles, con un rodamiento arriba y otro abajo para el eje.',
+        'Une la punta de abajo del eje al motor, directo o con una banda de llanta de bici.',
+        'Conecta el motor al diodo y a la batería igual que en el bici-generador.'
+      ],
+      vidaReal: [
+        'Las aspas giran con fuerza: nadie debe acercarse cuando hay viento. Ponle un freno (un palo que la trabe).',
+        'En tormenta fuerte, trábalo y amárralo.',
+        'Las orillas del metal cortado son filosas: usa guantes y límalas.',
+        'Un tambo da poca electricidad: alcanza para luz, radio y cargar un teléfono.',
+        'Nunca cortes un tambo que tuvo combustible sin lavarlo y ventilarlo: los vapores pueden explotar.'
+      ],
+      guionRadio: 'Aquí Yermo Radio, 104.5. ¿Saben cuánto trabaja el viento sin cobrar? Busquen un tambo viejo, lávenlo bien y córtenlo a lo largo. Pongan las dos mitades en forma de S en un eje, sobre una torre de troncos, y únanlo a un motorcito de caminadora. Gira lento pero con fuerza, venga el viento de donde venga, y de noche sigue cargando la batería. Cuidado con las orillas, que cortan, y trábenlo cuando haya tormenta. A veces lo que nos mueve no se ve.'
+    }
+  },
+  8: {
+    id: 'proy_invernadero',
+    nombre: 'Invernadero, riego por goteo y deshidratador solar',
+    icono: '🌱',
+    proponeNpc: 'Doña Concha',
+    propuesta: 'La tierra de aquí da, pero el sol la quema y la helada la muerde. Hazle una casita de plástico y que el agua le llegue gota a gota.',
+    beneficio: 'Siembras todo el año: +1 ración cada 2 días. El deshidratador seca lo que sobra: tu despensa guarda 12 raciones más sin que se echen a perder.',
+    recursos: { tablas: 4, clavos: 8, lena: 4 },
+    requiereMesa: true,
+    piezas: ['pie_tubos_pvc', 'pie_plastico_grueso', 'pie_manguera', 'pie_malla_sombra', 'pie_semillas'],
+    herramientas: ['her_segueta', 'her_cuchillo'],
+    ficha: {
+      queEs: 'Un túnel de tubos doblados forrado de plástico que guarda el calor y la humedad, con riego que gotea justo en la raíz, y una caja negra con charolas de malla para secar fruta y verdura al sol.',
+      comoFunciona: 'El plástico deja entrar la luz y no deja salir tanto el calor, como el horno solar. Adentro las plantas no se hielan y pierden menos agua. El goteo pone el agua en la raíz y no en el aire, y así se gasta mucho menos. En el deshidratador, el aire calentado por el sol sube entre las charolas y se lleva el agua de la fruta: seca, dura meses.',
+      materiales: ['Tubos de PVC largos y estacas', 'Plástico grueso transparente', 'Manguera vieja y un clavo', 'Malla sombra', 'Semillas', 'Tablas para el deshidratador', 'Segueta y cuchillo'],
+      pasos: [
+        'Clava estacas en dos filas, a un metro una de otra, y mete en ellas las puntas de los tubos doblados en arco.',
+        'Amarra un tubo largo a lo largo de la punta de los arcos para que no se muevan.',
+        'Cubre con el plástico y entierra sus orillas en una zanjita. Deja una puerta que se pueda abrir.',
+        'Para el goteo: calienta un clavo y haz agujeritos en la manguera cada 30 cm. Tápala de un lado y conéctala del otro a un bidón alto.',
+        'Siembra junto a cada agujerito.',
+        'Para el deshidratador: una caja de tablas pintada de negro por dentro, con charolas de malla, una tapa de plástico y agujeros abajo y arriba para que corra el aire.',
+        'Corta la fruta en rodajas delgadas y déjala uno o dos días de sol. Guárdala en frascos secos.'
+      ],
+      vidaReal: [
+        'Abre las puertas en las horas de calor: un invernadero cerrado a mediodía cocina las plantas.',
+        'Pon la malla sombra encima en pleno verano.',
+        'La fruta seca debe tronar o doblarse sin soltar jugo. Si queda húmeda, se enmohece.',
+        'Guarda lo seco en frascos con tapa, en lugar fresco y oscuro.',
+        'Revisa que el agua del goteo esté limpia, para que no se tapen los agujeros.'
+      ],
+      guionRadio: 'Buenas tardes, Yermo. Hoy, una casita para las plantas. Unos tubos doblados en arco, un plástico encima y la orilla enterrada: adentro no hiela y la tierra no se seca. Una manguera con agujeritos hechos con un clavo caliente, conectada a un bidón alto, da el agua gota a gota en la raíz. Y lo que sobre de la cosecha no se tira: rodajas delgadas en una caja negra al sol, y en dos días tienen fruta seca que dura meses. Abran la puerta a mediodía, que las plantas también se acaloran.'
+    }
+  },
+  9: {
+    id: 'proy_cisterna',
+    nombre: 'Cisterna y biofiltro de aguas grises',
+    icono: '💧',
+    proponeNpc: 'Doña Concha',
+    propuesta: 'El agua es lo que más vale en el Yermo, y tú la usas una sola vez. Guárdala cuando llueve y límpiala con plantas cuando la uses.',
+    beneficio: 'Guardas la lluvia y reúsas el agua del lavadero para regar: +2 L de agua cada día.',
+    recursos: { tablas: 6, clavos: 8, lena: 6 },
+    requiereMesa: true,
+    piezas: ['pie_tinaco', 'pie_grava_lavada', 'pie_plantas_pantano', 'pie_tubo_desague', 'pie_lona_fondo'],
+    herramientas: ['her_pala', 'her_segueta'],
+    ficha: {
+      queEs: 'Un tinaco medio enterrado que guarda la lluvia del techo, y un hoyo con grava y plantas de pantano donde el agua del lavadero se limpia para regar.',
+      comoFunciona: 'Bajo tierra y a la sombra, el agua se mantiene fresca y sin algas. El primer chorro de cada lluvia lava el techo y se desecha, y lo que sigue va a la cisterna. En el biofiltro, el agua jabonosa pasa despacio entre la grava y las raíces: ahí viven bacterias que se comen la suciedad y las plantas se toman lo que queda. Sale clara, buena para regar árboles.',
+      materiales: ['Tinaco o bidones grandes con tapa', 'Canaleta y tubo', 'Grava lavada', 'Plantas de pantano (tule, carrizo)', 'Lona impermeable', 'Pala y segueta'],
+      pasos: [
+        'Cava junto a la casa un hoyo para meter el tinaco hasta la mitad. Que su tapa quede alta y bien cerrada.',
+        'Lleva la canaleta del techo al tinaco con un tubo. Pon antes un tubo de descarte: un tramo cerrado abajo que se llena con el primer chorro sucio y luego deja pasar el resto.',
+        'Cava aparte un hoyo de un metro por dos y de medio metro de hondo. Fórralo con la lona.',
+        'Llénalo de grava lavada y siembra las plantas de pantano en ella.',
+        'Lleva el agua del lavadero y de bañarte por el tubo de desagüe a un lado del biofiltro, y saca el agua limpia por el otro.',
+        'Usa esa agua para regar árboles y plantas que no se comen crudas.'
+      ],
+      vidaReal: [
+        'Nunca mandes al biofiltro agua del excusado ni con grasa o cloro.',
+        'El agua del biofiltro es para riego, no para tomar.',
+        'El agua de la cisterna se filtra y se hierve antes de tomarla.',
+        'Tapa bien la cisterna: los zancudos ponen sus huevos en agua quieta.',
+        'Lava la cisterna una vez al año.'
+      ],
+      guionRadio: 'Yermo Radio, 104.5. Hoy hablamos de no tirar el agua dos veces. Cuando llueve, el primer chorro del techo va fuera, y el resto a un tinaco medio enterrado y bien tapado. Y el agua con que lavan los trastes no se tira: pásenla por un hoyo forrado con lona, lleno de grava y de tule. Las raíces la limpian y sale buena para los árboles. Para tomar, siempre filtren y hiervan. El agua que cuidan hoy es la que van a tener en la sequía.'
+    }
+  },
+  10: {
+    id: 'proy_red_refugios',
+    nombre: 'Red de refugios por radio y huerto compartido',
+    icono: '📡',
+    proponeNpc: 'Elena',
+    propuesta: 'Ya no eres solo alguien que sobrevive: eres un refugio. Sube una antena, habla con los demás y comparte tus semillas.',
+    beneficio: 'Hablas con otros refugios cada noche y compartes semillas: +1 de ánimo cada 3 días, y la red te avisa de lo que pasa en el valle.',
+    recursos: { tablas: 6, clavos: 10 },
+    requiereMesa: true,
+    piezas: ['pie_antena', 'pie_cable_coaxial', 'pie_radio_banda', 'pie_semillas_red'],
+    herramientas: ['her_cautin', 'her_alicate', 'her_destornillador'],
+    ficha: {
+      queEs: 'Una antena alta y un radio de banda civil para hablar con otros refugios, no solo escuchar, y un huerto de semillas para compartir con quien llegue.',
+      comoFunciona: 'Una antena de dipolo son dos varillas en línea, cada una de un cuarto del largo de la onda que quieres escuchar. El cable coaxial lleva la señal sin que se pierda: por dentro va un alambre y por fuera una malla que lo protege del ruido. Mientras más alta y despejada la antena, más lejos llega. Con la batería del refugio el radio funciona aunque no haya luz.',
+      materiales: ['Antena o dos varillas de metal', 'Cable coaxial', 'Radio de banda civil', 'Un palo o tubo alto', 'Cautín, alicate y destornillador', 'Semillas guardadas'],
+      pasos: [
+        'Mide las dos varillas: para la banda civil, unos 2.6 metros cada una.',
+        'Fíjalas en línea en la punta de un palo alto, sin que se toquen, con un aislante en medio (un trozo de tubo de plástico).',
+        'Suelda el alambre del centro del coaxial a una varilla y la malla a la otra.',
+        'Sube el palo lo más alto que puedas, lejos de cables de luz.',
+        'Conecta el coaxial al radio y el radio a la batería.',
+        'Escucha antes de hablar. Acuerda con los demás refugios una hora fija cada noche.',
+        'Guarda las mejores semillas de tu cosecha en frascos y reparte con quien llegue.'
+      ],
+      vidaReal: [
+        'Nunca subas una antena cerca de los cables de la luz: si se tocan, mata.',
+        'Para transmitir en la vida real, la mayoría de las bandas pide un permiso. Escuchar casi siempre está permitido. Infórmate de las reglas de tu país.',
+        'Desconecta la antena cuando haya tormenta eléctrica.',
+        'Las semillas se guardan secas, en frascos, en lugar oscuro y fresco, con su nombre y su fecha.'
+      ],
+      guionRadio: 'Aquí Elena, desde Yermo Radio 104.5, y hoy no hablo sola. Si nos escuchan, súbanle a su antena: dos varillas en línea en un palo alto, lejos de los cables de luz, y un cable de tele que baje al radio. A las nueve de la noche, cada refugio dice su nombre y cómo amaneció. Y guarden semillas: un frasco seco, con su nombre y su fecha. Nadie sale del Yermo solo. Cambio.'
+    }
   }
+
 };

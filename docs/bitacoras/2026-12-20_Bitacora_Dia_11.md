@@ -87,3 +87,11 @@
 - Los ecos que esperaban la radio ahora suenan uno por día, para no amontonarse el día 180.
 - Simulé 300 días: la comida se estabiliza en lugar de crecer sin fin. Queda pendiente el vendedor que solo compra una parte: llegará con el Enclave Comercial (nivel 7), porque hoy no hay comercio.
 - Versión 3.23.0.
+
+### 📍 [13. OBRAS DE LOS NIVELES 6 A 10 (CLAUDIA)]
+- Siguiendo el plan por nivel aprobado por el Director («todo tiene que ir vinculado al avance… una especie de base real en la que una persona pueda tener cómo sembrar, cómo generar su propia electricidad, bancos de trabajo»), cada nivel del 6 al 10 ya pide su obra. Antes el refugio subía solo después del día 190.
+- Nivel 6, banco de taller y baño de electrólisis para desoxidar herramientas (+3 clavos por semana). Nivel 7, aerogenerador de tambo tipo Savonius (+10% de carga al día con el viento). Nivel 8, invernadero con riego por goteo y deshidratador solar (+1 ración cada 2 días y 12 raciones más de despensa). Nivel 9, cisterna y biofiltro de aguas grises (+2 L al día). Nivel 10, red de refugios por radio y huerto compartido (+1 de ánimo cada 3 días).
+- 24 piezas y 3 herramientas nuevas (segueta, pala de punta, cautín), todas con emoji que ya existía. Cada obra trae su ficha (qué es, cómo funciona, materiales, pasos, seguridad en la vida real) y su guion de radio para que el Director lo grabe.
+- Las descripciones de los niveles 6 a 10 ahora hablan de su obra y no de la carga, que la da la historia.
+- Simulé el año completo: la persona constante llega a cada nivel justo en su día mínimo (190, 225, 255, 290, 340); con ausencias, igual. Pendiente: defensas contra los Verdes (zanja, alambrado, torre de vigía, bebedero) con los eventos de los niveles 6 a 10, y ajustar las tablas y clavos que sobran.
+- Versión 3.24.0.
