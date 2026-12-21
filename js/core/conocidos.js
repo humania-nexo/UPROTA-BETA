@@ -9,6 +9,8 @@ export function conoceA(datos, npc) {
   switch (npc) {
     case 'Don Chui': return !!datos.donChuiConocido;
     case 'Doña Concha': return (datos.npcsConocidos || []).includes('dona_concha');
+    case 'Lutier': return (datos.npcsConocidos || []).includes('lutier_anciano');
+    case 'Elena': return (datos.comunicacion?.fase || 0) >= 1;
     default: return true; // los demás solo aparecen en eventos de su propio momento
   }
 }

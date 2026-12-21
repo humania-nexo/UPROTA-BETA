@@ -13,6 +13,7 @@ import { VistaHogar } from './modulos/vista_hogar.js';
 import { ModalSabiduria, TourGuiado, ModalBitacoraMatutina, ModalEventoHistoria } from './modulos/modal_sabiduria.js';
 import { ModalSaludo, ModalCachorro, ModalPersonasEspeciales } from './modulos/modal_lazos.js';
 import { ModalDilemaLutier } from './modulos/modal_lutier.js';
+import { ModalDespedida } from './modulos/modal_despedida.js';
 import { ModalVisitaNecesitada } from './modulos/modal_visita.js';
 import { ModalFuncionNueva } from './modulos/modal_funcion_nueva.js';
 import { ColaModales } from './modulos/cola_modales.js';
@@ -103,6 +104,7 @@ class App {
       },
       () => ModalEventoHistoria.mostrarSiCorresponde(),
       () => ModalDilemaLutier.mostrarSiCorresponde(),
+      () => ModalDespedida.mostrarSiCorresponde(),
       () => ModalVisitaNecesitada.mostrarSiCorresponde(),
       () => ModalCachorro.mostrarSiCorresponde(),
       () => ModalPersonasEspeciales.mostrarSiCorresponde(),

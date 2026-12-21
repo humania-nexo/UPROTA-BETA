@@ -30,7 +30,7 @@ export class ModalVisitaNecesitada {
         <p style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.5; margin: 0 0 10px; font-style: italic;">${v.pide}</p>
         <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 10px;">En tu despensa hay ${despensa} raciones; guardas bien hasta ${ExcedentesEngine.limite(datos)}.</p>
         ${ExcedentesEngine.opciones(datos).map(o => `
-          <button class="btn-yermo-secondary btn-opcion-visita" data-op="${o.id}" style="width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 8px; font-size: 0.88rem;">${o.etiqueta}</button>`).join('')}
+          <button class="btn-yermo-secondary btn-opcion-visita" data-op="${o.id}" style="display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 8px; font-size: 0.88rem;">${o.etiqueta}</button>`).join('')}
       </div>`;
     cont.classList.remove('hidden');
 

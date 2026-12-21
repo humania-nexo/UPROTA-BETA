@@ -320,7 +320,8 @@ export class CronologiaEngine {
     }
 
     // 15. DÍA 365 (Fin del Año 1 — EVENTO CUMBRE): "El Vivero Silenciado" y Rescate del Bebé Fitolantro
-    if (dia >= 365 && !estado.eventosCumplidos?.includes('vivero_silenciado')) {
+    // Solo para quien eligió quedarse en la carta de Don Chui (js/mundo/despedida.js)
+    if (dia >= 365 && estado.despedida?.eleccion === 'quedarse' && !estado.eventosCumplidos?.includes('vivero_silenciado')) {
       if (!estado.eventosCumplidos) estado.eventosCumplidos = [];
       estado.eventosCumplidos.push('vivero_silenciado');
       eventosActivados.push({
