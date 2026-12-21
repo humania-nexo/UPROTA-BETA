@@ -19,6 +19,8 @@
  *  sinPreparar: { texto, efecto }  resultado si no; costo chico y una lección
  *  libro:       id de libro que se entrega siempre (nunca se pierde)
  *  leccion:     la enseñanza para la vida real, una línea
+ *  eco (en preparado/sinPreparar): id de su partitura en js/data/ecos_catalogo.js;
+ *               la radio lo cuenta días después, sin nombrar a la persona.
  * Recursos válidos en costo/efecto: aguaLitros, provisiones, moral, tablas, clavos, lena.
  */
 
@@ -102,10 +104,12 @@ export const EVENTOS_SEMANALES = [
     },
     preparado: {
       texto: 'Le ofreciste agua y comida antes de hablar de la bobina. Bebió despacio y luego partió el cobre en dos partes iguales. «Vuelve cuando quieras», te dijo. Te dejó también unas tablas.',
+      eco: 'chatarreo_compartir',
       efecto: { tablas: 2, moral: 2 }
     },
     sinPreparar: {
       texto: 'Discutieron un rato por la bobina y al final él se la llevó. Nadie salió herido, y aprendiste que el cobre no vale una pelea.',
+      eco: 'chatarreo_disputa',
       efecto: { moral: -1 }
     },
     leccion: 'Ofrecer primero abre más puertas que reclamar.'
@@ -175,10 +179,12 @@ export const EVENTOS_SEMANALES = [
     },
     preparado: {
       texto: 'Era un joven exhausto, sin nada para cambiar. Le diste el caldo y le hiciste unas sandalias con tela vieja. Antes de irse sacó de su morral un libro gastado: «Me enseñó a separar lo que depende de mí de lo que no. Ahora te toca a ti». Era el Enquiridión de Epicteto.',
+      eco: 'caminante_caldo',
       efecto: { moral: 3 }
     },
     sinPreparar: {
       texto: 'Era un joven exhausto, sin nada para cambiar. No tenías caldo listo, pero le diste agua de tu botella y un lugar a la sombra. Antes de irse te dejó un libro gastado: «Me enseñó a separar lo que depende de mí de lo que no». Era el Enquiridión de Epicteto.',
+      eco: 'caminante_agua',
       efecto: { aguaLitros: -1, moral: 1 }
     },
     libro: 'obj_enquiridion_epicteto',
@@ -302,10 +308,12 @@ export const EVENTOS_SEMANALES = [
     },
     preparado: {
       texto: 'A medianoche se oyó algo arrastrándose junto al tanque, y luego ese canto que sube y baja. Se detuvieron justo donde termina la luz. Un rato después el canto se alejó. Al amanecer no faltaba nada.',
+      eco: 'lona_luz',
       efecto: { moral: 2 }
     },
     sinPreparar: {
       texto: 'Al amanecer la lona del tanque estaba abierta con cortes largos, como de ramas. Faltan 6 litros de agua. No tocaron la comida, ni las herramientas, ni te despertaron.',
+      eco: 'lona_oscuro',
       efecto: { aguaLitros: -6 }
     },
     leccion: 'Se llevaron agua, solo agua. Guarda ese detalle.'

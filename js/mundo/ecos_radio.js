@@ -17,6 +17,7 @@ export class EcosRadioEngine {
     const e = datos.ecosRadio;
     if (!Array.isArray(e.pendientes)) e.pendientes = [];
     if (!Array.isArray(e.emitidos)) e.emitidos = [];
+    if (!Array.isArray(e.secuelas)) e.secuelas = [];
     return e;
   }
 
@@ -35,7 +36,26 @@ export class EcosRadioEngine {
   /** Registra un eco usando su partitura del catálogo (js/data/ecos_catalogo.js). */
   static registrarDelCatalogo(datos, id) {
     const eco = ecoDelCatalogo(id);
-    if (eco) this.registrar(datos, id, eco.texto, eco.dias);
+    if (!eco) return;
+    this.registrar(datos, id, eco.texto, eco.dias);
+    // La secuela (alguien que vuelve) llega haya radio o no
+    if (eco.secuela) {
+      const e = this.normalizar(datos);
+      if (!e.secuelas.some(x => x.id === id)) {
+        const dia = datos.perfil?.diaSupervivencia || 1;
+        e.secuelas.push({ id, dia: dia + Math.max(1, eco.secuela.dias) });
+      }
+    }
+  }
+
+  /** Secuelas maduras: devuelve [{ secuela, id }] y las quita de la lista. Quien las
+   *  aplica (EventosSemanalesEngine.procesarSecuelas) suma su efecto a los recursos. */
+  static tomarSecuelas(datos) {
+    const e = this.normalizar(datos);
+    const dia = datos.perfil?.diaSupervivencia || 1;
+    const maduras = e.secuelas.filter(x => x.dia <= dia);
+    e.secuelas = e.secuelas.filter(x => x.dia > dia);
+    return maduras.map(x => ({ id: x.id, secuela: ecoDelCatalogo(x.id)?.secuela })).filter(x => x.secuela);
   }
 
   /** Devuelve los avisos de los ecos que suenan hoy (para la cola de eventos). */

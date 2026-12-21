@@ -19,6 +19,7 @@ import { EVENTOS_SEMANALES, SEMANAS_DE_CALMA } from '../data/eventos_semanales.j
 import { conoceA } from '../core/conocidos.js';
 import { LazosEngine } from './lazos.js';
 import { escaparHtml } from '../core/nombre.js';
+import { EcosRadioEngine } from './ecos_radio.js';
 
 const PRIMER_DIA_AVISO = 13;
 const RECURSOS = ['aguaLitros', 'provisiones', 'moral', 'tablas', 'clavos', 'lena', 'energia'];
@@ -156,6 +157,7 @@ export class EventosSemanalesEngine {
     st.vividos.push(ev.id);
     const resultado = (preparado && ev.preparado) ? ev.preparado : ev.sinPreparar;
     const cambios = this.aplicar(datos, resultado.efecto || {});
+    if (resultado.eco) EcosRadioEngine.registrarDelCatalogo(datos, resultado.eco);
 
     let desc = (conSuerte ? '🍀 No te dio tiempo de prepararte, pero la calma te ayudó a reaccionar a tiempo. ' : '') + resultado.texto;
     if (ev.libro && !datos.objetosSabiduriaInventario.includes(ev.libro)) {
@@ -164,6 +166,18 @@ export class EventosSemanalesEngine {
     }
     // ModalEventoHistoria pinta "cambios" y "leccion" en líneas aparte, bajo el relato
     return { id: ev.id, titulo: ev.titulo, npc: ev.npc, icono: ev.icono, desc, cambios, leccion: ev.leccion || '' };
+  }
+
+  /** Quien ayudaste puede volver: aplica las secuelas maduras y las devuelve como avisos. */
+  static procesarSecuelas(datos) {
+    return EcosRadioEngine.tomarSecuelas(datos).map(({ id, secuela }) => ({
+      id: 'secuela_' + id,
+      titulo: secuela.titulo,
+      npc: secuela.npc,
+      icono: secuela.icono,
+      desc: secuela.texto,
+      cambios: this.aplicar(datos, secuela.efecto || {})
+    }));
   }
 
   /** Suma o resta recursos sin bajar de 0. Devuelve un resumen legible. */
