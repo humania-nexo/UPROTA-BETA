@@ -23,3 +23,13 @@
 **Lo que dijo el Director:** "Ahorita que simplemente salga la descripción del refugio nivel 0 y ya cuando se avance, se pueda salir a misiones, entonces ahí sí que salga una instrucción de cómo subir de nivel. Si va a señalar a una mesa de trabajo, tiene que existir la mesa de trabajo."
 
 **Lo que hice (Claudia, IA coautora del Clan):** `renderRequisitosNivel` en `js/modulos/vista_refugio.js` no muestra nada hasta que se abren las Misiones (día 3). Los días 1 y 2 el Refugio solo trae su descripción. Desde el día 3 aparecen juntos los requisitos del nivel y la Mesa de trabajo a la que señalan.
+
+---
+
+## 4. La app instalada busca actualización al volver a verse (v3.25.4)
+
+**Lo que dijo el Director:** "La aplicación instalada no se actualiza sola, se actualiza la del navegador. No sé si podamos en algún momento determinado solventar eso, hacer que se fuerce la actualización de la que está instalada."
+
+**Lo que hice (Claudia, IA coautora del Clan):** Android deja dormida la app del ícono y la despierta sin recargarla, así que solo buscaba versión nueva al arrancar de cero. En `js/app.js`, `registrarServiceWorker`, ahora se llama a `reg.update()` cada vez que la app vuelve a verse (`visibilitychange` y `focus`) y cada 30 minutos. Si hay versión nueva, el SW la instala, toma el control y la app se recarga una vez sola (eso ya existía con `controllerchange`).
+
+**Pregunta respondida:** sendas por nivel: 4 (niveles 0-1), 6 (nivel 2, día 25), 8 (nivel 5, día 150), 10 (nivel 8, día 255), 12 (nivel 10, día 340).
