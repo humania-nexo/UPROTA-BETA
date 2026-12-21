@@ -285,7 +285,7 @@ export class VistaRefugio {
           <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">Para construirlo necesitas:</div>
           <ul style="list-style: none; padding: 0; margin: 0 0 8px 0; font-size: 0.84rem;">${lista.map(fila).join('')}</ul>
           <button class="btn-yermo-secondary btn-leer-ficha" data-receta-id="${r.id}" style="width: 100%; padding: 8px; margin-bottom: 6px;">📖 Leer cómo se hace</button>
-          ${listo ? `<button class="btn-yermo-primary btn-construir-receta" data-receta-id="${r.id}" style="width: 100%; padding: 10px;">🔨 ¡Tienes todo! Construir</button>` : ''}
+          ${listo ? `<button class="btn-yermo-primary btn-construir-receta" data-receta-id="${r.id}" style="width: 100%; padding: 10px;">🔨 ¡Tienes todo! Construir</button>` : `<div style="font-size: 0.74rem; color: var(--text-muted); text-align: center; line-height: 1.4;">Faltan ${lista.length - hechas} de ${lista.length}. Cuando todo esté en ✅, aquí aparece el botón 🔨 Construir.</div>`}
         </div>`;
     };
     return `
