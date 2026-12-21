@@ -662,12 +662,12 @@ export const CONSERVAS = [
     ficha: {
       queEs: 'Verduras guardadas en frascos con una mezcla caliente de vinagre, agua y sal, y luego selladas hirviendo los frascos en agua. Como los chiles en escabeche o los pepinillos.',
       comoFunciona: 'El vinagre vuelve ácida la mezcla, y en lo ácido no pueden vivir las bacterias que echan a perder la comida. Al hervir los frascos cerrados, el aire de adentro sale y, al enfriarse, la tapa queda sellada al vacío: no entra nada nuevo. Bien sellado, aguanta meses sin refrigerador.',
-      materiales: ['Frascos de vidrio con tapa que cierre bien', 'Vinagre blanco de 5% de acidez', 'Agua limpia y sal (sin yodo, si se puede)', 'Verduras firmes y frescas: pepino, zanahoria, chile, cebolla, coliflor, ejotes o betabel', 'Para dar sabor: ajo, laurel, orégano, pimienta', 'Una olla honda con tapa y un trapo limpio'],
+      materiales: ['Frascos de vidrio con tapa que cierre bien', 'Vinagre blanco de 5% de acidez', 'Agua limpia y sal (sin yodo, si se puede)', 'Verduras firmes y frescas: pepino, zanahoria, chile, cebolla, coliflor, ejotes o betabel', 'Opcional, solo para dar sabor: ajo, laurel, orégano, pimienta (no ayudan a que dure más)', 'Una olla honda con tapa y un trapo limpio'],
       pasos: [
         'Lava los frascos y sus tapas, y hiérvelos 10 minutos en la olla para dejarlos bien limpios.',
         'Lava y corta las verduras en rodajas o tiras. La zanahoria y la coliflor quedan mejor si las hierves 2 minutos antes.',
         'Prepara la mezcla: una parte de vinagre por una parte de agua, y una cucharada de sal por cada medio litro. Nunca le pongas menos vinagre que agua. Hiérvela.',
-        'Mete en cada frasco un diente de ajo, una hoja de laurel y unos granos de pimienta. Llénalo de verduras sin apretarlas demasiado.',
+        'Si tienes, mete en cada frasco un diente de ajo, una hoja de laurel o unos granos de pimienta: es opcional, solo da sabor. Llénalo de verduras sin apretarlas demasiado.',
         'Vacía la mezcla hirviendo hasta cubrir las verduras, dejando un dedo de espacio arriba. Golpea suave el frasco para que salgan las burbujas.',
         'Limpia la boca del frasco y ciérralo firme, sin forzarlo.',
         'Pon los frascos parados dentro de la olla con agua que los cubra dos dedos. Hiérvelos 10 minutos (si vives alto en la sierra, unos minutos más).',
@@ -681,7 +681,7 @@ export const CONSERVAS = [
         'Tíralo sin probarlo si la tapa está inflada, si al abrir chisporrotea, huele raro o tiene moho.',
         'Nunca guardes ajo ni hierbas en aceite fuera del refrigerador: así sí puede crecer un veneno muy peligroso (botulismo). En vinagre, sí es seguro.'
       ],
-      guionRadio: 'Yermo Radio, 104.5. Para cuando el huerto da de más: encurtidos. Frascos hervidos diez minutos. Verdura firme, un diente de ajo, laurel, pimienta. Mitad vinagre, mitad agua, su sal, y todo hirviendo hasta cubrir. Tapa, y otros diez minutos los frascos en agua hirviendo. Si al enfriar la tapa se hunde y no hace clic, quedó sellado y aguanta meses. Y recuerden: nunca menos vinagre que agua.'
+      guionRadio: 'Yermo Radio, 104.5. Para cuando el huerto da de más: encurtidos. Frascos hervidos diez minutos. Verdura firme y, si tienen, un ajo o un laurel para el sabor. Mitad vinagre, mitad agua, su sal, y todo hirviendo hasta cubrir. Tapa, y otros diez minutos los frascos en agua hirviendo. Si al enfriar la tapa se hunde y no hace clic, quedó sellado y aguanta meses. Y recuerden: nunca menos vinagre que agua.'
     }
   }
 ];
