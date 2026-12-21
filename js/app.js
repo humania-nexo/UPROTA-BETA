@@ -34,6 +34,8 @@ class App {
 
     // Inicializar listener de instalación PWA
     ModalCentroAyuda.init();
+    // Pedir al navegador que no borre los datos de la partida por falta de espacio
+    try { navigator.storage?.persist?.(); } catch (e) {}
 
     // Instanciar vistas
     this.vistas = {
