@@ -84,7 +84,7 @@ export class MisionesEngine {
         logNarrativo: [
           'Caminaste hacia el cauce bajo del arroyo con tus contenedores.',
           'El agua corría turbia pero constante. Llenaste 8 litros.',
-          'Recuerda: Don Chui enseña que debes filtrar y hervir 5 min antes de beber.'
+          'Recuerda: el agua del arroyo se filtra y se hierve 5 minutos antes de beber.'
         ]
       };
     }

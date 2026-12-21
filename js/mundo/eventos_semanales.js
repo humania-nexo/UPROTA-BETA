@@ -16,6 +16,7 @@
  */
 import { DonesEngine } from './dones_pilares.js';
 import { EVENTOS_SEMANALES, SEMANAS_DE_CALMA } from '../data/eventos_semanales.js';
+import { conoceA } from '../core/conocidos.js';
 import { LazosEngine } from './lazos.js';
 import { escaparHtml } from '../core/nombre.js';
 
@@ -184,7 +185,9 @@ export class EventosSemanalesEngine {
 
   static semanaDeCalma(datos) {
     const st = this.normalizar(datos);
-    const c = SEMANAS_DE_CALMA[st.calmas % SEMANAS_DE_CALMA.length];
+    const posibles = SEMANAS_DE_CALMA.filter(x => conoceA(datos, x.npc));
+    const lista = posibles.length ? posibles : SEMANAS_DE_CALMA;
+    const c = lista[st.calmas % lista.length];
     st.calmas++;
     return { id: 'calma_' + st.calmas, titulo: 'Semana de calma', npc: c.npc, icono: c.icono, desc: c.texto };
   }

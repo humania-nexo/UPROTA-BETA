@@ -687,7 +687,7 @@ export class ModalCentroAyuda {
                 <span>▼</span>
               </div>
               <div class="faq-respuesta hidden" style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 8px; line-height: 1.45; border-top: 1px dashed var(--border-subtle); padding-top: 6px;">
-                La Radio llega con la historia: un día, entre la estática, se escucha una voz. No hay que hacer nada especial para encontrarla. Trae boletines de Elena, Doña Concha, Don Chui y El Tuerto, y saberes útiles para la vida real.
+                La Radio llega con la historia: un día, entre la estática, se escucha una voz. No hay que hacer nada especial para encontrarla. Trae boletines de gente del Yermo y saberes útiles para la vida real.
               </div>
             </div>
 
