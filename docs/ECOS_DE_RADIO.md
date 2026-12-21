@@ -8,6 +8,7 @@ la persona solo escucha el de la opción que tomó.
 - Si el eco madura antes del día 180 (sin radio), espera y suena el día en que la radio despierta.
 - Los ecos ya escuchados quedan en la pestaña Radio, sección «Ecos del Yermo».
 - Cuando el Director grabe un eco, su audio va en el campo `grabacion` del catálogo.
+- Algunas decisiones tienen además una **secuela**: alguien vuelve días después y trae algo, haya radio o no («si ayudas, esas personas pueden volver y ayudarte»).
 
 ## El Lutier en el patio (día 150)
 
@@ -17,7 +18,28 @@ la persona solo escucha el de la opción que tomó.
 | B · Pedirle trabajo a cambio | 30 días | Un maestro lutier abrió una escuela de música en Los Sauces. | — |
 | C · Perdonarlo y regalarle la madera | 15 días | Rumores de una orquesta ensayando en las ruinas del teatro. | A los 55 días vuelve con cinco músicos, toca El Lago de los Cisnes y se queda (+1 ánimo cada 3 días). |
 
+## El chatarreo disputado (nivel 2)
+
+| Opción | Suena a los | Eco | Además |
+|---|---|---|---|
+| A · Ofrecerle agua y comida primero | 12 días | Un chatarrero reparte cobre a mitad de precio a quien le ofrece agua antes de regatear. | A los 25 días vuelve con 8 clavos y un rollo de alambre (+1 ánimo). |
+| B · Discutir por la bobina | 12 días | Pleitos por chatarra en el cruce: los comerciantes piden trueque, no gritos. | — |
+
+## El caminante hambriento (nivel 3)
+
+| Opción | Suena a los | Eco | Además |
+|---|---|---|---|
+| A · Dejarle listo un caldo | 20 días | Un joven que cruzó descalzo ahora enseña a leer a los niños en Los Sauces. | A los 40 días te manda semillas con la caravana (+3 raciones, +2 ánimo). |
+| B · Solo agua y sombra | 20 días | Un caminante cuenta que alguien le dio agua de su propia botella. | — |
+
+## La lona rasgada (nivel 5, primera visita de los Verdes)
+
+| Opción | Suena a los | Eco | Además |
+|---|---|---|---|
+| A · Dejar la luz encendida | 10 días | Siluetas que se detienen donde empieza la luz; nadie herido. «¿Y si no vienen por nosotros?» | — |
+| B · Sin luz esa noche | 10 días | Tanques abiertos en varios refugios; solo falta agua. «¿Qué buscan realmente?» | — |
+
 ## Próximos eventos con ecos
 
 - Donar excedentes a quien llega (idea del Director, 20 dic).
-- El caminante hambriento, el chatarreo disputado y otros eventos con decisión.
+- Los eventos de los niveles 6 a 10, cuando se escriban.

@@ -246,7 +246,7 @@ export class EstadoApp {
       }
 
       // El Lutier (regreso con la orquesta) y los Ecos de Radio de lo que decidiste
-      const ecos = [...DilemaLutierEngine.procesar(this.datos), ...EcosRadioEngine.procesar(this.datos)];
+      const ecos = [...DilemaLutierEngine.procesar(this.datos), ...EcosRadioEngine.procesar(this.datos), ...EventosSemanalesEngine.procesarSecuelas(this.datos)];
       if (ecos.length > 0) {
         this.datos.eventosPendientes = [...(this.datos.eventosPendientes || []), ...ecos];
       }

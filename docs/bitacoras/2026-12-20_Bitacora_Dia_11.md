@@ -73,3 +73,9 @@
 - La pantalla del dilema del Lutier (`js/modulos/modal_lutier.js`, lógica en `js/mundo/dilema_lutier.js`) ya existe: aparece la noche del día 150 con sus tres opciones (patrulla, trabajo, perdón con donación), cada una con su resultado, su eco y el Tao Te Ching. Si se le perdona, a los 55 días vuelve con cinco músicos (El Lago de los Cisnes) y se queda a vivir: +1 de ánimo cada 3 días.
 - En la Radio, nueva sección «Ecos del Yermo» con lo que ya se escuchó. Corregido "Ten paciencia, Prota": ahora usa el nombre si la persona lo dio.
 - Versión 3.21.0.
+
+### 📍 [11. RUTAS DE DECISIÓN: ECOS POR OPCIÓN Y GENTE QUE VUELVE (CLAUDIA)]
+- Pedido del Director: «hay que hacer como una ruta, un sistema de decisiones para que funcionen los ecos… Tomo la A, dentro de tantos días sale este eco. Tomo la B… Y de repente afecte otra cosa más adelante». Y antes: «Si ayudas a las personas… esas personas puede que vuelvan y te ayuden».
+- Tres eventos semanales ya tienen eco por opción: el chatarreo disputado, el caminante hambriento y la lona rasgada (primera visita de los Verdes). Basta con poner `eco: '<id>'` en la rama del evento; el texto vive en `js/data/ecos_catalogo.js`.
+- Nuevo en el catálogo: la «secuela», lo que vuelve después haya radio o no. Si compartiste con el chatarrero, a los 25 días vuelve con clavos y alambre; si le hiciste caldo al caminante, a los 40 días te manda semillas desde Los Sauces.
+- Partituras actualizadas en `docs/ECOS_DE_RADIO.md`. Versión 3.22.0.

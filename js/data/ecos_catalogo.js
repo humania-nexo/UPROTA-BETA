@@ -12,10 +12,14 @@
  * - dias:      a cuántos días de la decisión suena (si aún no hay radio, espera a que la haya).
  * - texto:     lo que dice la radio. Nunca nombra a la persona.
  * - grabacion: ruta del audio cuando el Director lo grabe (null = solo texto).
- * - despues:   (opcional) qué más cambia en la historia por esa decisión.
+ * - despues:   (opcional) en palabras, qué más cambia en la historia por esa decisión.
+ * - secuela:   (opcional) lo que vuelve después, suene o no la radio:
+ *              { dias, titulo, npc, icono, texto, efecto { recurso: n } }.
+ *              Así «si ayudas, esas personas pueden volver y ayudarte» (Director, 20 dic).
  *
- * Para sumar un evento nuevo: agregar sus opciones aquí y, al decidir, llamar a
- * EcosRadioEngine.registrarDelCatalogo(datos, id).
+ * Para sumar un evento nuevo: agregar sus opciones aquí. En un evento semanal basta con
+ * poner `eco: '<id>'` en su rama preparado/sinPreparar (js/data/eventos_semanales.js);
+ * en otro tipo de decisión, llamar a EcosRadioEngine.registrarDelCatalogo(datos, id).
  */
 
 import { DIALOGOS_LUTIER } from './dialogos_lutier.js';
@@ -42,9 +46,85 @@ const ecosLutier = (DIALOGOS_LUTIER.opciones || [])
   })
   .filter(Boolean);
 
+const EMO = 'assets/sprites/emojis/';
+
+/** Eventos semanales con decisión. «A» = te preparaste / ofreciste; «B» = no. */
+const ecosSemanales = [
+  // ── El chatarreo disputado (nivel 2) ──
+  {
+    id: 'chatarreo_compartir',
+    evento: 'El chatarreo disputado (nivel 2)',
+    opcion: 'A · Ofrecerle agua y comida primero',
+    dias: 12,
+    texto: '«Desde el mercado del cruce: un chatarrero anda repartiendo cobre a mitad de precio a quien le ofrece agua antes de regatear. Dice que alguien se lo enseñó en la quebrada.»',
+    grabacion: null,
+    despues: 'A los 25 días el chatarrero vuelve con clavos y un rollo de alambre.',
+    secuela: {
+      dias: 25,
+      titulo: 'El chatarrero vuelve',
+      npc: 'Un chatarrero',
+      icono: EMO + 'objetos/emoji_cable_empalme.png',
+      texto: 'El chatarrero del cruce se asomó a tu cerca con su carrito. «No me olvido de un vaso de agua», dijo, y te dejó una bolsa de clavos y un rollo de alambre. No quiso nada a cambio.',
+      efecto: { clavos: 8, moral: 1 }
+    }
+  },
+  {
+    id: 'chatarreo_disputa',
+    evento: 'El chatarreo disputado (nivel 2)',
+    opcion: 'B · Discutir por la bobina',
+    dias: 12,
+    texto: '«Aviso de la caravana: en el cruce hubo pleitos por chatarra. Los comerciantes piden resolver con trueque, no a gritos. Nadie gana una pelea por cobre.»',
+    grabacion: null
+  },
+  // ── El caminante hambriento (nivel 3) ──
+  {
+    id: 'caminante_caldo',
+    evento: 'El caminante hambriento (nivel 3)',
+    opcion: 'A · Dejarle listo un caldo',
+    dias: 20,
+    texto: '«Noticias de Los Sauces: llegó un joven que cruzó la quebrada descalzo y hoy camina con sandalias de tela. Ahora enseña a leer a los niños a la sombra del molino.»',
+    grabacion: null,
+    despues: 'A los 40 días te manda, con alguien de la caravana, una bolsita de semillas.',
+    secuela: {
+      dias: 40,
+      titulo: 'Un encargo desde Los Sauces',
+      npc: 'La caravana',
+      icono: EMO + 'objetos/emoji_mochila.png',
+      texto: 'Una mujer de la caravana se detuvo en tu puerta: «Te manda esto un muchacho de Los Sauces, el de las sandalias». Era una bolsita de semillas y una nota: «Gracias por el caldo».',
+      efecto: { provisiones: 3, moral: 2 }
+    }
+  },
+  {
+    id: 'caminante_agua',
+    evento: 'El caminante hambriento (nivel 3)',
+    opcion: 'B · Sin caldo, solo agua y sombra',
+    dias: 20,
+    texto: '«Noticias de Los Sauces: un caminante llegó contando que alguien le dio agua de su propia botella. Hasta en el Yermo hay quien comparte lo poco que tiene.»',
+    grabacion: null
+  },
+  // ── La lona rasgada (nivel 5, primera visita de los Verdes) ──
+  {
+    id: 'lona_luz',
+    evento: 'La lona rasgada (nivel 5)',
+    opcion: 'A · Dejar la luz encendida',
+    dias: 10,
+    texto: '«Sierra-Uno en 104.5: varios refugios del valle reportan siluetas que se detienen justo donde empieza la luz. Nadie ha salido herido. Elena pregunta: ¿y si no vienen por nosotros?»',
+    grabacion: null
+  },
+  {
+    id: 'lona_oscuro',
+    evento: 'La lona rasgada (nivel 5)',
+    opcion: 'B · Sin luz esa noche',
+    dias: 10,
+    texto: '«Sierra-Uno en 104.5: en varios refugios amanecieron tanques abiertos con cortes como de ramas. Solo falta agua, nunca comida. Elena pregunta: ¿qué buscan realmente?»',
+    grabacion: null
+  }
+];
+
 export const ECOS_CATALOGO = [
-  ...ecosLutier
-  // Próximos: donar excedentes, el caminante hambriento, el chatarrero…
+  ...ecosLutier,
+  ...ecosSemanales
+  // Próximo: donar excedentes a quien llega (idea del Director, 20 dic).
 ];
 
 export function ecoDelCatalogo(id) {
