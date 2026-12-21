@@ -16,7 +16,7 @@ export const TRANSMISIONES_RADIO = [
     resumen: 'El Director emite su primer llamado general a los supervivientes del valle desde la cabina central.',
     transcripcion: `[Estática suave de onda corta... 'Click' de interruptor PTT]
 
-«Probando modulación en los siete punto doscientos megaciclos... Buenas noches a todos en la quebrada. Les habla el Director desde la estación central de Yermo Radio en 104.5 MHz. Si estás escuchando esto al lado de tu estufa o con el auricular de tapón pegado a la oreja: no estás solo.
+«Probando modulación en los siete punto doscientos megaciclos... Buenas noches a todos en la quebrada. Les habla el Director desde la estación central de Pakari Radio en 104.5 MHz. Si estás escuchando esto al lado de tu estufa o con el auricular de tapón pegado a la oreja: no estás solo.
 
 La primera ley del Yermo no es pelear, es poner orden. Cuida tu agua antes de que pegue el mediodía. Asegura tu leña seca antes de que caiga el sol. Si estás levantando tu refugio con cuatro tablas y lámina vieja, mantén el fuego bajo para no llamar miradas innecesarias.
 

@@ -121,14 +121,14 @@ export const MUSICA_CHIPTUNE = {
     duracionTotalMs: 9200
   },
 
-  // 3. FRECUENCIA 104.5 MHz (Jingle de Yermo Radio — 110 BPM, Sol Mayor con 7ma)
+  // 3. FRECUENCIA 104.5 MHz (Jingle de Pakari Radio — 110 BPM, Sol Mayor con 7ma)
   // Carácter: Cortinilla analógica retro de 3.2 segundos tras el conmutador PTT.
   frecuencia_104_5: {
     id: 'frecuencia_104_5',
     titulo: 'Frecuencia 104.5 MHz',
     bpm: 110,
     dutyCycle: 0.50,
-    descripcion: 'Jingle de apertura para las transmisiones de Elena en Yermo Radio.',
+    descripcion: 'Jingle de apertura para las transmisiones de Elena en Pakari Radio.',
     canales: {
       lead: [
         { f: NOTAS.G4, d: 0.12, t: 0 },

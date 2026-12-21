@@ -35,7 +35,7 @@ La mayoría de las aplicaciones de productividad comerciales fallan por tres mot
 graph TD
     A["👤 Jugador / Náufrago"] --> B["🧭 Tablón de Hábitos (Sendas)"]
     A --> C["🏕️ El Hogar (Diorama Evolutivo)"]
-    A --> D["📻 Yermo Radio & Calma (104.5 MHz)"]
+    A --> D["📻 Pakari Radio & Calma (104.5 MHz)"]
     A --> E["⚓ Faros de Ahorro & Tiempo"]
     
     B --> F["📊 Torta de Equilibrio (21 Días)"]
@@ -97,7 +97,7 @@ Diseñado para dominar metas financieras y compromisos vitales a mediano y largo
 
 ---
 
-### 📻 Módulo V: Yermo Radio (104.5 MHz) & Paisajes de Calma (0 KB)
+### 📻 Módulo V: Pakari Radio (104.5 MHz) & Paisajes de Calma (0 KB)
 * **La Cabina del Director:** 7 transmisiones radiofónicas estructuradas para ser locutadas con voz humana natural y moduladores de voz (Don Chui, Elena, Doña Concha, Bebé Fitolantro).
 * **Sintetizador Web Audio Procedural:**
   - *🪵 El Fogón de Mezquite:* Crujidos estocásticos que inducen relajación.

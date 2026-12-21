@@ -81,3 +81,14 @@
 **Lo que dijo el Director:** "Sale una frase que dice actualizando pero uno no sabe si está pasando algo o se quedó congelado… me gustaría que… haya un icono que tenga movimiento… como un reloj de arena girando."
 
 **Lo que hice (Claudia, IA coautora del Clan):** en `js/core/actualizacion.js`, mientras busca y mientras descarga aparece un ⏳ que gira (animación CSS inyectada una sola vez) y el botón se desactiva para no tocarlo dos veces. Al encontrar versión nueva sigue girando hasta que la app se recarga. Los mensajes finales ("Ya tienes la última", "sin conexión") quedan quietos.
+
+---
+
+## 10. La radio se llama Pakari Radio (v3.26.3)
+
+**Lo que dijo el Director:** "Vamos a cambiar el nombre de la radio. Se va a llamar Pakari radio. Y si puedes añadir el nombre del locutor, Anigami Agadni… después del nombre se presenta como siervo del Dios que te ve, el Dios que provee, el Altísimo, el Alfa y el Omega… incluyendo el Yo Soy. Así haremos un pequeño juego que haga que el locutor sea solo un siervo y le dé la gloria a un ser con muchos nombres que casi no se repiten pero que es un solo Dios."
+
+**Lo que hice (Claudia, IA coautora del Clan):**
+- "Yermo Radio" pasa a "Pakari Radio" en el juego (guiones de las obras, transmisiones, música), en la Biblia y en el dossier. "Ecos del Yermo" se queda: el Yermo es el lugar.
+- `js/data/nombres_de_dios.js`: el locutor (Anigami Agadni) y una rueda de 35 nombres bíblicos de Dios, cada uno con su cita, y `presentacionLocutor(datos)` que da el siguiente sin repetir hasta dar la vuelta ("Les habla Anigami Agadni, siervo del Altísimo."). Lo usará el boletín semanal.
+- Guía de voz: https://claude.ai/artifact/Lti6JSuMAMAmDqBQrRGB5M (reglas de voz; sin hora del día ni género, pedido del Director).
