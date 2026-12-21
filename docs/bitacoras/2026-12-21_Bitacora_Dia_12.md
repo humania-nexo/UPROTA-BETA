@@ -94,3 +94,15 @@
 - Guía de voz: https://claude.ai/artifact/Lti6JSuMAMAmDqBQrRGB5M (reglas de voz; sin hora del día ni género, pedido del Director).
 
 **Añadido (v3.26.4), a pedido del Director:** "Por supuesto también estaría Adonai, YHVE, Rafa, Jireh… y todos esos." La rueda suma 16 nombres en hebreo con su significado (Adonai, Yahvé, Elohim, El Roí, Jehová Jireh, Rafa, Nisi, Shalom, Raah, Tsidkenu, Sama, Sabaot, Mekadesh, El Shaddai, El Elyón, El Olam): 51 en total. La rueda intercala uno en español y uno en hebreo.
+
+---
+
+## 11. Los guiones de Pakari Radio, con carisma (v3.27.0)
+
+**Lo que dijo el Director:** "Me gustaría que me ayudaras creando guiones con buenas frases motivadoras, con frases alegres también, con cierto carisma… que no sea tampoco una copia de un coach motivacional, sino que guarde su estilo de radio." Y después: "Debemos evitar el uso horario… hablar a un sexo específico… las narraciones deben servir para cualquier hora y para cualquier persona." Y: "Añade en las noticias… cosas que alienten a compartir, a trabajar en grupo… que hay gente buena en el mundo."
+
+**Lo que hice (Claudia, IA coautora del Clan):**
+- Guía de voz en https://claude.ai/artifact/Lti6JSuMAMAmDqBQrRGB5M: el locutor (Anigami Agadni), "lo pequeño es noticia", humor de sobreviviente, secciones fijas, anuncios falsos, buenas noticias de la comunidad, sin hora del día ni género.
+- Reescritas con ese estilo las 16 lecciones de taller (`guionRadio` en `js/data/proyectos_refugio.js`), los 12 ecos del catálogo, los 8 ecos de las visitas necesitadas y los 3 del Lutier. Los pasos de seguridad no cambian.
+- `docs/GUIONES_PAKARI_RADIO.md`: todos los guiones juntos, listos para grabar, generados desde el código con `tools/radio/generar_guiones.mjs`.
+- Falta: el boletín semanal desde el día 185 y las 8 transmisiones del Clan.

@@ -54,18 +54,18 @@ const ecosSemanales = [
   // ── Los rastreadores (nivel 6) ──
   {
     id: 'rastreadores_no', evento: 'Los rastreadores (nivel 6)', opcion: 'A · Decir que en tu refugio no se caza a nadie', dias: 14,
-    texto: '«Sierra-Uno: la patrulla del valle informa que varios refugios de la quebrada se negaron a poner trampas. Desde entonces, dicen, el canto de las noches se oye más tranquilo.»',
+    texto: '«[estática] Pakari Radio, 104.5, con una noticia que nos dio gusto. La patrulla del valle dice que varios refugios de la quebrada se negaron a poner trampas en el arroyo. Así nomás: no, gracias. Y desde entonces, cuentan, el monte se oye más tranquilo. A veces la paz empieza con un no bien dicho.»',
     grabacion: null
   },
   {
     id: 'rastreadores_silencio', evento: 'Los rastreadores (nivel 6)', opcion: 'B · No decir nada', dias: 14,
-    texto: '«Sierra-Uno: en el arroyo aparecieron cepos cerrados con fibras verdes en los dientes. Nadie sabe qué cayó. Elena pide: antes de poner una trampa, pregúntense qué quieren atrapar.»',
+    texto: '«Pakari Radio, 104.5. Elena nos manda un reporte raro desde Sierra-Uno: en el arroyo aparecieron trampas cerradas, con fibras verdes atoradas en los dientes. Nadie sabe qué cayó. [pausa] Elena deja una pregunta, y yo se las paso: antes de poner una trampa, pregúntate qué quieres atrapar.»',
     grabacion: null
   },
   // ── La Caravana de la Sal (nivel 7) ──
   {
     id: 'caravana_trueque', evento: 'La Caravana de la Sal (nivel 7)', opcion: 'A · Preparar comida para el trueque', dias: 10,
-    texto: '«Noticias de la Caravana de la Sal: en la quebrada hay un refugio que ya tiene comida de sobra para cambiar. Recomiendan llegar con sal y paciencia.»',
+    texto: '«Noticias de la Caravana de la Sal, que pasó por la estación y nos dejó un costalito, gracias. Dicen los caravaneros que en la quebrada hay un refugio que ya tiene comida de sobra para cambiar. ¡De sobra, gente! Recomiendan llegar con sal y con paciencia. Y yo agrego: con hambre, que dicen que ahí se come bien.»',
     grabacion: null
   },
   // ── El chatarreo disputado (nivel 2) ──
@@ -74,7 +74,7 @@ const ecosSemanales = [
     evento: 'El chatarreo disputado (nivel 2)',
     opcion: 'A · Ofrecerle agua y comida primero',
     dias: 12,
-    texto: '«Desde el mercado del cruce: un chatarrero anda repartiendo cobre a mitad de precio a quien le ofrece agua antes de regatear. Dice que alguien se lo enseñó en la quebrada.»',
+    texto: '«Desde el mercado del cruce, una historia que me alegró el café. Hay un chatarrero que anda dando cobre a mitad de precio a quien le ofrezca agua antes de regatear. Dice que alguien se lo enseñó en la quebrada. Así se contagian las cosas buenas: de vaso en vaso.»',
     grabacion: null,
     despues: 'A los 25 días el chatarrero vuelve con clavos y un rollo de alambre.',
     secuela: {
@@ -91,7 +91,7 @@ const ecosSemanales = [
     evento: 'El chatarreo disputado (nivel 2)',
     opcion: 'B · Discutir por la bobina',
     dias: 12,
-    texto: '«Aviso de la caravana: en el cruce hubo pleitos por chatarra. Los comerciantes piden resolver con trueque, no a gritos. Nadie gana una pelea por cobre.»',
+    texto: '«Aviso de la caravana: en el cruce hubo pleito por chatarra. Gritos, empujones, un carrito volteado. Los comerciantes piden resolver con trueque y no a gritos. Y desde aquí lo firmamos: nadie gana una pelea por cobre. Todos pierden el día.»',
     grabacion: null
   },
   // ── El caminante hambriento (nivel 3) ──
@@ -100,7 +100,7 @@ const ecosSemanales = [
     evento: 'El caminante hambriento (nivel 3)',
     opcion: 'A · Dejarle listo un caldo',
     dias: 20,
-    texto: '«Noticias de Los Sauces: llegó un joven que cruzó la quebrada descalzo y hoy camina con sandalias de tela. Ahora enseña a leer a los niños a la sombra del molino.»',
+    texto: '«[cortina] Noticias de Los Sauces, y esta me la guardé para el final porque es de las buenas. Llegó un muchacho que cruzó la quebrada descalzo. Hoy camina con sandalias de tela y enseña a leer a los niños a la sombra del molino. [pausa] Un plato de caldo, gente. A veces eso es todo lo que hace falta para que alguien siga caminando.»',
     grabacion: null,
     despues: 'A los 40 días te manda, con alguien de la caravana, una bolsita de semillas.',
     secuela: {
@@ -117,7 +117,7 @@ const ecosSemanales = [
     evento: 'El caminante hambriento (nivel 3)',
     opcion: 'B · Sin caldo, solo agua y sombra',
     dias: 20,
-    texto: '«Noticias de Los Sauces: un caminante llegó contando que alguien le dio agua de su propia botella. Hasta en el Yermo hay quien comparte lo poco que tiene.»',
+    texto: '«Noticias de Los Sauces: un caminante llegó contando que en el camino alguien le dio agua de su propia botella. De la suya, no de la que le sobraba. Hasta en el Yermo hay quien comparte lo poco que tiene. Y eso, aquí, es noticia de primera plana.»',
     grabacion: null
   },
   // ── La lona rasgada (nivel 5, primera visita de los Verdes) ──
@@ -126,7 +126,7 @@ const ecosSemanales = [
     evento: 'La lona rasgada (nivel 5)',
     opcion: 'A · Dejar la luz encendida',
     dias: 10,
-    texto: '«Sierra-Uno en 104.5: varios refugios del valle reportan siluetas que se detienen justo donde empieza la luz. Nadie ha salido herido. Elena pregunta: ¿y si no vienen por nosotros?»',
+    texto: '«Pakari Radio, 104.5. Elena reporta desde Sierra-Uno algo que no nos deja de dar vueltas: varios refugios del valle vieron siluetas que se detienen justo donde empieza la luz. Ahí se paran. Ni un paso más. Nadie ha salido herido. [pausa] Elena pregunta, y yo con ella: ¿y si no vienen por nosotros?»',
     grabacion: null
   },
   {
@@ -134,7 +134,7 @@ const ecosSemanales = [
     evento: 'La lona rasgada (nivel 5)',
     opcion: 'B · Sin luz esa noche',
     dias: 10,
-    texto: '«Sierra-Uno en 104.5: en varios refugios amanecieron tanques abiertos con cortes como de ramas. Solo falta agua, nunca comida. Elena pregunta: ¿qué buscan realmente?»',
+    texto: '«Pakari Radio, 104.5. Reporte de Elena: en varios refugios amanecieron tanques abiertos, con cortes como de ramas. Y aquí viene lo raro: solo falta agua. La comida, intacta. [pausa] ¿Qué andan buscando de verdad? Si alguien tiene una idea, la radio escucha.»',
     grabacion: null
   }
 ];
@@ -158,18 +158,18 @@ const ecosVisitas = VISITAS_NECESITADAS.flatMap(v => [
 const ecosFinales = [
   {
     id: 'bebedero_si', evento: 'El bebedero (nivel 9)', opcion: 'A · Dejarles agua afuera de la cerca', dias: 7,
-    texto: '«Sierra-Uno, mensaje extraño: un refugio de la quebrada dejó de ser atacado. Dicen que les dejaron agua afuera, y que desde entonces por las noches se oye cantar cerca de la cerca, como una canción de cuna.»',
+    texto: '«[estática] Mensaje extraño en la red, y se los leo tal cual: un refugio de la quebrada dejó de ser molestado. Dicen que les dejaron agua afuera de la cerca. Y que desde entonces, cerca de la cerca, se oye cantar algo parecido a una canción de cuna. [pausa] Yo no sé ustedes, pero a mí se me enchinó la piel.»',
     grabacion: null,
     despues: 'Termina el asedio: los Verdes ya no fuerzan el muro. La decisión queda guardada para los finales.'
   },
   {
     id: 'vecino_ayuda', evento: 'El refugio del otro lado (nivel 10)', opcion: 'A · Mandarles agua y semillas', dias: 5,
-    texto: '«Red de refugios, reporte de la noche: el refugio de la loma ya tiene cisterna nueva y sembró las semillas que le llegaron de la quebrada. Dicen que el primer jitomate tendrá nombre.»',
+    texto: '«Reporte de la red de refugios: el refugio de la loma ya tiene cisterna nueva y sembró las semillas que le llegaron de la quebrada. Dicen que al primer jitomate le van a poner nombre. Yo propongo uno, pero me lo guardo. Gracias a quien mandó esas semillas. La red se nota cuando alguien la jala.»',
     grabacion: null
   },
   {
     id: 'vecino_red', evento: 'El refugio del otro lado (nivel 10)', opcion: 'B · No alcanzaste a mandar nada', dias: 5,
-    texto: '«Red de refugios, reporte de la noche: el refugio de la loma salió adelante con lo que mandaron entre todos. Nadie solo, nunca más.»',
+    texto: '«Reporte de la red de refugios: el refugio de la loma salió adelante con lo que mandaron entre todos. Un poquito de aquí, un poquito de allá, y alcanzó. Eso es una red, gente: nadie carga solo. Nunca más.»',
     grabacion: null
   }
 ];
