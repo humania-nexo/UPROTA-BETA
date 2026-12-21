@@ -15,6 +15,7 @@ import { ModalSaludo, ModalCachorro, ModalPersonasEspeciales } from './modulos/m
 import { ModalDilemaLutier } from './modulos/modal_lutier.js';
 import { ModalDespedida } from './modulos/modal_despedida.js';
 import { ModalVisitaNecesitada } from './modulos/modal_visita.js';
+import { ModalPaqueteAyuda, ModalVendedorEnclave } from './modulos/modal_tratos.js';
 import { ModalFuncionNueva } from './modulos/modal_funcion_nueva.js';
 import { ColaModales } from './modulos/cola_modales.js';
 import { ModalModuloNuevo } from './modulos/modal_modulo_nuevo.js';
@@ -106,6 +107,8 @@ class App {
       () => ModalDilemaLutier.mostrarSiCorresponde(),
       () => ModalDespedida.mostrarSiCorresponde(),
       () => ModalVisitaNecesitada.mostrarSiCorresponde(),
+      () => ModalVendedorEnclave.mostrarSiCorresponde(),
+      () => ModalPaqueteAyuda.mostrarSiCorresponde(),
       () => ModalCachorro.mostrarSiCorresponde(),
       () => ModalPersonasEspeciales.mostrarSiCorresponde(),
       () => ModalModuloNuevo.mostrarSiCorresponde(),

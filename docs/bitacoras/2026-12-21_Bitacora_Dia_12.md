@@ -148,3 +148,17 @@
 - Si quien se despidió vuelve otro día, Don Chui le da la bienvenida ("aquí volver nunca es retroceder") y el camino sigue.
 - Cada senda cuenta ahora sus marcas del año (`totalMarcas`), porque el historial se recorta a 28 días.
 - Los botones de opción del Lutier, de las visitas y de la carta se veían en dos columnas angostas en el celular; ahora ocupan todo el ancho.
+
+---
+
+### 📍 [ENTRADA 15 - PAQUETES DE AYUDA Y EL VENDEDOR DEL ENCLAVE (CLAUDIA)]
+**v3.30.0**
+
+**Lo que pidió el Director (cita literal):** "con lo que sobre, también podemos hacer paquetes de ayudas que el jugador pueda decidir donar parte de lo que tiene, y que esta actividad se promueva en radio... Don Chuy debería estar vinculado a la radio, entonces cuando él visite y traiga algo, también uno puede presionar la opción de donar algunas cosas que tenga en excedente... el juego debería tener un algoritmo que elija y habilite un botón de donar alguna cosa que haya en excedente."
+
+**Lo que hice (Claudia, IA coautora del Clan):**
+- `js/mundo/paquetes_ayuda.js` + `js/data/paquetes_ayuda.js` + `js/modulos/modal_tratos.js`.
+- El algoritmo: el día en que Don Chui pasa a saludar (desde el día 20 y el nivel 2, como mucho cada 10 días) mide lo que sobra de verdad. En comida y agua, lo que pasa de la reserva que pide el siguiente nivel más un margen. En tablas y clavos, lo que pasa de lo que piden las obras activas más un margen. Elige hasta dos cosas, las que más sobran, y Don Chui ofrece "🤝 Donar" o "Esta vez no". Nunca deja corto.
+- Cada cosa va a una causa de vecinos de la radio: la comida al comedor de Los Sauces, el agua al Valle Bajo, las tablas a la escuelita, los clavos a los abuelos Ochoa. Donar da +1 de ánimo, y días después la radio cuenta en qué se usó, sin decir quién donó.
+- La radio promueve: cada boletín trae la "Colecta de la semana" y Don Chui dice que salió en Pakari Radio (solo si ya hay radio).
+- Vendedor del Enclave (nivel 7, cada 14 días): un comerciante de la Caravana de la Sal compra solo una parte de la comida que sobra (hasta 6 raciones) y paga con una pieza o herramienta que te falta para tus obras. Si aun así sobra, se lo dice.

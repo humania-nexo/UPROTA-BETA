@@ -24,6 +24,7 @@ import { MESA_TRABAJO, PROYECTOS_POR_NIVEL, DEFENSAS, CONSERVAS } from '../data/
 import { EVENTOS_SEMANALES } from '../data/eventos_semanales.js';
 import { conoceA } from '../core/conocidos.js';
 import { fechaLocal } from '../core/fecha.js';
+import { PaquetesAyudaEngine, NIVEL_PAQUETES } from './paquetes_ayuda.js';
 
 const MAX_ARCHIVO = 12;
 
@@ -105,15 +106,19 @@ export class BoletinSemanalEngine {
     const presentacion = presentacionLocutor(datos);
     const noticias = BUENAS_NOTICIAS.filter(n => !n.requiere || conoceA(datos, n.requiere));
     const noticia = this.rotar(b, 'noticia', noticias);
+    const parte = this.armarParte(datos, b);
     return {
+      parte,
       numero: b.numero,
       cita: presentacion.cita,
       parrafos: [
         `${entrada} ${presentacion.texto}`,
         PASO_AL_PARTE,
-        ...this.armarParte(datos, b),
+        ...parte,
         PASO_COMUNIDAD,
         noticia.texto,
+        // Idea del Director: la radio promueve las colectas que Don Chui recoge en los refugios
+        ...((datos.nivelRefugio || 0) >= NIVEL_PAQUETES ? [PaquetesAyudaEngine.colectaDeLaSemana(datos)] : []),
         `${PASO_ANUNCIO} ${this.rotar(b, 'anuncio', ANUNCIOS)}`,
         `${this.rotar(b, 'clima', CLIMA)} [pausa]`,
         CIERRES[(b.numero - 1) % CIERRES.length]
@@ -132,11 +137,13 @@ export class BoletinSemanalEngine {
     if (dia < b.proximo) return [];
     const boletin = this.armar(datos);
     boletin.dia = dia;
+    const parteAviso = boletin.parte;
+    delete boletin.parte; // en el archivo basta con los párrafos
     b.proximo = dia + 7;
     datos.radio.boletines.push(boletin);
     if (datos.radio.boletines.length > MAX_ARCHIVO) datos.radio.boletines.splice(0, datos.radio.boletines.length - MAX_ARCHIVO);
     // El aviso trae un adelanto (el parte); el boletín completo se lee en la pestaña Radio
-    const parte = boletin.parrafos.slice(2, -5).map(p => p.replace(/\s*\[(cortina|pausa|estática)\]\s*/g, ' ').trim());
+    const parte = parteAviso.map(p => p.replace(/\s*\[(cortina|pausa|estática)\]\s*/g, ' ').trim());
     return [{
       id: 'boletin_' + boletin.numero,
       titulo: `Pakari Radio: boletín n.º ${boletin.numero}`,
