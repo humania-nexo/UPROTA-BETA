@@ -28,7 +28,7 @@ export const DIALOGOS_LUTIER = {
       textoResolucion: 'La patrulla agradece la alerta y se lleva al anciano atado de manos. Uno de los guardias te entrega un puñado de clavos como recompensa cívica. Esa noche, el silencio del refugio se siente más frío y pesado de lo habitual.',
       ecoRadio: {
         diaDesfase: 20,
-        texto: '«Boletín policial de la quebrada: Se informa de la muerte por neumonía de un anciano no identificado en las celdas de detención del puesto sur. Portaba únicamente una gubia de tallar y un boceto de partituras.»'
+        texto: '«[estática] Pakari Radio, 104.5. Hoy nos toca una noticia triste, y la vamos a decir con respeto. En las celdas del puesto sur murió de neumonía un anciano sin nombre. Llevaba solo una gubia de tallar y unas partituras. [pausa] No sabemos quién era. Pero alguien que guarda partituras en el Yermo era alguien que todavía esperaba algo. Un minuto de silencio, gente. [pausa]»'
       },
       bloqueaOrquesta: true
     },
@@ -47,7 +47,7 @@ export const DIALOGOS_LUTIER = {
       textoResolucion: 'El anciano acepta con la cabeza baja. Durante tres días trabaja con dedicación absoluta cepillando madera y reparando vigas. Al caer la tarde del tercer día, toma sus dos tablones ganados con el sudor de su frente, te da las gracias con una reverencia sobria y se marcha hacia los cerros.',
       ecoRadio: {
         diaDesfase: 30,
-        texto: '«Noticias de la Caravana del Norte: Se reporta la inauguración de una pequeña escuela de música en el asentamiento de Los Sauces, dirigida por un maestro lutier que reconstruyó instrumentos con madera de la quebrada.»'
+        texto: '«Noticias de la Caravana del Norte: en Los Sauces se abrió una escuelita de música. La dirige un viejo lutier que arma instrumentos con madera de la quebrada. Dicen que pagó una deuda trabajando, y que con lo que aprendió ahí se le ocurrió enseñar. Las segundas oportunidades también suenan.»'
       },
       bloqueaOrquesta: false,
       regresoOrquesta: false
@@ -69,7 +69,7 @@ export const DIALOGOS_LUTIER = {
       textoResolucion: 'El anciano se queda atónito. Las lágrimas le surcan el rostro arrugado. Pone sus manos temblorosas sobre tus hombros y promete solemnemente: «Que la tierra me trague si olvido esta nobleza. La música volverá a sonar en este patio, te lo juro por la memoria de los que ya no están».',
       ecoRadio: {
         diaDesfase: 15,
-        texto: '«Sierra-Uno en 104.5 MHz: Rumores hermosos cruzan los campamentos... Dicen que una pequeña orquesta de cuerdas está ensayando en las ruinas del teatro municipal. Parece que el arte no murió en el Colapso.»'
+        texto: '«[estática] …y ahora, un chisme. De los buenos. [pausa] Unos caravaneros que pasaron por el viejo teatro juran que oyeron violines. Violines, gente. En el Yermo. Yo pensé que el sol les había pegado de más, pero son tres caravanas diciendo lo mismo. Cuentan que un viejito los dirige con una batuta de mezquite, y que la madera de los instrumentos se la regaló alguien. Nadie sabe quién. [pausa] Lo que sí sé es esto: alguien, en algún refugio, tuvo un pedazo de madera y en vez de hacer leña, hizo música. Si fuiste tú, no digas nada. La radio guarda el secreto.»'
       },
       bloqueaOrquesta: false,
       regresoOrquesta: true,
