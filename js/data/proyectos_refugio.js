@@ -110,6 +110,15 @@ export const PIEZAS = {
   pie_semillas_red: { img: 'assets/sprites/emojis/objetos/emoji_semillas.png', nombre: 'Semillas para repartir', lugares: ['despensas'], desc: 'Las mejores de tu huerto, guardadas para otros refugios.' },
   // Defensas sin armas (niveles 6 a 8)
   pie_alambre_cerca: { img: 'assets/sprites/emojis/objetos/emoji_alambre_rollo.png', nombre: 'Alambre liso para cerca (un rollo)', lugares: ['casas'], desc: 'De un rancho abandonado. Liso, sin púas: marca el límite sin lastimar.' },
+  // Conservas (idea del Director, 21 dic): saber guardar la comida sin refrigerador
+  pie_sal_gruesa: { img: 'assets/sprites/emojis/naturaleza/emoji_sal_salero.png', nombre: 'Costal de sal gruesa (unos 3 kg)', lugares: ['despensas'], desc: 'Sal de grano, sin yodo. Es la que sirve para salar: la fina se apelmaza.' },
+  pie_cajon_salazon: { img: 'assets/sprites/emojis/objetos/emoji_caja_madera.png', nombre: 'Cajón de madera con rendijas', lugares: ['casas'], desc: 'Un cajón de fruta: por las rendijas escurre la salmuera que suelta el pescado.' },
+  pie_piedra_prensa: { img: 'assets/sprites/emojis/objetos/emoji_piedras.png', nombre: 'Piedra lisa y pesada', lugares: ['riachuelo'], desc: 'Del fondo del riachuelo, bien lavada. Prensa el pescado mientras se sala.' },
+  pie_frasco_1: { img: 'assets/sprites/emojis/emociones/emoji_frasco_posion.png', nombre: 'Frasco de vidrio con tapa (1 de 3)', lugares: ['casas', 'despensas'], desc: 'De boca ancha, sin despostilladuras y con su tapa de rosca.' },
+  pie_frasco_2: { img: 'assets/sprites/emojis/emociones/emoji_frasco_posion.png', nombre: 'Frasco de vidrio con tapa (2 de 3)', lugares: ['casas', 'despensas'], desc: 'Otro igual. Revisa que la tapa cierre sin hueco.' },
+  pie_frasco_3: { img: 'assets/sprites/emojis/emociones/emoji_frasco_posion.png', nombre: 'Frasco de vidrio con tapa (3 de 3)', lugares: ['casas', 'despensas'], desc: 'El tercero. Con tres ya tienes una tanda de encurtidos.' },
+  pie_vinagre: { img: 'assets/sprites/emojis/emociones/emoji_frasco_posion.png', nombre: 'Garrafa de vinagre blanco', lugares: ['despensas'], desc: 'Que diga 5% de acidez en la etiqueta. El vinagre es el que conserva.' },
+  pie_olla_honda: { img: 'assets/sprites/emojis/objetos/emoji_olla_hervir.png', nombre: 'Olla honda con tapa', lugares: ['casas'], desc: 'Que quepan los frascos parados y los cubra el agua al hervir.' },
   pie_latas_cerca: { img: 'assets/sprites/emojis/objetos/emoji_latas_alarma.png', nombre: 'Latas con piedritas', lugares: ['casas', 'despensas'], desc: 'Colgadas del alambre, suenan si alguien lo mueve.' },
   pie_focos_perimetro: { img: 'assets/sprites/emojis/objetos/emoji_foco_led.png', nombre: 'Focos LED de 12 V para el perímetro', lugares: ['casas'], desc: 'De camionetas y lámparas de campamento. Gastan poco.' },
   pie_cable_perimetro: { img: 'assets/sprites/emojis/objetos/emoji_cable_empalme.png', nombre: 'Cable largo para los focos', lugares: ['casas'], desc: 'Del tendido de una bodega. Que llegue a las cuatro esquinas.' },
@@ -594,3 +603,85 @@ export const DEFENSAS = [
   }
 ];
 
+
+/**
+ * Conservas (idea del Director, 21 dic 2026): aprender a guardar la comida sin
+ * refrigerador. Son opcionales, como las defensas: no suben el nivel, pero la
+ * despensa guarda más sin que se eche a perder (js/mundo/excedentes.js).
+ * Una a la vez, desde su nivel, y solo cuando ya hay Mesa de trabajo.
+ */
+export const CONSERVAS = [
+  {
+    id: 'proy_salazon',
+    desdeNivel: 2,
+    nombre: 'Salazón de pescado y carne',
+    icono: '🧂',
+    proponeNpc: 'Doña Concha',
+    conserva: true,
+    propuesta: 'Así lo guardaban mis abuelos en la costa, sin hielo y sin nada: sal, peso y paciencia.',
+    beneficio: 'Aprendes a salar y secar. La despensa guarda 8 raciones más sin que se echen a perder.',
+    recursos: { lena: 2 },
+    piezas: ['pie_sal_gruesa', 'pie_cajon_salazon', 'pie_piedra_prensa'],
+    herramientas: ['her_cuchillo'],
+    ficha: {
+      queEs: 'Una de las formas más viejas de guardar pescado y carne: la sal le saca el agua, y donde no hay agua no crecen los bichos que pudren la comida. Así se hace el bacalao, y en Sonora la carne seca de la machaca.',
+      comoFunciona: 'La sal jala el agua de la carne (por eso suelta un líquido, la salmuera) y deja un ambiente donde las bacterias no pueden vivir. Luego el aire y la sombra terminan de secarla. Seca y salada, aguanta semanas sin frío.',
+      materiales: ['Pescado o carne fresca (del día)', 'Sal gruesa de grano, sin yodo: más o menos 1 kilo por cada 3 kilos de pescado', 'Un cajón de madera con rendijas', 'Una tabla y una piedra pesada para prensar', 'Cuchillo bien afilado', 'Un trapo o malla fina contra las moscas'],
+      pasos: [
+        'Pescado: quítale tripas, agallas y cabeza, y ábrelo en mariposa por la panza para que quede plano. Carne: córtala en tiras delgadas, de un dedo de grueso, sin grasa.',
+        'Lávalo y sécalo bien con un trapo limpio.',
+        'Echa una capa de sal gruesa en el fondo del cajón. Acomoda el pescado con la piel hacia abajo y cúbrelo todo de sal. Repite capa sobre capa, y termina con sal.',
+        'Pon la tabla encima y la piedra sobre la tabla. El peso ayuda a sacar el agua.',
+        'Déjalo en un lugar fresco y a la sombra. Cada día tira la salmuera que escurre y, si hace falta, agrega sal. Un pescado delgado tarda de 3 a 5 días; uno grueso, una o dos semanas, hasta que se sienta firme.',
+        'Sácalo, sacúdele la sal y cuélgalo a la sombra, donde corra el aire, tapado con la malla. Déjalo de 3 a 7 días hasta que esté tieso y seco por dentro.',
+        'Guárdalo envuelto en tela o papel, en un lugar seco y fresco.',
+        'Para comerlo: remójalo en agua de 24 a 48 horas, cambiándole el agua 3 o 4 veces, para quitarle la sal. Luego cocínalo bien.'
+      ],
+      vidaReal: [
+        'Usa solo pescado o carne recién conseguidos. Si ya huele mal, no hay sal que lo salve.',
+        'Si al secar aparece moho, se pone pegajoso o huele a podrido, tíralo.',
+        'Que no le caigan moscas en ningún momento: siempre tapado con malla.',
+        'Es mucha sal: quien tenga presión alta debe remojarlo bien y comerlo con medida.',
+        'Siempre cocínalo antes de comerlo.'
+      ],
+      guionRadio: 'Yermo Radio, 104.5. Hoy, un saber de los abuelos: salar pescado. Ábranlo en mariposa, sin tripas. Una cama de sal gruesa, el pescado, más sal, y una piedra encima. Cada día tiran el agua que suelta. Cuando esté firme, a la sombra, con aire y tapado de las moscas. Seco, aguanta semanas sin hielo. Y antes de comerlo, un día entero en agua, cambiándola varias veces. Sal, peso y paciencia.'
+    }
+  },
+  {
+    id: 'proy_encurtidos',
+    desdeNivel: 3,
+    nombre: 'Encurtidos en frasco',
+    icono: '🫙',
+    proponeNpc: 'Doña Concha',
+    conserva: true,
+    propuesta: 'Junta tres frascos buenos y un poco de vinagre, y te enseño a guardar las verduras del huerto para cuando no haya.',
+    beneficio: 'Aprendes a encurtir en frascos sellados. La despensa guarda 8 raciones más sin que se echen a perder.',
+    recursos: { lena: 4 },
+    piezas: ['pie_frasco_1', 'pie_frasco_2', 'pie_frasco_3', 'pie_vinagre', 'pie_olla_honda'],
+    herramientas: ['her_cuchillo'],
+    ficha: {
+      queEs: 'Verduras guardadas en frascos con una mezcla caliente de vinagre, agua y sal, y luego selladas hirviendo los frascos en agua. Como los chiles en escabeche o los pepinillos.',
+      comoFunciona: 'El vinagre vuelve ácida la mezcla, y en lo ácido no pueden vivir las bacterias que echan a perder la comida. Al hervir los frascos cerrados, el aire de adentro sale y, al enfriarse, la tapa queda sellada al vacío: no entra nada nuevo. Bien sellado, aguanta meses sin refrigerador.',
+      materiales: ['Frascos de vidrio con tapa que cierre bien', 'Vinagre blanco de 5% de acidez', 'Agua limpia y sal (sin yodo, si se puede)', 'Verduras firmes y frescas: pepino, zanahoria, chile, cebolla, coliflor, ejotes o betabel', 'Para dar sabor: ajo, laurel, orégano, pimienta', 'Una olla honda con tapa y un trapo limpio'],
+      pasos: [
+        'Lava los frascos y sus tapas, y hiérvelos 10 minutos en la olla para dejarlos bien limpios.',
+        'Lava y corta las verduras en rodajas o tiras. La zanahoria y la coliflor quedan mejor si las hierves 2 minutos antes.',
+        'Prepara la mezcla: una parte de vinagre por una parte de agua, y una cucharada de sal por cada medio litro. Nunca le pongas menos vinagre que agua. Hiérvela.',
+        'Mete en cada frasco un diente de ajo, una hoja de laurel y unos granos de pimienta. Llénalo de verduras sin apretarlas demasiado.',
+        'Vacía la mezcla hirviendo hasta cubrir las verduras, dejando un dedo de espacio arriba. Golpea suave el frasco para que salgan las burbujas.',
+        'Limpia la boca del frasco y ciérralo firme, sin forzarlo.',
+        'Pon los frascos parados dentro de la olla con agua que los cubra dos dedos. Hiérvelos 10 minutos (si vives alto en la sierra, unos minutos más).',
+        'Sácalos y déjalos enfriar un día sin moverlos. Si la tapa se hundió y ya no hace clic al apretarla, quedó sellado.',
+        'Guárdalos en un lugar fresco y oscuro. Espera una semana para que agarren sabor.'
+      ],
+      vidaReal: [
+        'Sigue la proporción: nunca menos vinagre que agua. Eso es lo que los hace seguros.',
+        'Si la tapa no selló (hace clic), ese frasco no aguanta: cómelo en los siguientes días.',
+        'Ya abierto, sin refrigerador, cómelo en unos 3 o 4 días y saca siempre con cuchara limpia.',
+        'Tíralo sin probarlo si la tapa está inflada, si al abrir chisporrotea, huele raro o tiene moho.',
+        'Nunca guardes ajo ni hierbas en aceite fuera del refrigerador: así sí puede crecer un veneno muy peligroso (botulismo). En vinagre, sí es seguro.'
+      ],
+      guionRadio: 'Yermo Radio, 104.5. Para cuando el huerto da de más: encurtidos. Frascos hervidos diez minutos. Verdura firme, un diente de ajo, laurel, pimienta. Mitad vinagre, mitad agua, su sal, y todo hirviendo hasta cubrir. Tapa, y otros diez minutos los frascos en agua hirviendo. Si al enfriar la tapa se hunde y no hace clic, quedó sellado y aguanta meses. Y recuerden: nunca menos vinagre que agua.'
+    }
+  }
+];

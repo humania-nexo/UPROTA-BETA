@@ -287,7 +287,7 @@ export class VistaRefugio {
       const esMesa = r.id === 'proy_mesa_trabajo';
       return `
         <div style="background: rgba(0,0,0,0.25); border-radius: var(--radius-sm); padding: 10px; margin-bottom: 10px; border-left: 3px solid ${listo ? 'var(--oro-torta-glow)' : 'var(--oro-torta)'};">
-          <div style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--oro-torta); text-transform: uppercase;">${esMesa ? 'Primera obra del taller' : r.defensa ? 'Defensa sin armas (opcional)' : `Proyecto para el nivel ${estado.nivelRefugio + 1}`} &bull; ${hechas} de ${lista.length}</div>
+          <div style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--oro-torta); text-transform: uppercase;">${esMesa ? 'Primera obra del taller' : r.defensa ? 'Defensa sin armas (opcional)' : r.conserva ? 'Saber de la despensa (opcional)' : `Proyecto para el nivel ${estado.nivelRefugio + 1}`} &bull; ${hechas} de ${lista.length}</div>
           <h4 style="font-size: 0.98rem; color: var(--text-primary); margin: 2px 0 4px 0;">${r.icono} ${r.nombre}</h4>
           <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; margin: 0 0 6px 0;">${conoceA(estado, r.proponeNpc) ? `<em>${r.proponeNpc}:</em> "${r.propuesta}"` : `<em>Piensas:</em> ${r.propuesta}`}</p>
           <div style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin: 4px 0 6px;"><div style="height: 100%; width: ${Math.round(100 * hechas / Math.max(1, lista.length))}%; background: var(--oro-torta);"></div></div>
