@@ -92,3 +92,5 @@
 - "Yermo Radio" pasa a "Pakari Radio" en el juego (guiones de las obras, transmisiones, música), en la Biblia y en el dossier. "Ecos del Yermo" se queda: el Yermo es el lugar.
 - `js/data/nombres_de_dios.js`: el locutor (Anigami Agadni) y una rueda de 35 nombres bíblicos de Dios, cada uno con su cita, y `presentacionLocutor(datos)` que da el siguiente sin repetir hasta dar la vuelta ("Les habla Anigami Agadni, siervo del Altísimo."). Lo usará el boletín semanal.
 - Guía de voz: https://claude.ai/artifact/Lti6JSuMAMAmDqBQrRGB5M (reglas de voz; sin hora del día ni género, pedido del Director).
+
+**Añadido (v3.26.4), a pedido del Director:** "Por supuesto también estaría Adonai, YHVE, Rafa, Jireh… y todos esos." La rueda suma 16 nombres en hebreo con su significado (Adonai, Yahvé, Elohim, El Roí, Jehová Jireh, Rafa, Nisi, Shalom, Raah, Tsidkenu, Sama, Sabaot, Mekadesh, El Shaddai, El Elyón, El Olam): 51 en total. La rueda intercala uno en español y uno en hebreo.
