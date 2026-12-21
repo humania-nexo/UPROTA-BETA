@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v11.3';
+const CACHE_NAME = 'uprota-cache-v11.4';
 const ASSETS = [
   './',
   './index.html',
@@ -110,6 +110,8 @@ const ASSETS = [
   './js/mundo/dilema_lutier.js',
   './js/modulos/modal_lutier.js',
   './js/modulos/modal_libro.js',
+  './js/modulos/modal_recordatorio_respaldo.js',
+  './js/core/modo_prueba.js',
   './js/core/portadas_libros.js',
   './assets/sprites/libros/obj_apoyo_mutuo_kropotkin.png',
   './assets/sprites/libros/obj_arte_guerra_sun_tzu.png',

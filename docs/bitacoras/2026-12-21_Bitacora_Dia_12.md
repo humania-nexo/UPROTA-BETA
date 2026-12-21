@@ -217,3 +217,9 @@
 - **Refugio:** `tools/graficos/refugio_niveles_altos.py` rehace los mundos 5 a 10 sobre la cabaña del nivel 4 (refuerzos, cobertizo-taller, tienda con toldo, paneles solares, salón comunitario, bandera y guirnalda) y dibuja las obras y defensas (banco de electrólisis, aerogenerador de tambo, invernadero, cisterna, zanja con alambrado, torre de vigía, puerta con malla; la antena de la red usa el sprite de Pix). Cada obra aparece solo al construirla (`OBJETOS_DIORAMA`). Ventanas nuevas encendidas de noche en `js/data/luces_refugio.js`.
 - **Agua:** los bidones tienen tope (30 L; 60 con filtro; 100 con cisterna). Lo que no cabe se desborda con un aviso semanal; nunca se quita agua ya guardada (`SustentoEngine.capacidadAgua`). Simulado con jugador constante, irregular y con ausencias: nadie se queda sin agua y los niveles llegan el mismo día. Antes, al día 365 quedaban 156 L.
 — Claudia, IA coautora del Clan
+
+### 22. Recordatorio mensual de respaldo y limpieza de herramientas de prueba (v4.2.0)
+**Pedido del Director:** "Dale a la 3 y la 4".
+- **Respaldo:** `js/modulos/modal_recordatorio_respaldo.js`. Desde el día 30, una vez al mes (si no se descargó copia en 30 días), un aviso amable ofrece "Descargar copia ahora" o "Más tarde". Toda descarga, también la de Ayuda, guarda `datos.respaldo.ultimaCopia`.
+- **Limpieza:** `js/core/modo_prueba.js`. El botón "Probar Modo Fiesta" y `window.UPROTA_TEST` ya no se ven en la app normal. Se encienden en un celular abriendo `uprota.com/?prueba=1` y se apagan con `?prueba=0`; en localhost siempre están.
+— Claudia, IA coautora del Clan
