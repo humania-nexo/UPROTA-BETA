@@ -7,11 +7,28 @@
 import { estadoApp } from '../core/estado.js';
 import { ComunicacionEngine } from '../mundo/comunicacion.js';
 import { TRANSMISIONES_RADIO } from '../data/radio_transmisiones.js';
+import { vocativo, escaparHtml } from '../core/nombre.js';
 
 export class VistaComunicacion {
   constructor(contenedor) {
     this.contenedor = contenedor;
     this.transmisionSeleccionadaId = 'rad_001';
+  }
+
+  /** Archivo de Ecos del Yermo: lo que la radio ha contado de tus decisiones (sin nombrarte). */
+  htmlEcos(estado) {
+    const emitidos = (estado.ecosRadio?.emitidos || []).slice().reverse();
+    if (!emitidos.length) return '';
+    return `
+        <div class="card-yermo" style="border-left: 3px solid var(--oro-torta);">
+          <h4 style="font-size: 0.88rem; color: var(--text-primary); margin-bottom: 6px;">📡 Ecos del Yermo</h4>
+          <p style="font-size: 0.74rem; color: var(--text-muted); margin-bottom: 8px;">Noticias que llegaron por la radio. Nadie dice quién, pero algunas suenan conocidas.</p>
+          ${emitidos.map(e => `
+            <div style="padding: 6px 0; border-top: 1px solid var(--border-subtle);">
+              <div style="font-size: 0.7rem; color: var(--oro-torta); font-family: var(--font-mono);">Día ${Number(e.dia) || '?'}</div>
+              <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; font-style: italic;">${escaparHtml(e.texto)}</p>
+            </div>`).join('')}
+        </div>`;
   }
 
   render(estado) {
@@ -38,7 +55,7 @@ export class VistaComunicacion {
               <h4 style="color: var(--text-primary); font-size: 0.95rem; margin-bottom: 2px;">Don Chui (El Caminante)</h4>
               <div style="font-size: 0.75rem; color: var(--oro-torta); margin-bottom: 8px;">Mensajero del Yermo &bull; Portador de Sabiduría</div>
               <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5; font-style: italic;">
-                "El día que esté con Dios, ya no me van a reclamar. El Padre no me va a decir '¿por qué no me los ayudaste?'. Ten paciencia, Prota. El Yermo premia las manos firmes."
+                "El día que esté con Dios, ya no me van a reclamar. El Padre no me va a decir '¿por qué no me los ayudaste?'. Ten paciencia${vocativo(estado)}. El Yermo premia las manos firmes."
               </p>
             </div>
           </div>
@@ -122,6 +139,7 @@ export class VistaComunicacion {
             </div>
           </div>
         </div>
+        ${this.htmlEcos(estado)}
       `}
     `;
 
