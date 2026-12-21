@@ -233,7 +233,7 @@ export class VistaHogar {
                 </p>
                 ${LectorLibros.tieneLectura(libro.id) ? `
                   <button class="btn-leer-libro btn-yermo-secondary" data-id="${libro.id}" style="width: 100%; margin-top: 8px; padding: 8px; font-size: 0.8rem; border-color: #38bdf8; color: #bae6fd; cursor: pointer;">
-                    📖 Leer el libro completo
+                    ${LectorLibros.textoBoton(libro.id)}
                   </button>` : `
                   <div style="margin-top: 8px; font-size: 0.72rem; color: var(--text-muted); text-align: center;">📖 Lectura completa: en preparación</div>`}
               </div>

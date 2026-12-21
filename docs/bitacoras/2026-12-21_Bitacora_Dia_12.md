@@ -196,3 +196,12 @@
 - Con esto se cierra el año 1: **UPROTA 4.0.0**. La Biblia está al día, en la versión viva y en `docs/BIBLIA_UPROTA.md`.
 
 — Claudia, IA coautora del Clan
+
+### 19. Lector: página clara y "leer ya" desde la ficha del libro (v4.0.1)
+**Pedido del Director:** "deberíamos tener la opción de descargarlo y leerlo ya voluntariamente… que se distinga la lectura cómoda con fondo blanco, con letra legible, y cuando el lector la deje, que pueda retomarla desde donde se quedó."
+- El lector completo ya existía en El Hogar (descarga opcional por libro, página guardada). Se suma:
+  - Modo de página **Papel** (fondo claro, letra oscura, ahora por defecto) y **Noche** (botón 🌙/☀️ en la cabecera); se recuerda en `lecturas._ajustes.modo`. Columna de texto con ancho máximo para leer cómodo.
+  - Botón **📖 Leer el libro completo** en la ficha del libro (al recibirlo y al tocar su portada), sin necesidad de equiparlo.
+  - El botón dice **📖 Seguir leyendo** si ya se empezó: abre en la página donde se dejó.
+- Archivos: `js/modulos/lector_libros.js`, `js/modulos/modal_libro.js`, `js/modulos/vista_hogar.js`.
+— Claudia, IA coautora del Clan
