@@ -63,9 +63,11 @@ export class EcosRadioEngine {
     const e = this.normalizar(datos);
     if (!this.hayRadio(datos)) return [];
     const dia = datos.perfil?.diaSupervivencia || 1;
-    const maduros = e.pendientes.filter(x => x.diaEmision <= dia);
+    // Un eco por día como mucho: los que esperaban la radio suenan uno tras otro
+    const maduros = e.pendientes.filter(x => x.diaEmision <= dia)
+      .sort((a, b) => a.diaEmision - b.diaEmision).slice(0, 1);
     if (!maduros.length) return [];
-    e.pendientes = e.pendientes.filter(x => x.diaEmision > dia);
+    e.pendientes = e.pendientes.filter(x => !maduros.includes(x));
     return maduros.map(x => {
       e.emitidos.push({ id: x.id, texto: x.texto, dia });
       return {

@@ -79,3 +79,11 @@
 - Tres eventos semanales ya tienen eco por opción: el chatarreo disputado, el caminante hambriento y la lona rasgada (primera visita de los Verdes). Basta con poner `eco: '<id>'` en la rama del evento; el texto vive en `js/data/ecos_catalogo.js`.
 - Nuevo en el catálogo: la «secuela», lo que vuelve después haya radio o no. Si compartiste con el chatarrero, a los 25 días vuelve con clavos y alambre; si le hiciste caldo al caminante, a los 40 días te manda semillas desde Los Sauces.
 - Partituras actualizadas en `docs/ECOS_DE_RADIO.md`. Versión 3.22.0.
+
+### 📍 [12. EXCEDENTES: DAR, CONSERVAR O PERDER (CLAUDIA)]
+- Idea del Director: «si en algún momento sobra comida… que el jugador decida si dona a personas que lleguen necesitadas… que sea voluntariamente… y si no dona y no ha aprendido, que se dañen algunas comidas para que le pese… Si ayudas a las personas… esas personas puede que vuelvan y te ayuden».
+- `js/mundo/excedentes.js`: la despensa guarda bien 20 raciones, 32 con la alacena colgante y 44 con el horno solar (secar al sol). Cada semana se pierde la mitad de lo que sobra por encima de eso; el aviso sale como mucho cada 21 días con lo perdido sumado y la lección de conservar (secar al sol, vinagre). Si hace poco se dijo «esta vez no» a alguien, el aviso lo recuerda sin regañar.
+- Visitas necesitadas (`js/data/visitas_necesitadas.js`, ventana en `js/modulos/modal_visita.js`): desde el nivel 3, cuando hay 14 raciones o más, cada 14 días como mucho, llega una familia, una anciana, tres jornaleros o una maestra. Dar mucho, poco o nada es libre. Dar deja eco en la radio; dar mucho, además, una secuela: vuelven con agua, leña y conservas, tablas o una carta.
+- Los ecos que esperaban la radio ahora suenan uno por día, para no amontonarse el día 180.
+- Simulé 300 días: la comida se estabiliza en lugar de crecer sin fin. Queda pendiente el vendedor que solo compra una parte: llegará con el Enclave Comercial (nivel 7), porque hoy no hay comercio.
+- Versión 3.23.0.

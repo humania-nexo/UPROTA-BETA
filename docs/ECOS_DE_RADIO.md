@@ -39,7 +39,20 @@ la persona solo escucha el de la opción que tomó.
 | A · Dejar la luz encendida | 10 días | Siluetas que se detienen donde empieza la luz; nadie herido. «¿Y si no vienen por nosotros?» | — |
 | B · Sin luz esa noche | 10 días | Tanques abiertos en varios refugios; solo falta agua. «¿Qué buscan realmente?» | — |
 
+## Visitas necesitadas (excedentes de comida, desde el nivel 3)
+
+Llegan cuando en la despensa hay 14 raciones o más, cada 14 días como mucho, una tras otra.
+Dar mucho (5 raciones) trae eco y secuela; dar poco (2), solo eco; decir que no, nada.
+
+| Visita | A · Llenarles el morral | B · Algo para el camino | Secuela (solo A) |
+|---|---|---|---|
+| Una familia en el camino | 14 días: llegaron a Los Sauces con los niños bien comidos. | 14 días: unas raciones compartidas les alcanzaron justo. | 30 días: el papá vuelve con 8 L de agua. |
+| Una anciana que va con su hija | 18 días: la señora del bastón llegó con su hija. | 18 días: comió poco, pero nunca caminó sola. | 35 días: la hija trae leña y chiles en vinagre. |
+| Tres jornaleros sin trabajo | 12 días: llegaron fuertes a las huertas del sur. | 12 días: les dieron lo que había. | 28 días: vuelven con tablas y clavos y refuerzan la cerca. |
+| Una maestra con libros | 16 días: abrió una escuelita en el molino. | 16 días: sigue de pueblo en pueblo. | 40 días: llega una carta de los niños. |
+
+Textos completos en `js/data/visitas_necesitadas.js`.
+
 ## Próximos eventos con ecos
 
-- Donar excedentes a quien llega (idea del Director, 20 dic).
 - Los eventos de los niveles 6 a 10, cuando se escriban.
