@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v10.5';
+const CACHE_NAME = 'uprota-cache-v10.6';
 const ASSETS = [
   './',
   './index.html',
@@ -159,6 +159,9 @@ const ASSETS = [
   './js/mundo/boletin_semanal.js',
   './js/mundo/despedida.js',
   './js/modulos/modal_despedida.js',
+  './js/data/paquetes_ayuda.js',
+  './js/mundo/paquetes_ayuda.js',
+  './js/modulos/modal_tratos.js',
   './js/data/dialogos_lutier.js',
   './js/data/frases_estoicas.js',
   './js/data/niveles_refugio.js',
