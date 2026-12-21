@@ -5,7 +5,7 @@
  * - Juntar todo toma varias salidas; ninguna pieza se vuelve imposible (la segunda búsqueda la asegura).
  */
 
-import { PROYECTOS_POR_NIVEL, MESA_TRABAJO, DEFENSAS, PIEZAS, HERRAMIENTAS, LUGARES, LUGAR_POR_MISION, MATERIALES } from '../data/proyectos_refugio.js';
+import { PROYECTOS_POR_NIVEL, MESA_TRABAJO, DEFENSAS, CONSERVAS, PIEZAS, HERRAMIENTAS, LUGARES, LUGAR_POR_MISION, MATERIALES } from '../data/proyectos_refugio.js';
 import { fechaLocal } from '../core/fecha.js';
 import { DonesEngine } from './dones_pilares.js';
 
@@ -42,6 +42,9 @@ export class ProyectosEngine {
     // Defensas sin armas: una a la vez, desde su nivel (opcionales, no suben de nivel)
     const d = DEFENSAS.find(x => (datos.nivelRefugio || 0) >= x.desdeNivel && !this.estaCompletado(datos, x));
     if (d && this.tieneMesa(datos)) recetas.push(d);
+    // Conservas (saber guardar comida sin frío): también una a la vez, opcionales
+    const c = CONSERVAS.find(x => (datos.nivelRefugio || 0) >= x.desdeNivel && !this.estaCompletado(datos, x));
+    if (c && this.tieneMesa(datos)) recetas.push(c);
     return recetas;
   }
 
@@ -172,7 +175,7 @@ export class ProyectosEngine {
 
   static recetaPorId(id) {
     if (id === MESA_TRABAJO.id) return MESA_TRABAJO;
-    return [...Object.values(PROYECTOS_POR_NIVEL), ...DEFENSAS].find(p => p.id === id) || null;
+    return [...Object.values(PROYECTOS_POR_NIVEL), ...DEFENSAS, ...CONSERVAS].find(p => p.id === id) || null;
   }
 
   /** Construye una receta activa: gasta recursos y piezas; las herramientas se quedan. */
@@ -190,7 +193,7 @@ export class ProyectosEngine {
   /** Proyectos ya construidos, en orden, para el Cuaderno de Taller. */
   static proyectosConstruidos(datos) {
     const ids = datos.taller?.proyectosCompletados || [];
-    return [MESA_TRABAJO, ...Object.values(PROYECTOS_POR_NIVEL), ...DEFENSAS].filter(p => ids.includes(p.id));
+    return [MESA_TRABAJO, ...Object.values(PROYECTOS_POR_NIVEL), ...DEFENSAS, ...CONSERVAS].filter(p => ids.includes(p.id));
   }
 
   static herramientasConseguidas(datos) {

@@ -2,6 +2,7 @@ import { audioProcedural } from '../core/audio_procedural.js';
 import { ModoFiestaEngine } from './modo_fiesta.js';
 import { estadoApp } from '../core/estado.js';
 import { UPROTA_VERSION, UPROTA_BUILD } from '../core/version.js';
+import { conectarBotonActualizacion } from '../core/actualizacion.js';
 
 /**
  * Modal: Centro de Ayuda, Información, Instalador PWA, FAQ y Créditos Oficiales
@@ -85,27 +86,8 @@ export class ModalCentroAyuda {
     `;
 
     // Eventos
-    // Buscar actualización a mano (pedido del Director, 21 dic): pregunta al
-    // servidor qué versión hay, saltándose todas las cachés. Si es otra, borra
-    // la copia guardada de la app (NO la partida: esa vive en IndexedDB) y recarga.
-    container.querySelector('#btn-buscar-actualizacion')?.addEventListener('click', async () => {
-      const txt = container.querySelector('#txt-actualizacion');
-      txt.textContent = 'Buscando…';
-      try {
-        const r = await fetch(`./js/core/version.js?t=${Date.now()}`, { cache: 'no-store' });
-        const remota = ((await r.text()).match(/UPROTA_VERSION\s*=\s*['"]([^'"]+)['"]/) || [])[1];
-        if (!remota) throw new Error('sin versión');
-        if (remota === UPROTA_VERSION) { txt.textContent = `Ya tienes la última versión (v${remota}).`; return; }
-        txt.textContent = `Hay versión nueva (v${remota}). Actualizando… tu partida no se toca.`;
-        const regs = await navigator.serviceWorker?.getRegistrations?.() || [];
-        await Promise.all(regs.map(reg => reg.unregister()));
-        const claves = await caches.keys();
-        await Promise.all(claves.filter(k => k.startsWith('uprota-cache')).map(k => caches.delete(k)));
-        setTimeout(() => window.location.reload(), 600);
-      } catch (e) {
-        txt.textContent = 'No pude revisar ahora (¿sin conexión?). Prueba en un rato.';
-      }
-    });
+    // Buscar actualización a mano (js/core/actualizacion.js)
+    conectarBotonActualizacion(container.querySelector('#btn-buscar-actualizacion'), container.querySelector('#txt-actualizacion'));
 
     container.querySelector('#btn-cerrar-ayuda')?.addEventListener('click', () => {
       document.getElementById('modal-container')?.classList.add('hidden');

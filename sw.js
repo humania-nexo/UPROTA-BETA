@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v9.6';
+const CACHE_NAME = 'uprota-cache-v9.7';
 const ASSETS = [
   './',
   './index.html',
@@ -85,6 +85,7 @@ const ASSETS = [
   './js/core/db.js',
   './js/core/estado.js',
   './js/core/version.js',
+  './js/core/actualizacion.js',
   './js/data/luces_refugio.js',
   './js/core/audio_procedural.js',
   './js/core/emojis_engine.js',

@@ -7,6 +7,7 @@
  */
 
 import { UPROTA_VERSION } from '../core/version.js';
+import { conectarBotonActualizacion } from '../core/actualizacion.js';
 import { audioProcedural } from '../core/audio_procedural.js';
 
 export class SplashScreen {
@@ -43,12 +44,16 @@ export class SplashScreen {
               <span class="btn-arrow">➔</span>
             </button>
             <div class="uprota-version-tag">v${UPROTA_VERSION} • SAPIENSIA Clan</div>
+            <!-- Idea del Director (21 dic): esta pausa antes de jugar sirve para ponerse al día -->
+            <button id="btn-splash-actualizar" style="display: block; margin: 10px auto 0; background: none; border: 1px solid rgba(255,255,255,0.18); color: #9ca3af; border-radius: 6px; font-size: 0.78rem; padding: 5px 12px; cursor: pointer;">🔄 Buscar actualización</button>
+            <div id="txt-splash-actualizar" style="font-size: 0.74rem; color: #9ca3af; margin-top: 6px; min-height: 1em; text-align: center;"></div>
           </div>
         </div>
       </div>
     `;
 
     document.body.appendChild(contenedor);
+    conectarBotonActualizacion(contenedor.querySelector('#btn-splash-actualizar'), contenedor.querySelector('#txt-splash-actualizar'));
 
     let saltado = false;
     let timerId = null;

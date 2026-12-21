@@ -45,3 +45,23 @@
 - Para no depender de eso: en el Centro de Ayuda, debajo de la versión, hay un botón **🔄 Buscar actualización**. Pregunta al servidor qué versión hay saltándose todas las cachés (`version.js?t=…`, `cache: 'no-store'`). Si es otra, desregistra el service worker, borra solo las cachés `uprota-cache-*` y recarga. La partida vive en IndexedDB y no se toca.
 - `sw.js`: las peticiones con `cache: 'no-store'` o `?t=` van directo a la red (antes el SW respondía con la copia guardada).
 - Probado en Playwright: con la misma versión dice "Ya tienes la última versión"; con una versión distinta en el servidor, se recarga y queda con la caché nueva.
+
+---
+
+## 6. Saberes de la despensa: salazón y encurtidos (v3.26.0)
+
+**Lo que dijo el Director:** "Que se enseñe el procedimiento para conservar los alimentos con la sal… el pescado… y también cómo conservar algunos alimentos… meterlos en un frasco con vinagre, añadirle adicionalmente algo para darle sabor, por ejemplo si se tiene un diente de ajo… después de la expedición se puede decir que conseguiste un frasco de vidrio, luego conseguiste otro… explicar cuáles son los que se pueden conservar así, que si pepinillo, zanahoria…"
+
+**Lo que hice (Claudia, IA coautora del Clan):**
+- `CONSERVAS` en `js/data/proyectos_refugio.js`: obras opcionales como las defensas (una a la vez, con Mesa de trabajo, no suben el nivel), propuestas por Doña Concha (o "Piensas:" si aún no se la conoce).
+  - **Salazón de pescado y carne** (desde nivel 2): sal gruesa, cajón con rendijas, piedra para prensar y cuchillo. Ficha con proporción (≈1 kg de sal por 3 de pescado), capas, prensado, secado a la sombra con malla, y cómo desalar 24-48 h antes de cocinar. Menciona la carne seca de la machaca.
+  - **Encurtidos en frasco** (desde nivel 3): tres frascos que se consiguen uno por uno en distintas salidas, vinagre de 5%, olla honda. Ficha: frascos hervidos 10 min, mitad vinagre y mitad agua (nunca menos vinagre), ajo/laurel/pimienta, mezcla hirviendo, baño de agua 10 min, revisar el sellado. Verduras: pepino, zanahoria, chile, cebolla, coliflor, ejotes, betabel.
+  - Seguridad en la vida real: abiertos sin frío, comer en 3-4 días; tirar si la tapa se infla o huele raro; nunca ajo en aceite fuera del refrigerador (botulismo).
+  - Cada una con guion de radio para que el Director lo grabe.
+- `js/mundo/excedentes.js`: cada saber agranda la despensa 8 raciones; el aviso de comida perdida ahora remite a estos saberes.
+
+## 7. "Buscar actualización" en la pantalla de entrada (v3.26.0)
+
+**Lo que dijo el Director:** "Esta ventana que aparece después de la animación… no tenía una justificación… si ponemos la opción de buscar actualización aquí, ya tendría sentido… que tenga el botón de iniciar grande… pero abajo de la versión… una pequeña opción que diga buscar actualización."
+
+**Lo que hice (Claudia, IA coautora del Clan):** la lógica pasó a `js/core/actualizacion.js` (un solo lugar) y la usan la pantalla de entrada (`splash_screen.js`, botón pequeño debajo de la versión) y el Centro de Ayuda.

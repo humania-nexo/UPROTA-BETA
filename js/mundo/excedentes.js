@@ -25,6 +25,8 @@ export const LIMITE_BASE = 20;
 export const EXTRA_ALACENA = 12;
 export const EXTRA_HORNO = 12;
 export const EXTRA_DESHIDRATADOR = 12;
+export const EXTRA_SALAZON = 8;    // Conservas (Director, 21 dic): salar y secar
+export const EXTRA_ENCURTIDOS = 8; // frascos sellados con vinagre
 export const UMBRAL_VISITA = 14;
 export const NIVEL_VISITAS = 3;
 export const DIAS_ENTRE_VISITAS = 14;
@@ -53,6 +55,8 @@ export class ExcedentesEngine {
     return LIMITE_BASE
       + (hecho(datos, 'proy_alacena_letrina') ? EXTRA_ALACENA : 0)
       + (hecho(datos, 'proy_horno_solar') ? EXTRA_HORNO : 0)
+      + (hecho(datos, 'proy_salazon') ? EXTRA_SALAZON : 0)
+      + (hecho(datos, 'proy_encurtidos') ? EXTRA_ENCURTIDOS : 0)
       + (hecho(datos, 'proy_invernadero') ? EXTRA_DESHIDRATADOR : 0);
   }
 
@@ -77,7 +81,7 @@ export class ExcedentesEngine {
         x.perdidoSinAviso = 0;
         x.ultimoAviso = dia;
         const dijoNo = x.ultimoNo && dia - x.ultimoNo <= 14;
-        const sabeSecar = hecho(datos, 'proy_horno_solar');
+        const sabeSecar = hecho(datos, 'proy_horno_solar') || hecho(datos, 'proy_salazon') || hecho(datos, 'proy_encurtidos');
         avisos.push({
           id: 'excedente_perdido_' + dia,
           titulo: 'La comida que sobró',
@@ -88,7 +92,7 @@ export class ExcedentesEngine {
           cambios: `−${pierde} ${pierde === 1 ? 'ración' : 'raciones'}`,
           leccion: sabeSecar
             ? 'Lo que no se come ni se comparte, se pierde. Guarda solo lo que puedes cuidar.'
-            : 'Lo que no se come ni se comparte, se pierde. Secar al sol o guardar en vinagre hace que la comida dure meses.'
+            : 'Lo que no se come ni se comparte, se pierde. Salar, secar al sol o encurtir en frascos hace que la comida dure meses (mira los saberes de la despensa en la Mesa de trabajo).'
         });
       }
     }
