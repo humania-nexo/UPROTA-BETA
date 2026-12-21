@@ -413,6 +413,16 @@ class App {
         .then((reg) => {
           console.log('Service Worker de UPROTA registrado con éxito.');
           if (reg) reg.update();
+          // La app instalada (ícono) casi nunca se recarga: Android la deja
+          // dormida y la despierta tal cual. Por eso, cada vez que vuelve a
+          // verse, preguntamos si hay versión nueva (visto por el Director, 21 dic).
+          // Si la hay, el SW nuevo toma el control y 'controllerchange' recarga.
+          if (reg) {
+            const buscar = () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); };
+            document.addEventListener('visibilitychange', buscar);
+            window.addEventListener('focus', buscar);
+            setInterval(buscar, 30 * 60 * 1000);
+          }
         })
         .catch(err => console.warn('Fallo al registrar Service Worker:', err));
     }
