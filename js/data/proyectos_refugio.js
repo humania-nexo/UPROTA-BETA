@@ -107,7 +107,15 @@ export const PIEZAS = {
   pie_antena: { img: 'assets/sprites/emojis/objetos/emoji_antena.png', nombre: 'Antena (de tele o de radio)', lugares: ['casas'], desc: 'Del techo de una casa. Se arma como antena de dipolo.' },
   pie_cable_coaxial: { img: 'assets/sprites/emojis/objetos/emoji_cable_coaxial.png', nombre: 'Cable coaxial', lugares: ['casas'], desc: 'El cable redondo de la tele. Lleva la señal sin que se pierda.' },
   pie_radio_banda: { img: 'assets/sprites/emojis/objetos/emoji_radio_portatil.png', nombre: 'Radio de banda civil', lugares: ['casas'], desc: 'De un tráiler o una camioneta de reparto. Para hablar, no solo escuchar.' },
-  pie_semillas_red: { img: 'assets/sprites/emojis/objetos/emoji_semillas.png', nombre: 'Semillas para repartir', lugares: ['despensas'], desc: 'Las mejores de tu huerto, guardadas para otros refugios.' }
+  pie_semillas_red: { img: 'assets/sprites/emojis/objetos/emoji_semillas.png', nombre: 'Semillas para repartir', lugares: ['despensas'], desc: 'Las mejores de tu huerto, guardadas para otros refugios.' },
+  // Defensas sin armas (niveles 6 a 8)
+  pie_alambre_cerca: { img: 'assets/sprites/emojis/objetos/emoji_alambre_rollo.png', nombre: 'Alambre liso para cerca (un rollo)', lugares: ['casas'], desc: 'De un rancho abandonado. Liso, sin púas: marca el límite sin lastimar.' },
+  pie_latas_cerca: { img: 'assets/sprites/emojis/objetos/emoji_latas_alarma.png', nombre: 'Latas con piedritas', lugares: ['casas', 'despensas'], desc: 'Colgadas del alambre, suenan si alguien lo mueve.' },
+  pie_focos_perimetro: { img: 'assets/sprites/emojis/objetos/emoji_foco_led.png', nombre: 'Focos LED de 12 V para el perímetro', lugares: ['casas'], desc: 'De camionetas y lámparas de campamento. Gastan poco.' },
+  pie_cable_perimetro: { img: 'assets/sprites/emojis/objetos/emoji_cable_empalme.png', nombre: 'Cable largo para los focos', lugares: ['casas'], desc: 'Del tendido de una bodega. Que llegue a las cuatro esquinas.' },
+  pie_puerta_vieja: { img: 'assets/sprites/emojis/objetos/emoji_puerta_madera.png', nombre: 'Puerta de madera maciza', lugares: ['casas'], desc: 'De una casa vieja del sector norte. Pesada y entera.' },
+  pie_malla_gallinero: { img: 'assets/sprites/emojis/objetos/emoji_alambre_rollo.png', nombre: 'Malla de gallinero', lugares: ['casas', 'despensas'], desc: 'Para forrar el invernadero por dentro del plástico.' },
+  pie_bisagras: { img: 'assets/sprites/emojis/objetos/emoji_tornillo_tuerca.png', nombre: 'Bisagras y pasador', lugares: ['casas'], desc: 'Sacadas de un ropero. Con un pasador que cierre por dentro.' }
 };
 
 /**
@@ -481,3 +489,108 @@ export const PROYECTOS_POR_NIVEL = {
   }
 
 };
+
+/**
+ * Defensas sin armas contra los Verdes (plan por nivel aprobado por el Director: «la defensa
+ * no mata»: barreras, luz, ruido, zanjas y vigía). No suben de nivel: son obras opcionales que
+ * aparecen en la Mesa de trabajo desde su nivel y protegen de los eventos que las nombran
+ * (campo `protege` en js/data/eventos_semanales.js).
+ */
+export const DEFENSAS = [
+  {
+    id: 'proy_zanja_alambrado',
+    desdeNivel: 6,
+    nombre: 'Zanja con agua y alambrado con latas',
+    icono: '🪤',
+    proponeNpc: 'Don Chui',
+    defensa: true,
+    propuesta: 'Ni púas ni trampas, mijo. Una zanja con agua y un alambre con latas: que sepan dónde empieza tu casa.',
+    beneficio: 'Una zanja alrededor del refugio y un alambrado que suena. Te protege de las rondas nocturnas.',
+    recursos: { lena: 8 },
+    piezas: ['pie_alambre_cerca', 'pie_latas_cerca'],
+    herramientas: ['her_pala', 'her_alicate'],
+    ficha: {
+      queEs: 'Una zanja poco honda alrededor del refugio que junta agua de lluvia, y por dentro un alambre liso sobre estacas con latas colgadas que suenan si alguien lo mueve.',
+      comoFunciona: 'La zanja marca un límite que se ve y se siente: obliga a detenerse. El alambre no lastima: solo avisa. Las latas con piedritas suenan con cualquier empujón, de día o de noche, y te despiertan a tiempo.',
+      materiales: ['Pala de punta', 'Estacas de madera del bosque', 'Un rollo de alambre liso', 'Latas con dos o tres piedritas', 'Alicate'],
+      pasos: [
+        'Marca con un hilo la línea de la zanja, a unos pasos de tus muros.',
+        'Cava una zanja de medio metro de ancho y de hondo. Echa la tierra hacia adentro, para formar un bordo.',
+        'Clava estacas sobre el bordo, cada dos metros.',
+        'Tensa el alambre liso entre las estacas, a la altura de la cintura, y amárralo con el alicate.',
+        'Cuelga las latas con piedritas cada pocos metros.',
+        'Deja un paso de entrada con una tabla que puedas quitar.'
+      ],
+      vidaReal: [
+        'No uses alambre de púas donde pasan niños o animales: corta.',
+        'Una zanja con agua estancada cría zancudos: ponle una capita de aceite o vacíala si no llueve.',
+        'Marca bien la zanja de noche, para no caerte tú.',
+        'Una cerca así es para avisar y poner un límite, no para hacer daño.'
+      ],
+      guionRadio: 'Yermo Radio, 104.5. ¿Quieren dormir tranquilos? No hace falta lastimar a nadie. Una zanja alrededor de la casa, un bordo de tierra, estacas y un alambre liso con latas que suenan. Cuando alguien se acerca, ustedes lo saben. Y fíjense bien dónde se detienen: el límite habla.'
+    }
+  },
+  {
+    id: 'proy_torre_vigia',
+    desdeNivel: 7,
+    nombre: 'Torre de vigía y luces del perímetro',
+    icono: '🗼',
+    proponeNpc: 'Don Chui',
+    defensa: true,
+    propuesta: 'Con el molino ya tienes luz de sobra. Pon focos en las cuatro esquinas y una torre para ver hasta el arroyo.',
+    beneficio: 'Ves todo el perímetro y sus focos encienden con la batería. Te protege cuando prueban la cerca.',
+    recursos: { lena: 10, tablas: 6, clavos: 10 },
+    piezas: ['pie_focos_perimetro', 'pie_cable_perimetro'],
+    herramientas: ['her_serrucho', 'her_martillo'],
+    ficha: {
+      queEs: 'Una torre de troncos de unos tres metros con una plataforma arriba, y cuatro focos LED en las esquinas del refugio conectados a la batería.',
+      comoFunciona: 'Desde lo alto se ve mucho más lejos, sobre todo al amanecer y al atardecer. La luz no ataca: solo quita la sombra donde alguien se puede esconder, y la mayoría de lo que anda de noche prefiere no ser visto.',
+      materiales: ['Cuatro troncos rectos y largos', 'Tablas y clavos para la plataforma', 'Focos LED de 12 V', 'Cable largo', 'Serrucho y martillo'],
+      pasos: [
+        'Entierra los cuatro troncos medio metro, formando un cuadrado, un poco inclinados hacia adentro.',
+        'Une los troncos con travesaños en cruz, para que no se tuerza.',
+        'Arriba, clava una plataforma de tablas con barandal.',
+        'Clava una escalera de travesaños en uno de los troncos.',
+        'Pon un foco en cada esquina del refugio, alto y apuntando hacia afuera, y llévales cable hasta la batería con un interruptor.'
+      ],
+      vidaReal: [
+        'Prueba la torre con peso antes de subirte de noche.',
+        'Pon barandal: una caída de tres metros lastima en serio.',
+        'Las luces gastan batería: enciéndelas cuando haga falta, no toda la noche.',
+        'Cuida que los cables no queden donde se pisan o se mojan.'
+      ],
+      guionRadio: 'Aquí Yermo Radio. Una torre de cuatro troncos y una plataforma les regala lo más valioso de la noche: ver antes de que los vean. Y si el molino les da luz, pongan un foco en cada esquina. La luz no pelea; solo deja sin sombra a quien no quiere ser visto.'
+    }
+  },
+  {
+    id: 'proy_puerta_malla',
+    desdeNivel: 8,
+    nombre: 'Puerta reforzada y malla del invernadero',
+    icono: '🚪',
+    proponeNpc: 'Doña Concha',
+    defensa: true,
+    propuesta: 'Tus plantas son lo más vivo que tienes. Ponle al invernadero una puerta de verdad y una malla por dentro del plástico.',
+    beneficio: 'El invernadero aguanta empujones y rasguños. Te protege en la sequía.',
+    recursos: { tablas: 4, clavos: 8 },
+    piezas: ['pie_puerta_vieja', 'pie_malla_gallinero', 'pie_bisagras'],
+    herramientas: ['her_destornillador', 'her_segueta'],
+    ficha: {
+      queEs: 'Un marco de tablas con una puerta maciza para la entrada del invernadero, y una malla de gallinero tendida por dentro del plástico.',
+      comoFunciona: 'El plástico solo se rasga con facilidad; la malla detrás lo sostiene y reparte el empujón. La puerta con pasador por dentro cierra el único paso fácil.',
+      materiales: ['Puerta de madera maciza', 'Bisagras y pasador', 'Malla de gallinero', 'Tablas y clavos para el marco', 'Destornillador y segueta'],
+      pasos: [
+        'Arma un marco de tablas en la entrada del invernadero, bien clavado a los tubos.',
+        'Corta la puerta a la medida con la segueta si hace falta.',
+        'Atornilla las bisagras al marco y a la puerta, y el pasador por dentro.',
+        'Tiende la malla por dentro del plástico, amarrada a cada arco con alambre.'
+      ],
+      vidaReal: [
+        'Deja una ventana con malla para que circule el aire: sin ventilación las plantas se cuecen.',
+        'Las orillas de la malla cortan: usa guantes.',
+        'Revisa las bisagras cada temporada y úntales aceite.'
+      ],
+      guionRadio: 'Buenas tardes, Yermo. Si ya tienen invernadero, denle una puerta de verdad y una malla de gallinero por dentro del plástico. El plástico solo se rompe; con la malla detrás, aguanta. Y dejen ventanas con malla, que las plantas también respiran.'
+    }
+  }
+];
+

@@ -154,8 +154,13 @@ export class EventosSemanalesEngine {
       preparado = true; conSuerte = true;
     }
 
-    st.vividos.push(ev.id);
     const resultado = (preparado && ev.preparado) ? ev.preparado : ev.sinPreparar;
+    // El asedio del nivel 9: si no se prepara, vuelve la semana siguiente
+    if (!(ev.repetirSiNoPrepara && !preparado)) st.vividos.push(ev.id);
+    // El bebedero cambia la historia: se guarda para los finales (A, B o C)
+    if (ev.id === 'ev_bebedero' && preparado) {
+      datos.verdes = { ...(datos.verdes || {}), bebedero: true, diaBebedero: datos.perfil?.diaSupervivencia || 1 };
+    }
     const cambios = this.aplicar(datos, resultado.efecto || {});
     if (resultado.eco) EcosRadioEngine.registrarDelCatalogo(datos, resultado.eco);
 
