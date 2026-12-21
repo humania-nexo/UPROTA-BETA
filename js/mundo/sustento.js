@@ -53,6 +53,38 @@ export class SustentoEngine {
       }
     }
 
+    // Obras de los niveles 6 a 10 (js/data/proyectos_refugio.js). Las ausencias cuentan
+    // hasta una semana, como el filtro: el refugio trabaja solo, pero no infinito.
+    const diasObra = Math.min(dias, 7);
+    datos.sustento = datos.sustento || {};
+    const st = datos.sustento;
+    const cada = (clave, periodo) => {
+      st[clave] = (st[clave] || 0) + diasObra;
+      const veces = Math.floor(st[clave] / periodo);
+      st[clave] -= veces * periodo;
+      return veces;
+    };
+    if (diasObra > 0 && hecho(datos, 'proy_electrolisis')) {
+      const n = cada('diasBanco', 7);
+      if (n > 0) { r.clavos = (r.clavos || 0) + 3 * n; lineas.push(`En el banco enderezaste y desoxidaste clavos viejos: +${3 * n} clavos.`); }
+    }
+    if (diasObra > 0 && hecho(datos, 'proy_aerogenerador') && datos.bioenergia) {
+      datos.bioenergia.nivelCarga = Math.min(100, (datos.bioenergia.nivelCarga || 0) + 10 * diasObra);
+      lineas.push('El molino de tambo cargó la batería con el viento.');
+    }
+    if (diasObra > 0 && hecho(datos, 'proy_invernadero')) {
+      const n = cada('diasInvernadero', 2);
+      if (n > 0) { r.provisiones += n; lineas.push(`El invernadero dio verdura fresca: +${n} ${n === 1 ? 'ración' : 'raciones'}.`); }
+    }
+    if (diasObra > 0 && hecho(datos, 'proy_cisterna')) {
+      r.aguaLitros += 2 * diasObra;
+      lineas.push(`La cisterna y el biofiltro te ahorraron ${2 * diasObra} L de agua.`);
+    }
+    if (diasObra > 0 && hecho(datos, 'proy_red_refugios')) {
+      const n = cada('diasRed', 3);
+      if (n > 0) { r.moral = (r.moral || 0) + n; lineas.push('Anoche hablaste por radio con otros refugios. Nadie está solo.'); }
+    }
+
     // Consumo
     const agua = cobrados * AGUA_POR_DIA;
     r.aguaLitros = Math.max(0, r.aguaLitros - agua);
