@@ -73,3 +73,11 @@
 **Lo que dijo el Director:** "Lo del laurel, la pimienta y el diente de ajo es opcional, ¿no?… no limita su duración, sino que aporta un poco de sabor."
 
 **Lo que hice (Claudia, IA coautora del Clan):** la ficha y el guion de los encurtidos dicen ahora que son opcionales y solo dan sabor. Lo que conserva es el vinagre (mitad y mitad, nunca menos), la sal, los frascos hervidos y el sellado.
+
+---
+
+## 9. Reloj de arena girando al actualizar (v3.26.2)
+
+**Lo que dijo el Director:** "Sale una frase que dice actualizando pero uno no sabe si está pasando algo o se quedó congelado… me gustaría que… haya un icono que tenga movimiento… como un reloj de arena girando."
+
+**Lo que hice (Claudia, IA coautora del Clan):** en `js/core/actualizacion.js`, mientras busca y mientras descarga aparece un ⏳ que gira (animación CSS inyectada una sola vez) y el botón se desactiva para no tocarlo dos veces. Al encontrar versión nueva sigue girando hasta que la app se recarga. Los mensajes finales ("Ya tienes la última", "sin conexión") quedan quietos.
