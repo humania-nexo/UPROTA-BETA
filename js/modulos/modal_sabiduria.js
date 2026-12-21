@@ -437,8 +437,9 @@ export class ModalBitacoraMatutina {
           </div>
         </div>
 
-        <!-- SECCIÓN 2: CADENAS DE AYER -->
-        <div style="margin-bottom: 18px;">
+        <!-- SECCIÓN 2: CADENAS DE AYER (solo si ya hay Cadenas: antes de desbloquearlas
+             no se mencionan, para no confundir a quien empieza; Director, dic 2026) -->
+        ${cadenas.length === 0 ? '' : `<div style="margin-bottom: 18px;">
           <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
             <img src="assets/sprites/mecanicas/cadena_firme.png" alt="Cadenas" class="pixel-icon icon-16">
             <span>Cadenas (opcional):</span>
@@ -466,7 +467,7 @@ export class ModalBitacoraMatutina {
               </div>
             `).join('')}
           </div>
-        </div>
+        </div>`}
 
         <button id="btn-sellar-bitacora" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
           <img src="assets/sprites/ui/ico_check_ok.png" alt="OK" class="pixel-icon icon-16">
