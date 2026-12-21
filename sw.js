@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v9.5';
+const CACHE_NAME = 'uprota-cache-v9.6';
 const ASSETS = [
   './',
   './index.html',
@@ -297,6 +297,8 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
   // Los libros completos se descargan solo si la persona quiere (los maneja el lector)
   if (url.pathname.includes('/libros/')) return;
+  // "Buscar actualización" (Ayuda) pregunta sin caché: dejarla ir directo a la red
+  if (req.cache === 'no-store' || url.searchParams.has('t')) return;
 
   e.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {

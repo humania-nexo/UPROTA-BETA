@@ -47,6 +47,8 @@ export class ModalCentroAyuda {
           <div>
             <h3 style="color: var(--text-primary); font-size: 1.05rem; margin: 0;">Centro de Información & Ayuda</h3>
             <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--oro-torta);">UPROTA v${UPROTA_VERSION} &bull; Build ${UPROTA_BUILD}</span>
+            <button id="btn-buscar-actualizacion" style="display: block; margin-top: 4px; background: none; border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; font-size: 0.72rem; padding: 3px 8px; cursor: pointer;">🔄 Buscar actualización</button>
+            <span id="txt-actualizacion" style="display: block; font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;"></span>
           </div>
         </div>
 
@@ -83,6 +85,28 @@ export class ModalCentroAyuda {
     `;
 
     // Eventos
+    // Buscar actualización a mano (pedido del Director, 21 dic): pregunta al
+    // servidor qué versión hay, saltándose todas las cachés. Si es otra, borra
+    // la copia guardada de la app (NO la partida: esa vive en IndexedDB) y recarga.
+    container.querySelector('#btn-buscar-actualizacion')?.addEventListener('click', async () => {
+      const txt = container.querySelector('#txt-actualizacion');
+      txt.textContent = 'Buscando…';
+      try {
+        const r = await fetch(`./js/core/version.js?t=${Date.now()}`, { cache: 'no-store' });
+        const remota = ((await r.text()).match(/UPROTA_VERSION\s*=\s*['"]([^'"]+)['"]/) || [])[1];
+        if (!remota) throw new Error('sin versión');
+        if (remota === UPROTA_VERSION) { txt.textContent = `Ya tienes la última versión (v${remota}).`; return; }
+        txt.textContent = `Hay versión nueva (v${remota}). Actualizando… tu partida no se toca.`;
+        const regs = await navigator.serviceWorker?.getRegistrations?.() || [];
+        await Promise.all(regs.map(reg => reg.unregister()));
+        const claves = await caches.keys();
+        await Promise.all(claves.filter(k => k.startsWith('uprota-cache')).map(k => caches.delete(k)));
+        setTimeout(() => window.location.reload(), 600);
+      } catch (e) {
+        txt.textContent = 'No pude revisar ahora (¿sin conexión?). Prueba en un rato.';
+      }
+    });
+
     container.querySelector('#btn-cerrar-ayuda')?.addEventListener('click', () => {
       document.getElementById('modal-container')?.classList.add('hidden');
     });

@@ -33,3 +33,15 @@
 **Lo que hice (Claudia, IA coautora del Clan):** Android deja dormida la app del ícono y la despierta sin recargarla, así que solo buscaba versión nueva al arrancar de cero. En `js/app.js`, `registrarServiceWorker`, ahora se llama a `reg.update()` cada vez que la app vuelve a verse (`visibilitychange` y `focus`) y cada 30 minutos. Si hay versión nueva, el SW la instala, toma el control y la app se recarga una vez sola (eso ya existía con `controllerchange`).
 
 **Pregunta respondida:** sendas por nivel: 4 (niveles 0-1), 6 (nivel 2, día 25), 8 (nivel 5, día 150), 10 (nivel 8, día 255), 12 (nivel 10, día 340).
+
+---
+
+## 5. Botón "🔄 Buscar actualización" en Ayuda (v3.25.5)
+
+**Lo que dijo el Director:** "No se me actualiza ahora. Me quedé en la .3, cerrando hasta el navegador completo, cerrando la aplicación… ni desde el navegador ni desde la app."
+
+**Lo que hice (Claudia, IA coautora del Clan):**
+- Causa probable: los servidores de GitHub Pages guardan copia de `sw.js` hasta 10 minutos después de publicar, así que justo después de una publicación el teléfono puede no ver la versión nueva todavía.
+- Para no depender de eso: en el Centro de Ayuda, debajo de la versión, hay un botón **🔄 Buscar actualización**. Pregunta al servidor qué versión hay saltándose todas las cachés (`version.js?t=…`, `cache: 'no-store'`). Si es otra, desregistra el service worker, borra solo las cachés `uprota-cache-*` y recarga. La partida vive en IndexedDB y no se toca.
+- `sw.js`: las peticiones con `cache: 'no-store'` o `?t=` van directo a la red (antes el SW respondía con la copia guardada).
+- Probado en Playwright: con la misma versión dice "Ya tienes la última versión"; con una versión distinta en el servidor, se recarga y queda con la caché nueva.
