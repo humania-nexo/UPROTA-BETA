@@ -31,6 +31,24 @@ export class VistaComunicacion {
         </div>`;
   }
 
+  /** Archivo del boletín semanal de Pakari Radio (desde el día 185). El último, abierto. */
+  htmlBoletines(estado) {
+    const lista = (estado.radio?.boletines || []).slice().reverse();
+    if (!lista.length) return '';
+    const limpiar = t => escaparHtml(t).replace(/\[(cortina|pausa|estática)\]/g, '<span style="color: var(--text-muted); font-size: 0.72rem;">[$1]</span>');
+    return `
+        <div class="card-yermo" style="border-left: 3px solid var(--oro-torta);">
+          <h4 style="font-size: 0.88rem; color: var(--text-primary); margin-bottom: 6px;">📻 Pakari Radio: el boletín de la semana</h4>
+          <p style="font-size: 0.74rem; color: var(--text-muted); margin-bottom: 8px;">Cada semana, el parte, la gente que ayuda a gente, los anuncios que no existen y el clima.</p>
+          ${lista.map((b, i) => `
+            <details ${i === 0 ? 'open' : ''} style="padding: 6px 0; border-top: 1px solid var(--border-subtle);">
+              <summary style="font-size: 0.78rem; color: var(--oro-torta); font-family: var(--font-mono); cursor: pointer;">Boletín n.º ${Number(b.numero) || '?'} · Día ${Number(b.dia) || '?'}</summary>
+              ${(b.parrafos || []).map(p => `<p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; margin-top: 6px;">${limpiar(p)}</p>`).join('')}
+              ${b.cita ? `<p style="font-size: 0.68rem; color: var(--text-muted); margin-top: 4px;">Nombre de Dios: ${escaparHtml(b.cita)}</p>` : ''}
+            </details>`).join('')}
+        </div>`;
+  }
+
   render(estado) {
     const faseInfo = ComunicacionEngine.getInfoFase(estado.comunicacion.fase);
     const transmisionActual = TRANSMISIONES_RADIO.find(t => t.id === this.transmisionSeleccionadaId) || TRANSMISIONES_RADIO[0];
@@ -139,6 +157,7 @@ export class VistaComunicacion {
             </div>
           </div>
         </div>
+        ${this.htmlBoletines(estado)}
         ${this.htmlEcos(estado)}
       `}
     `;
