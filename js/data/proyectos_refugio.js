@@ -158,7 +158,7 @@ export const MESA_TRABAJO = {
       'Lija o raspa las astillas de la cubierta antes de usarla.',
       'Al cortar, sostén la tabla firme y aleja los dedos de la línea del serrucho.'
     ],
-    guionRadio: 'Buenos días, Yermo. ¿Saben cuál es la herramienta más importante de un taller? No es el martillo: es la mesa. Hagan una a la altura de su cadera, con patas gruesas y una tabla en diagonal entre las patas, porque el triángulo es la forma que no se dobla. Empújenla de lado; si baila, otra diagonal. Midan dos veces y corten una. Y los clavos que asomen, dóblenlos hacia la madera. Con una mesa firme, todo lo demás sale mejor. Aquí Yermo Radio, 104.5.'
+    guionRadio: 'Buenos días, Yermo. ¿Saben cuál es la herramienta más importante de un taller? No es el martillo: es la mesa. Hagan una a la altura de su cadera, con patas gruesas y una tabla en diagonal entre las patas, porque el triángulo es la forma que no se dobla. Empújenla de lado; si baila, otra diagonal. Midan dos veces y corten una. Y los clavos que asomen, dóblenlos hacia la madera. Con una mesa firme, todo lo demás sale mejor. Aquí Pakari Radio, 104.5.'
   }
 };
 
@@ -194,7 +194,7 @@ export const PROYECTOS_POR_NIVEL = {
         'Para apagar: echa agua, revuelve las brasas y vuelve a echar agua hasta que todo esté frío al tacto.',
         'Nunca prendas fuego dentro de un cuarto cerrado: el humo puede intoxicar.'
       ],
-      guionRadio: 'Buenas noches, Yermo. Hoy hablamos de fuego. Antes que nada: piedras secas, nunca de río, porque con el calor pueden reventar. Hagan un círculo y levanten más la pared del lado del viento. En el centro, un puño de yesca; encima, astillas como tiendita de campaña. Raspen el ferrocerio con firmeza y, cuando prenda, soplen suave desde abajo. De lo delgado a lo grueso, sin prisa. Y cuando terminen, agua, revolver y más agua, hasta que la ceniza esté fría en la mano. Aquí Yermo Radio, 104.5. Cuiden su fuego.'
+      guionRadio: 'Buenas noches, Yermo. Hoy hablamos de fuego. Antes que nada: piedras secas, nunca de río, porque con el calor pueden reventar. Hagan un círculo y levanten más la pared del lado del viento. En el centro, un puño de yesca; encima, astillas como tiendita de campaña. Raspen el ferrocerio con firmeza y, cuando prenda, soplen suave desde abajo. De lo delgado a lo grueso, sin prisa. Y cuando terminen, agua, revolver y más agua, hasta que la ceniza esté fría en la mano. Aquí Pakari Radio, 104.5. Cuiden su fuego.'
     }
   },
   2: {
@@ -225,7 +225,7 @@ export const PROYECTOS_POR_NIVEL = {
         'Lávate las manos después de usarla y antes de tocar comida.',
         'Revisa la alacena seguido: el alambre puede oxidarse con la humedad.'
       ],
-      guionRadio: 'Buenas tardes, Yermo. ¿Los ratones les ganaron la comida? A muchos nos pasó. Cuelguen una caja con tapa del techo, lejos de las paredes, y en el alambre ensarten una lata boca abajo: el ratón baja por el alambre, llega a la lata, resbala y se va. Y ya que estamos de limpieza: letrina seca. Una cubeta con tapa, lejos del agua, y después de cada uso una paletada de ceniza. No huele, no junta moscas. Y siempre, siempre, manos lavadas. Aquí Yermo Radio, 104.5.'
+      guionRadio: 'Buenas tardes, Yermo. ¿Los ratones les ganaron la comida? A muchos nos pasó. Cuelguen una caja con tapa del techo, lejos de las paredes, y en el alambre ensarten una lata boca abajo: el ratón baja por el alambre, llega a la lata, resbala y se va. Y ya que estamos de limpieza: letrina seca. Una cubeta con tapa, lejos del agua, y después de cada uso una paletada de ceniza. No huele, no junta moscas. Y siempre, siempre, manos lavadas. Aquí Pakari Radio, 104.5.'
     }
   },
   3: {
@@ -257,7 +257,7 @@ export const PROYECTOS_POR_NIVEL = {
         'Guarda el agua tapada y en recipientes limpios; sírvela con un cucharón limpio, sin meter las manos.',
         'Cambia la arena y el carbón cada cierto tiempo: un filtro sucio ensucia el agua.'
       ],
-      guionRadio: 'Buenos días, Yermo. Agua. Lo más importante que les voy a decir hoy: filtrar no es lo mismo que limpiar del todo. Corten un garrafón, voltéenlo y pongan capas: tela, carbón, arena fina, arena gruesa y grava. El agua sale clara, sí, pero los bichitos que no se ven pueden seguir ahí. Por eso: a hervir, un minuto de burbuja fuerte. Y cuando llueva, no guarden el primer chorro del techo: ese lava el polvo y lo que dejaron los pájaros. Tírenlo y guarden lo que sigue. Aquí Yermo Radio, 104.5. Agua clara, agua hervida.'
+      guionRadio: 'Buenos días, Yermo. Agua. Lo más importante que les voy a decir hoy: filtrar no es lo mismo que limpiar del todo. Corten un garrafón, voltéenlo y pongan capas: tela, carbón, arena fina, arena gruesa y grava. El agua sale clara, sí, pero los bichitos que no se ven pueden seguir ahí. Por eso: a hervir, un minuto de burbuja fuerte. Y cuando llueva, no guarden el primer chorro del techo: ese lava el polvo y lo que dejaron los pájaros. Tírenlo y guarden lo que sigue. Aquí Pakari Radio, 104.5. Agua clara, agua hervida.'
     }
   },
   4: {
@@ -291,7 +291,7 @@ export const PROYECTOS_POR_NIVEL = {
         'No dejes comida tibia a medio cocer de un día para otro. Si se nubla, termínala en el fogón.',
         'Antes de usarlo, déjalo un día vacío al sol para que se vaya el olor de la pintura.'
       ],
-      guionRadio: 'Buenas tardes, Yermo. Hoy les quiero contar cómo cocinar sin una sola rama de leña. Busquen dos cajas, una dentro de la otra, y rellenen el hueco con papel arrugado: ese papel es una cobija para el calor. Pinten el fondo de negro, porque lo negro se come la luz, y forren las paredes con papel brillante, porque lo brillante la rebota. Arriba, un vidrio bien sellado. ¿Han visto lo que pasa con un carro cerrado al sol? Lo mismo: la luz entra y el calor ya no sale. Una solapa de lámina, inclinada, les manda más sol. Pongan la olla negra con tapa, apunten al sol y tengan paciencia: el arroz tarda un par de horas, pero no hace humo ni les pide leña. Y cuidado, que el vidrio quema. Si se nubla, terminen en el fogón. Aquí Yermo Radio, 104.5. Cuiden su fuego... y hoy, también su sol.'
+      guionRadio: 'Buenas tardes, Yermo. Hoy les quiero contar cómo cocinar sin una sola rama de leña. Busquen dos cajas, una dentro de la otra, y rellenen el hueco con papel arrugado: ese papel es una cobija para el calor. Pinten el fondo de negro, porque lo negro se come la luz, y forren las paredes con papel brillante, porque lo brillante la rebota. Arriba, un vidrio bien sellado. ¿Han visto lo que pasa con un carro cerrado al sol? Lo mismo: la luz entra y el calor ya no sale. Una solapa de lámina, inclinada, les manda más sol. Pongan la olla negra con tapa, apunten al sol y tengan paciencia: el arroz tarda un par de horas, pero no hace humo ni les pide leña. Y cuidado, que el vidrio quema. Si se nubla, terminen en el fogón. Aquí Pakari Radio, 104.5. Cuiden su fuego... y hoy, también su sol.'
     }
   },
   5: {
@@ -393,7 +393,7 @@ export const PROYECTOS_POR_NIVEL = {
         'Un tambo da poca electricidad: alcanza para luz, radio y cargar un teléfono.',
         'Nunca cortes un tambo que tuvo combustible sin lavarlo y ventilarlo: los vapores pueden explotar.'
       ],
-      guionRadio: 'Aquí Yermo Radio, 104.5. ¿Saben cuánto trabaja el viento sin cobrar? Busquen un tambo viejo, lávenlo bien y córtenlo a lo largo. Pongan las dos mitades en forma de S en un eje, sobre una torre de troncos, y únanlo a un motorcito de caminadora. Gira lento pero con fuerza, venga el viento de donde venga, y de noche sigue cargando la batería. Cuidado con las orillas, que cortan, y trábenlo cuando haya tormenta. A veces lo que nos mueve no se ve.'
+      guionRadio: 'Aquí Pakari Radio, 104.5. ¿Saben cuánto trabaja el viento sin cobrar? Busquen un tambo viejo, lávenlo bien y córtenlo a lo largo. Pongan las dos mitades en forma de S en un eje, sobre una torre de troncos, y únanlo a un motorcito de caminadora. Gira lento pero con fuerza, venga el viento de donde venga, y de noche sigue cargando la batería. Cuidado con las orillas, que cortan, y trábenlo cuando haya tormenta. A veces lo que nos mueve no se ve.'
     }
   },
   8: {
@@ -460,7 +460,7 @@ export const PROYECTOS_POR_NIVEL = {
         'Tapa bien la cisterna: los zancudos ponen sus huevos en agua quieta.',
         'Lava la cisterna una vez al año.'
       ],
-      guionRadio: 'Yermo Radio, 104.5. Hoy hablamos de no tirar el agua dos veces. Cuando llueve, el primer chorro del techo va fuera, y el resto a un tinaco medio enterrado y bien tapado. Y el agua con que lavan los trastes no se tira: pásenla por un hoyo forrado con lona, lleno de grava y de tule. Las raíces la limpian y sale buena para los árboles. Para tomar, siempre filtren y hiervan. El agua que cuidan hoy es la que van a tener en la sequía.'
+      guionRadio: 'Pakari Radio, 104.5. Hoy hablamos de no tirar el agua dos veces. Cuando llueve, el primer chorro del techo va fuera, y el resto a un tinaco medio enterrado y bien tapado. Y el agua con que lavan los trastes no se tira: pásenla por un hoyo forrado con lona, lleno de grava y de tule. Las raíces la limpian y sale buena para los árboles. Para tomar, siempre filtren y hiervan. El agua que cuidan hoy es la que van a tener en la sequía.'
     }
   },
   10: {
@@ -493,7 +493,7 @@ export const PROYECTOS_POR_NIVEL = {
         'Desconecta la antena cuando haya tormenta eléctrica.',
         'Las semillas se guardan secas, en frascos, en lugar oscuro y fresco, con su nombre y su fecha.'
       ],
-      guionRadio: 'Aquí Elena, desde Yermo Radio 104.5, y hoy no hablo sola. Si nos escuchan, súbanle a su antena: dos varillas en línea en un palo alto, lejos de los cables de luz, y un cable de tele que baje al radio. A las nueve de la noche, cada refugio dice su nombre y cómo amaneció. Y guarden semillas: un frasco seco, con su nombre y su fecha. Nadie sale del Yermo solo. Cambio.'
+      guionRadio: 'Aquí Elena, desde Pakari Radio 104.5, y hoy no hablo sola. Si nos escuchan, súbanle a su antena: dos varillas en línea en un palo alto, lejos de los cables de luz, y un cable de tele que baje al radio. A las nueve de la noche, cada refugio dice su nombre y cómo amaneció. Y guarden semillas: un frasco seco, con su nombre y su fecha. Nadie sale del Yermo solo. Cambio.'
     }
   }
 
@@ -536,7 +536,7 @@ export const DEFENSAS = [
         'Marca bien la zanja de noche, para no caerte tú.',
         'Una cerca así es para avisar y poner un límite, no para hacer daño.'
       ],
-      guionRadio: 'Yermo Radio, 104.5. ¿Quieren dormir tranquilos? No hace falta lastimar a nadie. Una zanja alrededor de la casa, un bordo de tierra, estacas y un alambre liso con latas que suenan. Cuando alguien se acerca, ustedes lo saben. Y fíjense bien dónde se detienen: el límite habla.'
+      guionRadio: 'Pakari Radio, 104.5. ¿Quieren dormir tranquilos? No hace falta lastimar a nadie. Una zanja alrededor de la casa, un bordo de tierra, estacas y un alambre liso con latas que suenan. Cuando alguien se acerca, ustedes lo saben. Y fíjense bien dónde se detienen: el límite habla.'
     }
   },
   {
@@ -568,7 +568,7 @@ export const DEFENSAS = [
         'Las luces gastan batería: enciéndelas cuando haga falta, no toda la noche.',
         'Cuida que los cables no queden donde se pisan o se mojan.'
       ],
-      guionRadio: 'Aquí Yermo Radio. Una torre de cuatro troncos y una plataforma les regala lo más valioso de la noche: ver antes de que los vean. Y si el molino les da luz, pongan un foco en cada esquina. La luz no pelea; solo deja sin sombra a quien no quiere ser visto.'
+      guionRadio: 'Aquí Pakari Radio. Una torre de cuatro troncos y una plataforma les regala lo más valioso de la noche: ver antes de que los vean. Y si el molino les da luz, pongan un foco en cada esquina. La luz no pelea; solo deja sin sombra a quien no quiere ser visto.'
     }
   },
   {
@@ -644,7 +644,7 @@ export const CONSERVAS = [
         'Es mucha sal: quien tenga presión alta debe remojarlo bien y comerlo con medida.',
         'Siempre cocínalo antes de comerlo.'
       ],
-      guionRadio: 'Yermo Radio, 104.5. Hoy, un saber de los abuelos: salar pescado. Ábranlo en mariposa, sin tripas. Una cama de sal gruesa, el pescado, más sal, y una piedra encima. Cada día tiran el agua que suelta. Cuando esté firme, a la sombra, con aire y tapado de las moscas. Seco, aguanta semanas sin hielo. Y antes de comerlo, un día entero en agua, cambiándola varias veces. Sal, peso y paciencia.'
+      guionRadio: 'Pakari Radio, 104.5. Hoy, un saber de los abuelos: salar pescado. Ábranlo en mariposa, sin tripas. Una cama de sal gruesa, el pescado, más sal, y una piedra encima. Cada día tiran el agua que suelta. Cuando esté firme, a la sombra, con aire y tapado de las moscas. Seco, aguanta semanas sin hielo. Y antes de comerlo, un día entero en agua, cambiándola varias veces. Sal, peso y paciencia.'
     }
   },
   {
@@ -681,7 +681,7 @@ export const CONSERVAS = [
         'Tíralo sin probarlo si la tapa está inflada, si al abrir chisporrotea, huele raro o tiene moho.',
         'Nunca guardes ajo ni hierbas en aceite fuera del refrigerador: así sí puede crecer un veneno muy peligroso (botulismo). En vinagre, sí es seguro.'
       ],
-      guionRadio: 'Yermo Radio, 104.5. Para cuando el huerto da de más: encurtidos. Frascos hervidos diez minutos. Verdura firme y, si tienen, un ajo o un laurel para el sabor. Mitad vinagre, mitad agua, su sal, y todo hirviendo hasta cubrir. Tapa, y otros diez minutos los frascos en agua hirviendo. Si al enfriar la tapa se hunde y no hace clic, quedó sellado y aguanta meses. Y recuerden: nunca menos vinagre que agua.'
+      guionRadio: 'Pakari Radio, 104.5. Para cuando el huerto da de más: encurtidos. Frascos hervidos diez minutos. Verdura firme y, si tienen, un ajo o un laurel para el sabor. Mitad vinagre, mitad agua, su sal, y todo hirviendo hasta cubrir. Tapa, y otros diez minutos los frascos en agua hirviendo. Si al enfriar la tapa se hunde y no hace clic, quedó sellado y aguanta meses. Y recuerden: nunca menos vinagre que agua.'
     }
   }
 ];

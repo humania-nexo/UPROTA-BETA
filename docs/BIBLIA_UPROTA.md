@@ -220,7 +220,7 @@ Cada evento llega solo cuando la persona alcanza ese día de supervivencia; no s
 | Doña Concha | Herborista de ribera; la primera en ver a los fitolantros en paz | Herbario y huerto medicinal (día 45) |
 | Valeria | La costurera, defensora de la dignidad textil | Misión Singer y las mochilas (día 60) |
 | El Lutier Anciano | Guardián de la música; trae el dilema del ladrón de madera | Concierto de El lago de los cisnes si se le dona madera |
-| Elena y el Director | Voces de Yermo Radio 104.5 desde el Risco | El Arte de la Guerra (día 290) |
+| Elena y el Director | Voces de Pakari Radio 104.5 desde el Risco | El Arte de la Guerra (día 290) |
 | Katia | Mensajera y corredora de montaña | Mapas de atajos (día 250) |
 | El Tuerto | Explorador que trae los diarios de Elias Voss | La verdad sobre los fitolantros (día 310) |
 | Bebé Fitolantro / Niño Raíz | La cría rescatada en el Vivero Silenciado | Abre el año 2 |
