@@ -3,6 +3,8 @@
  * - El libro se descarga solo si la persona lo pide y queda en su propia caché para leer sin conexión.
  * - Guarda la página donde ibas (estadoApp.datos.lecturas[idLibro] = { s, p }).
  * - Paisaje sonoro opcional mientras lees.
+ * - Dos modos de página (idea de David, 21 dic): "Papel" (fondo claro y letra oscura,
+ *   el modo por defecto, para leer cómodo) y "Noche" (fondo oscuro). Se guarda en _ajustes.
  * El texto siempre se inserta con textContent (nunca como HTML).
  */
 import { estadoApp } from '../core/estado.js';
@@ -12,6 +14,12 @@ import { OBJETOS_SABIDURIA } from '../data/sabiduria_textos.js';
 
 const CACHE_LIBROS = 'uprota-libros-v1';
 const CARACTERES_POR_PAGINA = 1100;
+
+/** Colores de la página según el modo elegido. */
+const MODOS_PAGINA = {
+  papel: { fondo: '#f8f4ea', texto: '#231d16', icono: '🌙', etiqueta: 'Cambiar a página oscura' },
+  noche: { fondo: '#14100c', texto: '#f1e7d6', icono: '☀️', etiqueta: 'Cambiar a página clara' }
+};
 
 function el(tag, estilo = '', texto = null) {
   const e = document.createElement(tag);
@@ -27,6 +35,12 @@ function nombreLibro(id) {
 export class LectorLibros {
   static tieneLectura(id) {
     return !!LIBROS_LECTURA[id];
+  }
+
+  /** Texto del botón de lectura: "Seguir leyendo" si la persona ya había empezado. */
+  static textoBoton(id) {
+    const prog = estadoApp.datos?.lecturas?.[id];
+    return prog ? '📖 Seguir leyendo' : '📖 Leer el libro completo';
   }
 
   static async estaDescargado(id) {
@@ -159,12 +173,13 @@ export class LectorLibros {
     if (!estadoApp.datos.lecturas) estadoApp.datos.lecturas = {};
     const prog = estadoApp.datos.lecturas[id] || { s: 0, p: 0 };
     const pref = estadoApp.datos.lecturas._ajustes || { fuente: 1.0 };
+    if (!MODOS_PAGINA[pref.modo]) pref.modo = 'papel';
     let s = Math.min(prog.s || 0, libro.secciones.length - 1);
     let paginas = this.paginar(libro.secciones[s].parrafos);
     let p = Math.min(prog.p || 0, paginas.length - 1);
 
     // Cabecera
-    const cab = el('div', 'display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); background: rgba(0,0,0,0.3);');
+    const cab = el('div', 'display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); background: #1c1712;');
     const titulo = el('div', 'flex: 1; min-width: 0; font-size: 0.86rem; font-weight: 700; color: var(--oro-torta-glow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;', libro.titulo);
     const mkBtn = (txt, label) => {
       const b = el('button', 'min-width: 36px; height: 36px; padding: 0 8px; font-size: 0.85rem;', txt);
@@ -174,10 +189,11 @@ export class LectorLibros {
     };
     const bMenos = mkBtn('A−', 'Letra más pequeña');
     const bMas = mkBtn('A+', 'Letra más grande');
+    const bModo = mkBtn('', '');
     const bSonido = mkBtn(audioProcedural.isAmbienteActivo() ? '🔊' : '🔈', 'Paisaje sonoro');
     const bInfo = mkBtn('ⓘ', 'Créditos');
     const bCerrar = mkBtn('✕', 'Cerrar lector');
-    cab.append(titulo, bMenos, bMas, bSonido, bInfo, bCerrar);
+    cab.append(titulo, bMenos, bMas, bModo, bSonido, bInfo, bCerrar);
 
     // Selector de sección
     const sel = el('select', 'margin: 8px 10px 0; padding: 8px; font-size: 0.85rem; background: var(--bg-surface, #1c1712); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 6px;');
@@ -201,11 +217,11 @@ export class LectorLibros {
     });
 
     // Texto
-    const texto = el('div', 'flex: 1; overflow-y: auto; padding: 14px 18px 20px; line-height: 1.7; font-family: Georgia, "Times New Roman", serif; color: #f1e7d6;');
+    const texto = el('div', 'flex: 1; overflow-y: auto; padding: 14px 18px 20px; line-height: 1.75; font-family: Georgia, "Times New Roman", serif; max-width: 40em; width: 100%; margin: 0 auto; box-sizing: border-box;');
     texto.id = 'lector-texto';
 
     // Pie
-    const pie = el('div', 'display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--border-subtle); background: rgba(0,0,0,0.3);');
+    const pie = el('div', 'display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--border-subtle); background: #1c1712;');
     const bAnt = el('button', 'flex: 1; padding: 10px; font-size: 0.9rem;', '◀ Anterior');
     bAnt.className = 'btn-yermo-secondary';
     bAnt.id = 'btn-lector-anterior';
@@ -225,6 +241,17 @@ export class LectorLibros {
       clearTimeout(guardadoPendiente);
       guardadoPendiente = setTimeout(() => estadoApp.guardar(), 400);
     };
+
+    // Aplica el modo de página (Papel / Noche) al fondo y al texto.
+    const aplicarModo = () => {
+      const m = MODOS_PAGINA[pref.modo];
+      ov.style.background = m.fondo;
+      texto.style.color = m.texto;
+      bModo.textContent = m.icono;
+      bModo.setAttribute('aria-label', m.etiqueta);
+      bModo.title = m.etiqueta;
+    };
+    aplicarModo();
 
     const pintar = () => {
       texto.textContent = '';
@@ -265,6 +292,11 @@ export class LectorLibros {
     sel.addEventListener('change', () => irSeccion(Number(sel.value)));
     bMas.addEventListener('click', () => { pref.fuente = Math.min(1.6, +(pref.fuente + 0.1).toFixed(2)); pintar(); });
     bMenos.addEventListener('click', () => { pref.fuente = Math.max(0.8, +(pref.fuente - 0.1).toFixed(2)); pintar(); });
+    bModo.addEventListener('click', () => {
+      pref.modo = pref.modo === 'papel' ? 'noche' : 'papel';
+      aplicarModo();
+      guardar();
+    });
     bSonido.addEventListener('click', () => {
       if (audioProcedural.isAmbienteActivo()) audioProcedural.stopAmbienteProcedural();
       else audioProcedural.startAmbienteProcedural('fogon');
