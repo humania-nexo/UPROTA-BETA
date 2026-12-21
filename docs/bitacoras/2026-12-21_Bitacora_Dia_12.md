@@ -210,3 +210,4 @@
 **Pedido del Director:** "Leer el libro completo… te pone como que ya un requerimiento… Quita la palabra completo… para que la gente sienta que puede entrar a leerlo sin ningún criterio de que tenga que leerlo completo."
 - Botón "📖 Leer el libro" (o "Seguir leyendo"); textos de la ficha, del aviso de entrega y de la descarga ya no dicen "completo" ("a tu ritmo").
 — Claudia, IA coautora del Clan
+- (v4.0.3) Igual en el Cuaderno del refugio.

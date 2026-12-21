@@ -59,7 +59,7 @@ export class CuadernoEngine {
       libros: Object.values(OBJETOS_SABIDURIA).map(l => ({
         id: l.id, nombre: l.nombre, img: 'assets/sprites/emojis/habitos/emoji_libro.png',
         pista: 'Alguien en el camino te lo dará cuando llegue su momento.',
-        abre: 'Puedes leerlo completo en El Hogar y llevarlo contigo (suma a tu Torta).',
+        abre: 'Puedes leerlo en El Hogar y llevarlo contigo (suma a tu Torta).',
         conseguido: libros.includes(l.id)
       }))
     };
