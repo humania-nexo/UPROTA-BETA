@@ -90,6 +90,25 @@ export class ProyectosEngine {
     return !!proyecto && !this.estaCompletado(datos, proyecto) && this.checklist(datos, proyecto).every(i => i.conseguido);
   }
 
+  /**
+   * ¿Hace falta buscar tablas o clavos? (Director, 20 dic: «no voy a recoger cada tabla que
+   * vea… las voy a empezar a buscar cuando sienta que vaya a hacer algo con tablas»).
+   * Se buscan si lo que tienes no cubre lo que piden tus obras activas más un colchón
+   * pequeño para la que viene. Lo usa MisionesEngine al explorar ruinas.
+   */
+  static materialesQueFaltan(datos) {
+    const pedido = { tablas: 0, clavos: 0 };
+    this.recetasActivas(datos).forEach(r => {
+      const costo = DonesEngine.costoMateriales(datos, r.recursos || {});
+      pedido.tablas += costo.tablas || 0;
+      pedido.clavos += costo.clavos || 0;
+    });
+    return {
+      buscaTablas: (datos.recursos?.tablas || 0) < pedido.tablas + 6,
+      buscaClavos: (datos.recursos?.clavos || 0) < pedido.clavos + 10
+    };
+  }
+
   /** Todo lo que falta, de todas las recetas activas, que se puede buscar en el Yermo (sin repetir). */
   static faltantesBuscables(datos) {
     const vistos = new Set();

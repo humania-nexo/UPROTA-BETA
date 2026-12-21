@@ -98,8 +98,12 @@ export class MisionesEngine {
     const lootCandidatos = this.generarLootAleatorio(esDorado, op.ingenio || 0, op.hallazgoExtra ? 1 : 0);
     // Ruinas = materiales rescatados: madera ya procesada (tarimas, puertas, muebles rotos)
     // y clavos/tornillos. La comida aquí es suerte; para comer se sale a los huertos.
-    const tablas = 1 + Math.floor(Math.random() * 3);
-    const clavos = 1 + Math.floor(Math.random() * 3);
+    // Solo se cargan si hacen falta (ProyectosEngine.materialesQueFaltan); si no, a lo mucho
+    // uno que venía a la mano. Sin el dato (partidas viejas), se buscan como antes.
+    const buscaTablas = op.buscaTablas !== false;
+    const buscaClavos = op.buscaClavos !== false;
+    const tablas = buscaTablas ? 1 + Math.floor(Math.random() * 3) : (Math.random() < 0.12 ? 1 : 0);
+    const clavos = buscaClavos ? 1 + Math.floor(Math.random() * 3) : (Math.random() < 0.12 ? 1 : 0);
     const provisiones = Math.random() < 0.3 ? 1 : 0;
     const { recogidos, dejados, pesoFinalKg } = this.filtrarPorCapacidadBolsa(lootCandidatos, capacidadBolsaKg);
 
@@ -108,7 +112,9 @@ export class MisionesEngine {
       herido 
         ? '⚠️ Una viga rota cedió al pasar y te raspaste el brazo, pero lograste asegurar la mochila.'
         : 'Avanzaste con cautela entre los escombros sin alertar a nadie.',
-      `Desclavaste ${tablas} ${tablas === 1 ? 'tabla' : 'tablas'} de una puerta y un mueble roto, y juntaste ${clavos} clavos y tornillos.`,
+      (buscaTablas || buscaClavos)
+        ? `${[tablas ? `Desclavaste ${tablas} ${tablas === 1 ? 'tabla' : 'tablas'} de una puerta y un mueble roto` : '', clavos ? `${tablas ? 'juntaste' : 'Juntaste'} ${clavos} ${clavos === 1 ? 'clavo' : 'clavos y tornillos'}` : ''].filter(Boolean).join(', y ')}.`
+        : `No ibas por madera ni por clavos: ya tienes lo que piden tus obras, así que dejaste las tablas donde estaban${tablas || clavos ? ` (solo te trajiste ${[tablas ? `${tablas} tabla` : '', clavos ? `${clavos} clavo` : ''].filter(Boolean).join(' y ')} que venía a la mano)` : ''}.`,
       `Revisaste armarios y cajones. Hallaste ${lootCandidatos.length} objetos que se pueden rescatar.`,
       provisiones > 0 ? 'En una alacena quedaba una lata olvidada: +1 provisión.' : 'Las alacenas estaban vacías: para comer, mejor los huertos.',
       dejados.length > 0
