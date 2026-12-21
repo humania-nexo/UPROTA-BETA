@@ -134,3 +134,17 @@
 - Pasos corregidos por seguridad o realismo: el bici-generador ahora usa motor de corriente directa y diodo, como la obra del juego (antes alternador de camión, y "20 minutos llenan una batería", que exageraba); la botica de Doña Concha ya no pone hojas sobre la herida abierta ni promete "cierra en dos noches": se lava con agua hervida con sal ya tibia, se tapa con trapo hervido, y si se pone roja, caliente o huele mal, se busca ayuda.
 - Encontré spoilers: las 8 salían todas desde el día 180. Ahora cada una pide lo suyo (`requiere` en `js/data/radio_transmisiones.js`): Don Chui y Doña Concha, solo si ya los conoces; la de los Fitolantros (revela que los Verdes no son zombis), desde el nivel 9 como dice el guion; la de DHARMA-01, solo si la reliquia se activa (las reliquias siguen en pausa).
 - `docs/GUIONES_PAKARI_RADIO.md` ahora también trae el boletín semanal completo y las 8 transmisiones.
+
+---
+
+### 📍 [ENTRADA 14 - LA DESPEDIDA DEL AÑO 1 (CLAUDIA)]
+**v3.29.0**
+
+**Lo que pidió el Director (cita literal):** "Pero si nos empieza con lo que tienes allí ya en orden". La despedida es el punto 1. Su diseño es el del guion del año 1, aprobado el 19 dic ("todo lo que planteaste me parece bien").
+
+**Lo que hice (Claudia, IA coautora del Clan):**
+- `js/mundo/despedida.js`: la semana del balance (días 358 a 363). Cada día pasa alguien que la persona conoce, con sus datos reales: Pakari Radio (ecos y cuaderno; se abren las cápsulas de tiempo selladas), Doña Concha (la senda que más cuidó), el Lutier (los libros que le llegaron), su perro o sus dos personas especiales, Elena (días libres de cada Cadena y veces que ahorró) y Don Chui (nivel del refugio y obras). Si no conoce a alguien, viene un vecino sin nombre. Si se saltó días, solo sale la visita más reciente.
+- `js/modulos/modal_despedida.js`: el día 364, la carta de Don Chui ("ahora tú puedes ser refugio para otros") con dos caminos. "Me despido": Modo Fiesta de despedida con el recorrido del año y "Descargar mi año en el Yermo (.txt)" (sendas, cadenas, cápsulas y cuaderno). "Me quedo un tiempo más": fiesta y, al día siguiente, el Vivero Silenciado, que ahora solo llega a quien se queda.
+- Si quien se despidió vuelve otro día, Don Chui le da la bienvenida ("aquí volver nunca es retroceder") y el camino sigue.
+- Cada senda cuenta ahora sus marcas del año (`totalMarcas`), porque el historial se recorta a 28 días.
+- Los botones de opción del Lutier, de las visitas y de la carta se veían en dos columnas angostas en el celular; ahora ocupan todo el ancho.

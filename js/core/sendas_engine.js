@@ -190,6 +190,10 @@ export function fechaMenos(fechaISO, dias) {
 /** Registra en el historial si la senda se cumplió en una fecha (YYYY-MM-DD). */
 export function registrarHistorial(senda, fechaISO, cumplida) {
   if (!senda.historial || typeof senda.historial !== 'object') senda.historial = {};
+  // Contador del año completo (el historial se recorta): lo usa la despedida del día 358+
+  const antes = !!senda.historial[fechaISO];
+  if (cumplida && !antes) senda.totalMarcas = (senda.totalMarcas || 0) + 1;
+  if (!cumplida && antes) senda.totalMarcas = Math.max(0, (senda.totalMarcas || 0) - 1);
   if (cumplida) senda.historial[fechaISO] = true;
   else delete senda.historial[fechaISO];
   // Guardar solo lo necesario (ventana + margen)

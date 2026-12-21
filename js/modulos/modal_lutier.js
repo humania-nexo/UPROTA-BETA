@@ -29,7 +29,7 @@ export class ModalDilemaLutier {
         <p style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.5; margin: 0 0 14px; font-style: italic;">${DIALOGOS_LUTIER.dialogoInicial}</p>
         <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">¿Qué haces?</div>
         ${DilemaLutierEngine.opciones().map(o => `
-          <button class="btn-yermo-secondary btn-opcion-lutier" data-op="${o.id}" style="width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 8px; line-height: 1.4;">
+          <button class="btn-yermo-secondary btn-opcion-lutier" data-op="${o.id}" style="display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 8px; line-height: 1.4;">
             <strong style="display: block; font-size: 0.88rem;">${o.etiqueta}</strong>
             <span style="font-size: 0.78rem; color: var(--text-muted);">${o.descripcion}</span>
           </button>`).join('')}
