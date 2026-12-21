@@ -15,3 +15,11 @@
 - Aclaración: la lista ya se marcaba sola (el juego revisa el inventario); mi explicación anterior decía "palomeas" y confundía.
 - Para que no parezca una casilla para tocar: lo que falta ahora lleva 🔍 en vez de ⬜, el título dice "(se marca solo cuando lo consigues)" y la tarjeta tiene una barra de avance.
 - Las obras ya no se muestran antes de que se abran las Misiones (día 3): no tiene sentido una lista que todavía no se puede llenar. `js/modulos/vista_refugio.js`, `renderProyecto`, usa `ModulosEngine.disponible(estado, 'misiones')`.
+
+---
+
+## 3. Sin instrucciones que lleven a nada antes del día 3 (v3.25.3)
+
+**Lo que dijo el Director:** "Ahorita que simplemente salga la descripción del refugio nivel 0 y ya cuando se avance, se pueda salir a misiones, entonces ahí sí que salga una instrucción de cómo subir de nivel. Si va a señalar a una mesa de trabajo, tiene que existir la mesa de trabajo."
+
+**Lo que hice (Claudia, IA coautora del Clan):** `renderRequisitosNivel` en `js/modulos/vista_refugio.js` no muestra nada hasta que se abren las Misiones (día 3). Los días 1 y 2 el Refugio solo trae su descripción. Desde el día 3 aparecen juntos los requisitos del nivel y la Mesa de trabajo a la que señalan.
