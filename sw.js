@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v11.2';
+const CACHE_NAME = 'uprota-cache-v11.3';
 const ASSETS = [
   './',
   './index.html',
@@ -250,6 +250,14 @@ const ASSETS = [
   './assets/sprites/refugio/sprite_fuego_frame2.png',
   './assets/sprites/refugio/modulo_mesa_taller.png',
   './assets/sprites/refugio/modulo_bici_generador.png',
+  './assets/sprites/refugio/modulo_banco_electrolisis.png',
+  './assets/sprites/refugio/modulo_aerogenerador.png',
+  './assets/sprites/refugio/modulo_invernadero.png',
+  './assets/sprites/refugio/modulo_cisterna.png',
+  './assets/sprites/refugio/modulo_alambrado_izq.png',
+  './assets/sprites/refugio/modulo_alambrado_der.png',
+  './assets/sprites/refugio/modulo_torre_vigia.png',
+  './assets/sprites/refugio/modulo_puerta_malla.png',
   './assets/sprites/refugio/modulo_antena_mutil.png',
   './assets/sprites/npcs/don_chui_neutral.png',
   './assets/sprites/npcs/don_chui_hablando.png',

@@ -23,9 +23,27 @@ export const DIAS_RACIONADOS = 2;    // Máximo de días que se cobran al volver
 export const AGUA_POR_DIA = 2;
 export const COMIDA_POR_DIA = 1;
 
+/**
+ * Cuánta agua cabe en el refugio (Claudia, balance de la segunda mitad del año, 21 dic 2026).
+ * Al simular el año, el agua crecía sin fin (156 L al día 365) y dejaba de importar.
+ * Ahora los bidones tienen tope y las obras de agua lo agrandan. Lo que no cabe
+ * se desborda y riega la tierra: nunca se quita agua que ya tenías guardada.
+ * Los topes están por encima de lo que pide cada nivel (50 L el nivel 10).
+ */
+export const AGUA_TOPE_BASE = 30;
+export const AGUA_TOPE_FILTRO = 60;
+export const AGUA_TOPE_CISTERNA = 100;
+
 const hecho = (datos, id) => ProyectosEngine.estaCompletado(datos, { id });
 
 export class SustentoEngine {
+  /** Litros que caben en el refugio según las obras de agua construidas. */
+  static capacidadAgua(datos) {
+    if (hecho(datos, 'proy_cisterna')) return AGUA_TOPE_CISTERNA;
+    if (hecho(datos, 'proy_filtro_agua')) return AGUA_TOPE_FILTRO;
+    return AGUA_TOPE_BASE;
+  }
+
   /**
    * Aplica los días que pasaron. Devuelve líneas para contar lo que pasó
    * (se muestran en la bitácora del día si hay algo que decir).
@@ -35,6 +53,7 @@ export class SustentoEngine {
     const dias = Math.max(0, diasPasados);
     const cobrados = Math.min(dias, DIAS_RACIONADOS);
     const lineas = [];
+    const aguaAlEmpezar = r.aguaLitros || 0;   // para el tope: nunca quitar lo ya guardado
 
     // Mejoras de las obras (cuentan todos los días, también los de ausencia)
     if (hecho(datos, 'proy_filtro_agua')) {
@@ -107,6 +126,17 @@ export class SustentoEngine {
       r.provisiones = 0;
       // hambre: baja el ánimo, nunca más; con el ánimo del Espíritu encendido, aguantas
       if (!DonesEngine.aguantaHambre(datos)) r.moral = Math.max(0, (r.moral || 0) - 2);
+    }
+    // Tope de agua: lo que no cabe en los bidones se desborda (aviso como mucho una vez por semana).
+    const tope = this.capacidadAgua(datos);
+    if (r.aguaLitros > tope) {
+      // Si ya había más que el tope (partidas de antes), se conserva, pero no crece.
+      r.aguaLitros = Math.max(tope, Math.min(r.aguaLitros, aguaAlEmpezar));
+      const dia = datos.perfil?.diaSupervivencia || 0;
+      if (dia - (st.ultimoAvisoLleno ?? -99) >= 7) {
+        st.ultimoAvisoLleno = dia;
+        lineas.push(`💧 Tus bidones están llenos (${tope} L). El agua que no cupo regó la tierra.`);
+      }
     }
     if (dias > cobrados) lineas.push('Mientras no estabas, el refugio racionó el agua y la comida.');
     return lineas;

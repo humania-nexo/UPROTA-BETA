@@ -126,6 +126,14 @@ const PLANOS = [
  * proyecto: id de la receta (js/data/proyectos_refugio.js); nivel: nivel que ya lo implica.
  */
 const OBJETOS_DIORAMA = [
+  // Defensas y obras de los niveles 6 a 10 (Claudia, 21 dic 2026; tools/graficos/refugio_niveles_altos.py).
+  // Van primero para quedar detrás de lo demás (el orden decide quién tapa a quién).
+  { id: 'alambrado_izq', img: 'modulo_alambrado_izq.png', titulo: 'Zanja con alambrado', x: 64, pie: 155, w: 72, h: 12, proyecto: 'proy_zanja_alambrado', nivel: 99 },
+  { id: 'alambrado_der', img: 'modulo_alambrado_der.png', titulo: 'Zanja con alambrado', x: 168, pie: 155, w: 88, h: 12, proyecto: 'proy_zanja_alambrado', nivel: 99 },
+  { id: 'puerta_malla', img: 'modulo_puerta_malla.png', titulo: 'Puerta reforzada y malla', x: 8, pie: 175, w: 304, h: 22, proyecto: 'proy_puerta_malla', nivel: 99 },
+  { id: 'aerogenerador', img: 'modulo_aerogenerador.png', titulo: 'Aerogenerador de tambo', x: 104, pie: 100, w: 20, h: 50, proyecto: 'proy_aerogenerador', nivel: 99 },
+  { id: 'torre_vigia', img: 'modulo_torre_vigia.png', titulo: 'Torre de vigía', x: 188, pie: 102, w: 18, h: 46, proyecto: 'proy_torre_vigia', nivel: 99 },
+  { id: 'antena_red', img: 'modulo_antena_mutil.png', titulo: 'Antena de la red de refugios', x: 172, pie: 74, w: 16, h: 32, proyecto: 'proy_red_refugios', nivel: 99 },
   { id: 'letrina', img: 'modulo_letrina_alacena.png', titulo: 'Alacena y letrina seca', x: 97, pie: 116, w: 24, h: 16, proyecto: 'proy_alacena_letrina', nivel: 2 },
   { id: 'filtro', img: 'modulo_filtro_agua.png', titulo: 'Filtro de agua con captación de lluvia', x: 204, pie: 118, w: 16, h: 16, proyecto: 'proy_filtro_agua', nivel: 3 },
   { id: 'horno', img: 'modulo_horno_solar.png', titulo: 'Horno solar', x: 104, pie: 133, w: 20, h: 11, proyecto: 'proy_horno_solar', nivel: 4 },
@@ -134,7 +142,10 @@ const OBJETOS_DIORAMA = [
   // Patio (se ven cuando la cámara se aleja). Aún sin receta propia: los trae el nivel.
   { id: 'gallinero', img: 'modulo_gallinero.png', titulo: 'Gallinero vertical', x: 70, pie: 128, w: 24, h: 32, nivel: 5, gallina: true },
   { id: 'huerto', img: 'modulo_huerto_cajones.png', titulo: 'Cajones de cultivo', x: 68, pie: 150, w: 32, h: 16, nivel: 5 },
-  { id: 'energia', img: 'modulo_bici_generador.png', titulo: 'Bici-generador', x: 220, pie: 150, w: 32, h: 24, proyecto: 'proy_bici_generador', nivel: 5, energia: true }
+  { id: 'energia', img: 'modulo_bici_generador.png', titulo: 'Bici-generador', x: 220, pie: 150, w: 32, h: 24, proyecto: 'proy_bici_generador', nivel: 5, energia: true },
+  { id: 'electrolisis', img: 'modulo_banco_electrolisis.png', titulo: 'Banco de electrólisis', x: 122, pie: 152, w: 22, h: 14, proyecto: 'proy_electrolisis', nivel: 99 },
+  { id: 'invernadero', img: 'modulo_invernadero.png', titulo: 'Invernadero y deshidratador', x: 14, pie: 152, w: 46, h: 26, proyecto: 'proy_invernadero', nivel: 99 },
+  { id: 'cisterna', img: 'modulo_cisterna.png', titulo: 'Cisterna con biofiltro', x: 268, pie: 142, w: 24, h: 28, proyecto: 'proy_cisterna', nivel: 99 }
 ];
 
 export class DioramaEngine {

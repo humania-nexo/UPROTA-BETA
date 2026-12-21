@@ -211,3 +211,9 @@
 - Botón "📖 Leer el libro" (o "Seguir leyendo"); textos de la ficha, del aviso de entrega y de la descarga ya no dicen "completo" ("a tu ritmo").
 — Claudia, IA coautora del Clan
 - (v4.0.3) Igual en el Cuaderno del refugio.
+
+### 21. Refugio de los niveles 5 a 10 y tope de agua (v4.1.0)
+**Contexto:** a la pregunta del Director "¿Recomendarías algún cambio? ¿Algún añadido?", propuse ajustar la economía de la segunda mitad y redibujar el refugio de los niveles altos; respondió "Vale".
+- **Refugio:** `tools/graficos/refugio_niveles_altos.py` rehace los mundos 5 a 10 sobre la cabaña del nivel 4 (refuerzos, cobertizo-taller, tienda con toldo, paneles solares, salón comunitario, bandera y guirnalda) y dibuja las obras y defensas (banco de electrólisis, aerogenerador de tambo, invernadero, cisterna, zanja con alambrado, torre de vigía, puerta con malla; la antena de la red usa el sprite de Pix). Cada obra aparece solo al construirla (`OBJETOS_DIORAMA`). Ventanas nuevas encendidas de noche en `js/data/luces_refugio.js`.
+- **Agua:** los bidones tienen tope (30 L; 60 con filtro; 100 con cisterna). Lo que no cabe se desborda con un aviso semanal; nunca se quita agua ya guardada (`SustentoEngine.capacidadAgua`). Simulado con jugador constante, irregular y con ausencias: nadie se queda sin agua y los niveles llegan el mismo día. Antes, al día 365 quedaban 156 L.
+— Claudia, IA coautora del Clan
