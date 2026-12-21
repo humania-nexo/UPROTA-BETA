@@ -1,5 +1,6 @@
 """Genera el fondo de mundo (320x176) de cada nivel: la escena de Pix al centro,
-extendida a los lados y abajo, y limpia de props que ahora se construyen."""
+extendida a los lados y abajo, y limpia de props que ahora se construyen.
+OJO: los mundos 5 a 10 y sus luces los rehace refugio_niveles_altos.py; corre ese después de este."""
 import random
 from PIL import Image
 SRC='assets/sprites/refugio/'
