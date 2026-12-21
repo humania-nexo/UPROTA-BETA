@@ -259,6 +259,70 @@ export class CronologiaEngine {
       });
     }
 
+    // ENTREGAS DE LIBROS POR PERSONAJE (guion del año 1, aprobado por el Director, dic 2026).
+    // Cada libro llega con alguien y tiene que ver con lo que enseña. Si la persona no abre
+    // la app ese día, la entrega espera a su próxima visita (se revisa con «dia >=»).
+    const entregarLibro = (id, evento) => {
+      if (estado.objetosSabiduriaInventario.includes(id)) return;
+      estado.objetosSabiduriaInventario.push(id);
+      eventosActivados.push({ ...evento, desc: evento.desc + ' Puedes leerlo completo en El Hogar y equiparlo si quieres.' });
+    };
+
+    // Día 200: Doña Concha y el Dhammapada (la mente serena que observa sin miedo)
+    if (dia >= 200 && estado.npcsConocidos?.includes('dona_concha')) {
+      entregarLibro('obj_dhammapada', {
+        id: 'evento_concha_dhammapada',
+        titulo: 'La Mente Serena: Doña Concha',
+        npc: 'Doña Concha',
+        icono: 'assets/sprites/npcs/npc_dona_concha_idle.png',
+        desc: 'Doña Concha llega al atardecer y se queda mirando el bosque, sin prisa. «Los he visto de cerca. No corro: el miedo se contagia más que cualquier cosa.» Te deja un librito de hojas finas, el Dhammapada: «Para cuando la cabeza no te deje en paz.»'
+      });
+    }
+
+    // Día 225: Valeria y El arte de la prudencia (saber tratar con la gente, ahora que hay comercio)
+    if (dia >= 225 && estado.npcsConocidos?.includes('valeria_costurera')) {
+      entregarLibro('obj_arte_prudencia_gracian', {
+        id: 'evento_valeria_gracian',
+        titulo: 'Saber Tratar con la Gente: Valeria',
+        npc: 'Valeria',
+        icono: 'assets/sprites/npcs/npc_valeria_costurera_idle.png',
+        desc: 'Valeria vuelve de cambiar telas con la caravana. «Ahí afuera no basta con ser bueno, hay que ser prudente.» Te regala un libro forrado con retazos: El arte de la prudencia, de Gracián. «Trescientos consejos para no dejarte engañar y no engañar a nadie.»'
+      });
+    }
+
+    // Día 255: Katia y El libro de los cinco anillos (el camino de la constancia)
+    if (dia >= 255 && estado.npcsConocidos?.includes('katia_mensajera')) {
+      entregarLibro('obj_cinco_anillos_musashi', {
+        id: 'evento_katia_musashi',
+        titulo: 'El Camino de la Constancia: Katia',
+        npc: 'Katia',
+        icono: 'assets/sprites/npcs/npc_katia_mensajera_idle.png',
+        desc: 'Katia pasa de vuelta por el risco y te ve entrenar. «Musashi decía que el camino está en la práctica de todos los días.» Te deja su copia gastada de El libro de los cinco anillos: «A mí me sacó de la cama muchas mañanas.»'
+      });
+    }
+
+    // Día 315: El Tuerto y Humano, demasiado humano (cuestionar lo que creíamos, tras la verdad de Isla Clarión)
+    if (dia >= 315 && estado.npcsConocidos?.includes('el_tuerto')) {
+      entregarLibro('obj_humano_demasiado_humano', {
+        id: 'evento_tuerto_nietzsche',
+        titulo: 'Lo que Creíamos: El Tuerto',
+        npc: 'El Tuerto',
+        icono: 'assets/sprites/npcs/npc_el_tuerto_idle.png',
+        desc: 'El Tuerto se sienta junto al fogón, todavía pensando en Isla Clarión. «Nos enseñaron a temerles, y nunca preguntamos por qué.» Te pasa un libro sin tapas: Humano, demasiado humano. «No para que creas lo que dice, sino para que aprendas a preguntar.»'
+      });
+    }
+
+    // Día 345: la red de refugios y El apoyo mutuo (el cierre del año: lo que nos salva es ayudarnos)
+    if (dia >= 345) {
+      entregarLibro('obj_apoyo_mutuo_kropotkin', {
+        id: 'evento_red_kropotkin',
+        titulo: 'El Gran Tratado: La Red de Refugios',
+        npc: 'La red de refugios',
+        icono: 'assets/sprites/npcs/don_chui_orgulloso.png',
+        desc: 'Los refugios de la zona se reúnen en el tuyo para firmar el Gran Tratado: compartir agua, semillas y saberes. Al terminar, te entregan un libro que pasó de mano en mano, El apoyo mutuo, de Kropotkin, con una nota en la primera hoja: «Ni los animales sobreviven solos.»'
+      });
+    }
+
     // 15. DÍA 365 (Fin del Año 1 — EVENTO CUMBRE): "El Vivero Silenciado" y Rescate del Bebé Fitolantro
     if (dia >= 365 && !estado.eventosCumplidos?.includes('vivero_silenciado')) {
       if (!estado.eventosCumplidos) estado.eventosCumplidos = [];
