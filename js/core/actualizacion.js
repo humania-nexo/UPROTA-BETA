@@ -32,18 +32,51 @@ export async function aplicarActualizacion() {
   setTimeout(() => window.location.reload(), 600);
 }
 
+/**
+ * Ícono girando mientras se busca o se descarga (pedido del Director, 21 dic):
+ * con internet lento, un texto quieto parece que la app se congeló.
+ */
+function asegurarEstiloGiro() {
+  if (document.getElementById('estilo-giro-actualizacion')) return;
+  const st = document.createElement('style');
+  st.id = 'estilo-giro-actualizacion';
+  st.textContent = '@keyframes uprota-giro { to { transform: rotate(360deg); } }'
+    + ' .uprota-giro { display: inline-block; animation: uprota-giro 1.1s linear infinite; margin-right: 6px; }';
+  document.head.appendChild(st);
+}
+
+function mostrar(texto, mensaje, girando) {
+  texto.textContent = '';
+  if (girando) {
+    const icono = document.createElement('span');
+    icono.className = 'uprota-giro';
+    icono.textContent = '⏳';
+    icono.setAttribute('aria-hidden', 'true');
+    texto.appendChild(icono);
+  }
+  texto.appendChild(document.createTextNode(mensaje));
+}
+
 /** Conecta un botón y un texto de estado (mismo comportamiento en splash y Ayuda). */
 export function conectarBotonActualizacion(boton, texto) {
   if (!boton || !texto) return;
   boton.addEventListener('click', async (ev) => {
     ev.stopPropagation();
-    texto.textContent = 'Buscando…';
+    if (boton.disabled) return;
+    asegurarEstiloGiro();
+    boton.disabled = true;
+    texto.setAttribute('aria-live', 'polite');
+    mostrar(texto, 'Buscando…', true);
     const res = await buscarActualizacion();
-    if (res.estado === 'igual') texto.textContent = `Ya tienes la última versión (v${res.remota}).`;
-    else if (res.estado === 'error') texto.textContent = 'No pude revisar ahora (¿sin conexión?). Prueba en un rato.';
-    else {
-      texto.textContent = `Hay versión nueva (v${res.remota}). Actualizando… tu partida no se toca.`;
+    if (res.estado === 'nueva') {
+      // Se queda girando hasta que la app se recarga con la versión nueva
+      mostrar(texto, `Hay versión nueva (v${res.remota}). Descargando… tu partida no se toca.`, true);
       aplicarActualizacion();
+      return;
     }
+    boton.disabled = false;
+    mostrar(texto, res.estado === 'igual'
+      ? `Ya tienes la última versión (v${res.remota}).`
+      : 'No pude revisar ahora (¿sin conexión?). Prueba en un rato.', false);
   });
 }
