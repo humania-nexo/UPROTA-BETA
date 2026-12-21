@@ -46,7 +46,7 @@ export class ModalLibro {
         <h3 style="color: var(--oro-torta-glow); font-size: 1.1rem; margin: 0 0 2px;">${escaparHtml(libro.nombre)}</h3>
         <div style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-bottom: 10px;">${escaparHtml(libro.autor)} · ${PILAR[libro.pilar] || ''}</div>
         <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.5; text-align: left; margin: 0 0 16px;">${libro.desc}</p>
-        ${nuevo ? '<p style="font-size: 0.8rem; color: var(--text-muted); margin: 0 0 14px;">Ya está en tu estante de El Hogar. Puedes leerlo completo y equiparlo cuando quieras.</p>' : ''}
+        ${nuevo ? '<p style="font-size: 0.8rem; color: var(--text-muted); margin: 0 0 14px;">Ya está en tu estante de El Hogar. Puedes leerlo y equiparlo cuando quieras.</p>' : ''}
         ${LectorLibros.tieneLectura(id) ? `<button id="btn-leer-desde-ficha" class="btn-yermo-secondary" style="width: 100%; padding: 11px; font-size: 0.9rem; margin-bottom: 8px; border-color: #38bdf8; color: #bae6fd;">${LectorLibros.textoBoton(id)}</button>` : ''}
         <button id="btn-cerrar-libro" class="btn-yermo-primary" style="width: 100%; padding: 12px; font-size: 0.95rem; font-weight: bold;">${nuevo ? 'Lo pongo en mi estante' : 'Cerrar'}</button>
       </div>`;

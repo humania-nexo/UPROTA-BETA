@@ -261,7 +261,7 @@ export class CronologiaEngine {
     const entregarLibro = (id, evento) => {
       if (estado.objetosSabiduriaInventario.includes(id)) return;
       estado.objetosSabiduriaInventario.push(id);
-      eventosActivados.push({ ...evento, desc: evento.desc + ' Puedes leerlo completo en El Hogar y equiparlo si quieres.' });
+      eventosActivados.push({ ...evento, desc: evento.desc + ' Puedes leerlo en El Hogar y equiparlo si quieres.' });
     };
 
     // Día 200: Doña Concha y el Dhammapada (la mente serena que observa sin miedo)
