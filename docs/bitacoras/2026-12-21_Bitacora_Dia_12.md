@@ -106,3 +106,18 @@
 - Reescritas con ese estilo las 16 lecciones de taller (`guionRadio` en `js/data/proyectos_refugio.js`), los 12 ecos del catálogo, los 8 ecos de las visitas necesitadas y los 3 del Lutier. Los pasos de seguridad no cambian.
 - `docs/GUIONES_PAKARI_RADIO.md`: todos los guiones juntos, listos para grabar, generados desde el código con `tools/radio/generar_guiones.mjs`.
 - Falta: el boletín semanal desde el día 185 y las 8 transmisiones del Clan.
+
+---
+
+### 📍 [ENTRADA 12 - BOLETÍN SEMANAL DE PAKARI RADIO (CLAUDIA)]
+**v3.28.0**
+
+**Lo que pidió el Director (cita literal):** "¿Sabes qué me gustaría también que añadas en las noticias falsas? Cosas que alienten a compartir, a trabajar en grupo, pero solo como noticias de cosas que se están dando en las que está vinculada la radio... que hay gente buena en el mundo, de que hay colaboración".
+
+**Lo que hice (Claudia, IA coautora del Clan):**
+- Boletín semanal desde el día 185 (estaba en el guion del año 1): `js/data/boletin_pakari.js` (textos) y `js/mundo/boletin_semanal.js` (motor). Suena cada 7 días si ya hay radio; si la app estuvo cerrada varias semanas, suena uno solo.
+- Orden fijo: entrada, presentación del locutor con un nombre de Dios distinto, el parte, "gente ayudando a gente" (12 buenas noticias de la comunidad; la de Doña Concha solo si ya la conoces), un anuncio falso, el clima y el cierre. Sin hora del día y sin género.
+- El parte sale de la semana real de la persona, sin nombrarla: sendas marcadas en 7 días por pilar, la obra terminada y el evento superado desde el boletín anterior. Semana quieta = "descansar también es noticia", nunca regaño.
+- El aviso trae el parte; el boletín completo queda en la pestaña Radio (últimos 12, el más nuevo abierto).
+- Los ecos ahora dicen "Se escucha en Pakari Radio".
+- Falta: las 8 transmisiones del Clan con el estilo nuevo.

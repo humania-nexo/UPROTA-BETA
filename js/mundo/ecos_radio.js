@@ -72,8 +72,8 @@ export class EcosRadioEngine {
       e.emitidos.push({ id: x.id, texto: x.texto, dia });
       return {
         id: 'eco_' + x.id,
-        titulo: 'Se escucha en la Radio 104.5',
-        npc: 'Radio 104.5 MHz',
+        titulo: 'Se escucha en Pakari Radio',
+        npc: 'Pakari Radio 104.5',
         icono: 'assets/sprites/npcs/npc_elena_radio_idle.png',
         desc: x.texto
       };
