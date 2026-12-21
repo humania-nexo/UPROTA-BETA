@@ -115,11 +115,70 @@ export const DIAS_GRACIA_TORTA = 7;
 
 /** Veces por día que se espera cumplir según la frecuencia elegida. */
 export function ritmoEsperado(senda) {
-  const f = senda.tipoFrecuencia || senda.frecuencia || 'diario';
+  return metaSemanal(senda) / 7;
+}
+
+/*
+ * Sendas que no son diarias (Director, dic 2026): «si yo marqué 3 veces a la semana,
+ * que diga 1 de 3, 2 de 3, 3 de 3; y si hago más, 3 de 3 +1». Una senda de pocas veces
+ * por semana no debe pesar como una diaria: los días que no tocan no son fallas.
+ *   - 'diario'      → todos los días.
+ *   - 'Nx'          → N veces por semana, los días que quieras (1x … 6x).
+ *   - 'dias_fijos'  → los días elegidos en senda.diasFijos (1 = lunes … 7 = domingo).
+ *   - 'veces_semana' (antiguo, sin número) → se toma como 3 por semana.
+ */
+export const DIAS_SEMANA = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+
+function tipoFrec(senda) {
+  return senda.tipoFrecuencia || senda.frecuencia || 'diario';
+}
+
+export function esDiaria(senda) {
+  return tipoFrec(senda) === 'diario';
+}
+
+/** Cuántas veces por semana se propuso la persona. */
+export function metaSemanal(senda) {
+  const f = tipoFrec(senda);
+  if (f === 'diario') return 7;
   const m = /^(\d)x$/.exec(f);
-  if (m) return Math.min(7, Number(m[1])) / 7;
-  if (f === 'diario') return 1;
-  return 3 / 7; // días fijos / veces por semana sin número: se asume 3 por semana
+  if (m) return Math.min(7, Math.max(1, Number(m[1])));
+  if (f === 'dias_fijos' && Array.isArray(senda.diasFijos) && senda.diasFijos.length) return senda.diasFijos.length;
+  return 3;
+}
+
+/** Día de la semana de una fecha YYYY-MM-DD: 1 = lunes … 7 = domingo. */
+export function diaSemana(fechaISO) {
+  const [y, mo, d] = fechaISO.split('-').map(Number);
+  const n = new Date(y, mo - 1, d).getDay();
+  return n === 0 ? 7 : n;
+}
+
+/** ¿Esa fecha es un día pautado? Las flexibles (Nx) no tienen día obligado. */
+export function tocaEnFecha(senda, fechaISO) {
+  const f = tipoFrec(senda);
+  if (f === 'diario') return true;
+  if (f === 'dias_fijos' && Array.isArray(senda.diasFijos) && senda.diasFijos.length) {
+    return senda.diasFijos.includes(diaSemana(fechaISO));
+  }
+  return false;
+}
+
+/** Veces cumplidas en la semana (de lunes a la fecha dada, incluida). */
+export function hechasEnSemana(senda, fechaISO) {
+  const lunes = fechaMenos(fechaISO, diaSemana(fechaISO) - 1);
+  return Object.keys(senda.historial || {}).filter(f => f >= lunes && f <= fechaISO && senda.historial[f]).length;
+}
+
+/** Texto corto de la frecuencia: «3 veces por semana», «L · X · V». */
+export function textoFrecuencia(senda) {
+  const f = tipoFrec(senda);
+  if (f === 'diario') return 'Todos los días';
+  if (f === 'dias_fijos' && Array.isArray(senda.diasFijos) && senda.diasFijos.length) {
+    return [...senda.diasFijos].sort().map(d => DIAS_SEMANA[d - 1]).join(' · ');
+  }
+  const n = metaSemanal(senda);
+  return n === 1 ? '1 vez por semana' : `${n} veces por semana`;
 }
 
 export function fechaMenos(fechaISO, dias) {
