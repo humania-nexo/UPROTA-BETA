@@ -65,3 +65,11 @@
 **Lo que dijo el Director:** "Esta ventana que aparece después de la animación… no tenía una justificación… si ponemos la opción de buscar actualización aquí, ya tendría sentido… que tenga el botón de iniciar grande… pero abajo de la versión… una pequeña opción que diga buscar actualización."
 
 **Lo que hice (Claudia, IA coautora del Clan):** la lógica pasó a `js/core/actualizacion.js` (un solo lugar) y la usan la pantalla de entrada (`splash_screen.js`, botón pequeño debajo de la versión) y el Centro de Ayuda.
+
+---
+
+## 8. Ajo, laurel y pimienta: opcionales (v3.26.1)
+
+**Lo que dijo el Director:** "Lo del laurel, la pimienta y el diente de ajo es opcional, ¿no?… no limita su duración, sino que aporta un poco de sabor."
+
+**Lo que hice (Claudia, IA coautora del Clan):** la ficha y el guion de los encurtidos dicen ahora que son opcionales y solo dan sabor. Lo que conserva es el vinagre (mitad y mitad, nunca menos), la sal, los frascos hervidos y el sellado.
