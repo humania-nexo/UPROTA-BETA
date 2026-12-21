@@ -13,6 +13,7 @@ import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
 import { escaparHtml, nombrePersona } from '../core/nombre.js';
 import { CuadernoEngine } from '../mundo/cuaderno_refugio.js';
 import { conoceA } from '../core/conocidos.js';
+import { ModulosEngine } from '../mundo/modulos_desbloqueo.js';
 
 export class VistaRefugio {
   constructor(contenedor) {
@@ -261,12 +262,15 @@ export class VistaRefugio {
   }
 
   renderProyecto(estado) {
+    // Las obras aparecen cuando ya se puede salir a buscar (Misiones, día 3).
+    // Antes no tendría sentido mostrar listas que todavía no se pueden llenar.
+    if (!ModulosEngine.disponible(estado, 'misiones')) return '';
     const recetas = ProyectosEngine.recetasActivas(estado);
     if (recetas.length === 0) return '';
     const tieneMesa = ProyectosEngine.tieneMesa(estado);
     const fila = (i) => `
       <li style="display: flex; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border-subtle); align-items: flex-start;">
-        <span style="font-size: 0.95rem; line-height: 1.25;">${i.conseguido ? '✅' : '⬜'}</span>
+        <span style="font-size: 0.95rem; line-height: 1.25;" title="${i.conseguido ? 'Ya lo tienes' : 'Te falta'}">${i.conseguido ? '✅' : '🔍'}</span>
         <span style="flex: 1;">
           <span style="color: ${i.conseguido ? 'var(--text-muted)' : 'var(--text-primary)'}; display: inline-flex; align-items: center; gap: 6px;">${i.img ? `<img src="${i.img}" alt="" class="pixel-icon icon-20" style="image-rendering: pixelated;">` : ''}${i.nombre}</span>
           ${i.conseguido ? '' : `<span style="display: block; font-size: 0.74rem; color: var(--text-muted);">${i.tipo === 'pieza' || i.tipo === 'herramienta' ? 'Dónde buscar: ' : ''}${i.dondeBuscar}</span>`}
@@ -282,10 +286,11 @@ export class VistaRefugio {
           <div style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--oro-torta); text-transform: uppercase;">${esMesa ? 'Primera obra del taller' : r.defensa ? 'Defensa sin armas (opcional)' : `Proyecto para el nivel ${estado.nivelRefugio + 1}`} &bull; ${hechas} de ${lista.length}</div>
           <h4 style="font-size: 0.98rem; color: var(--text-primary); margin: 2px 0 4px 0;">${r.icono} ${r.nombre}</h4>
           <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; margin: 0 0 6px 0;">${conoceA(estado, r.proponeNpc) ? `<em>${r.proponeNpc}:</em> "${r.propuesta}"` : `<em>Piensas:</em> ${r.propuesta}`}</p>
-          <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">Para construirlo necesitas:</div>
+          <div style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin: 4px 0 6px;"><div style="height: 100%; width: ${Math.round(100 * hechas / Math.max(1, lista.length))}%; background: var(--oro-torta);"></div></div>
+          <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">Para construirlo necesitas <span style="font-weight: 400; color: var(--text-muted);">(se marca solo cuando lo consigues)</span>:</div>
           <ul style="list-style: none; padding: 0; margin: 0 0 8px 0; font-size: 0.84rem;">${lista.map(fila).join('')}</ul>
           <button class="btn-yermo-secondary btn-leer-ficha" data-receta-id="${r.id}" style="width: 100%; padding: 8px; margin-bottom: 6px;">📖 Leer cómo se hace</button>
-          ${listo ? `<button class="btn-yermo-primary btn-construir-receta" data-receta-id="${r.id}" style="width: 100%; padding: 10px;">🔨 ¡Tienes todo! Construir</button>` : `<div style="font-size: 0.74rem; color: var(--text-muted); text-align: center; line-height: 1.4;">Faltan ${lista.length - hechas} de ${lista.length}. Cuando todo esté en ✅, aquí aparece el botón 🔨 Construir.</div>`}
+          ${listo ? `<button class="btn-yermo-primary btn-construir-receta" data-receta-id="${r.id}" style="width: 100%; padding: 10px;">🔨 ¡Tienes todo! Construir</button>` : `<div style="font-size: 0.74rem; color: var(--text-muted); text-align: center; line-height: 1.4;">Faltan ${lista.length - hechas} de ${lista.length}. Sal a buscar lo que tiene 🔍: se marca solo. Cuando todo esté en ✅, aquí aparece el botón 🔨 Construir.</div>`}
         </div>`;
     };
     return `
