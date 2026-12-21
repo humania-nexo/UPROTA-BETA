@@ -2,7 +2,7 @@
  * Eventos semanales del refugio (Modo historia, fase 2).
  * Fuente: guion del año 1 aprobado por el Director (19 dic 2026) y el catálogo archivado
  * docs/archivo/diseno/UPROTA_Eventos_Semanales_Refugio.md. Aquí solo van los niveles 0 a 4;
- * los niveles 5 a 10 se suman cuando se programen sus proyectos.
+ * los niveles 5 a 10 se sumaron con sus obras (dic 2026).
  *
  * Regla de oro: acompañar, no castigar. Un evento puede costar un poco de agua, comida o
  * ánimo, pero nunca destruye lo construido ni borra lo avanzado. "El Rincón Roído" (día 7)
@@ -17,6 +17,7 @@
  *  protegeCompanero: si vive un compañero en el refugio (lazos.js), también protege.
  *  preparado:   { texto, efecto }  resultado si la persona se preparó (o tiene el proyecto)
  *  sinPreparar: { texto, efecto }  resultado si no; costo chico y una lección
+ *  repetirSiNoPrepara: si no se prepara, vuelve la semana siguiente (el asedio del nivel 9).
  *  libro:       id de libro que se entrega siempre (nunca se pierde)
  *  leccion:     la enseñanza para la vida real, una línea
  *  eco (en preparado/sinPreparar): id de su partitura en js/data/ecos_catalogo.js;
@@ -374,7 +375,202 @@ export const EVENTOS_SEMANALES = [
       efecto: { energia: -100, moral: -1 }
     },
     leccion: 'La energía, como el agua, se guarda antes de necesitarla.'
+  },
+
+  // ───────── NIVEL 6 · Taller de Restauración ─────────
+  {
+    id: 'ev_rondas_nocturnas', nivel: 6, tipo: 'verdes',
+    titulo: 'Rondas nocturnas',
+    npc: 'Don Chui', icono: EMO + 'objetos/emoji_latas_alarma.png',
+    protege: 'proy_zanja_alambrado',
+    aviso: {
+      texto: 'Tres noches seguidas sonaron las latas de la cerca vieja, siempre a la misma hora, siempre del lado del arroyo. Don Chui escupe al suelo: «Están dando vueltas. Buscan por dónde».',
+      accion: 'Dejar el foco del patio encendido (20% de carga)',
+      costo: { energia: 20 },
+      siProtege: 'La zanja con agua y el alambrado con latas ya rodean el refugio.'
+    },
+    preparado: {
+      texto: 'De madrugada se oyó el canto, cerca. Al amanecer había huellas de raíz hasta la orilla de la zanja… y ahí se detenían. El agua estancada de la zanja estaba más baja, como si alguien hubiera bebido.',
+      efecto: { moral: 2 }
+    },
+    sinPreparar: {
+      texto: 'Encontraron un hueco en la cerca vieja. Al amanecer faltaban 5 litros del tanque y había lodo verde en la tapa. Nada más: ni la comida ni las herramientas.',
+      efecto: { aguaLitros: -5 }
+    },
+    leccion: 'Fíjate dónde se detienen. A veces el límite dice más que el ataque.'
+  },
+  {
+    id: 'ev_rastreadores', nivel: 6, tipo: 'visita',
+    titulo: 'Los rastreadores',
+    npc: 'Dos rastreadores', icono: EMO + 'naturaleza/emoji_huella_animal.png',
+    aviso: {
+      texto: 'Pasaron dos hombres de la patrulla del valle con trampas de cepo al hombro. Cazan a «los verdes». Quieren poner trampas junto a tu arroyo y que les avises si ves uno. Mañana vuelven por tu respuesta.',
+      accion: 'Decirles con calma que en tu refugio no se caza a nadie (sin costo)',
+      costo: {}
+    },
+    preparado: {
+      texto: 'Les diste agua y les dijiste que no. Se rieron un poco, se encogieron de hombros y siguieron río arriba. Esa noche el canto se oyó lejos, tranquilo.',
+      efecto: { moral: 2 },
+      eco: 'rastreadores_no'
+    },
+    sinPreparar: {
+      texto: 'No dijiste nada y ellos lo tomaron como un sí. Pusieron dos cepos junto al arroyo. Al amanecer uno estaba cerrado, vacío, con fibras verdes como de raíz en los dientes. Lo quitaste tú.',
+      efecto: { moral: -1 },
+      eco: 'rastreadores_silencio'
+    },
+    leccion: 'No decir nada también es decidir.'
+  },
+
+  // ───────── NIVEL 7 · Enclave Comercial ─────────
+  {
+    id: 'ev_caravana_sal', nivel: 7, tipo: 'oportunidad',
+    titulo: 'La Caravana de la Sal',
+    npc: 'La Caravana de la Sal', icono: EMO + 'naturaleza/emoji_sal_salero.png',
+    aviso: {
+      texto: 'Mañana para en tu refugio la Caravana de la Sal: mulas, carretas y gente de muchos valles. Cambian sal, aceite y herramientas por comida, pero solo lo que les cabe: ya vienen cargados.',
+      accion: 'Preparar 5 raciones para el trueque',
+      costo: { provisiones: 5 }
+    },
+    preparado: {
+      texto: 'Te cambiaron las 5 raciones por un costal de sal, una botella de aceite y una bolsa de clavos. «Más no podemos, las mulas ya no aguantan», dijo la jefa. Antes de irse te regaló semillas de su valle.',
+      efecto: { clavos: 8, moral: 2 },
+      eco: 'caravana_trueque'
+    },
+    sinPreparar: {
+      texto: 'Pasaron al mediodía, saludaron y siguieron: no tenías nada listo para cambiar. Te quedaste mirando el polvo de las carretas.',
+      efecto: {}
+    },
+    leccion: 'No todo se puede vender: lo que nadie compra, también se puede dar.'
+  },
+  {
+    id: 'ev_prueban_cerca', nivel: 7, tipo: 'verdes',
+    titulo: 'Prueban la cerca',
+    npc: 'Don Chui', icono: EMO + 'objetos/emoji_torre_vigia.png',
+    protege: 'proy_torre_vigia',
+    aviso: {
+      texto: 'Anoche no era uno: eran varios. Se oían cantos de un lado y del otro, como si se avisaran. Empujaron la cerca en tres lugares distintos. Mañana es luna nueva.',
+      accion: 'Encender todas las luces del perímetro (30% de carga)',
+      costo: { energia: 30 },
+      siProtege: 'Desde la torre de vigía se ve todo el perímetro, y sus focos encienden con el molino.'
+    },
+    preparado: {
+      texto: 'Con las luces encendidas se quedaron afuera, del otro lado de la zanja. Desde lo alto contaste seis siluetas altas, quietas. Cantaron un rato, unos a otros, y se fueron juntas hacia el arroyo.',
+      efecto: { moral: 2 }
+    },
+    sinPreparar: {
+      texto: 'Entraron por donde la cerca era más baja. Fueron directo al tanque: faltan 6 litros. Pasaron junto a la despensa abierta sin tocarla.',
+      efecto: { aguaLitros: -6 }
+    },
+    leccion: 'Pasaron junto a la comida sin tocarla. ¿Qué buscan, entonces?'
+  },
+
+  // ───────── NIVEL 8 · Complejo Autosustentable ─────────
+  {
+    id: 'ev_pulgon', nivel: 8, tipo: 'adversidad',
+    titulo: 'El pulgón',
+    npc: 'Doña Concha', icono: EMO + 'naturaleza/emoji_tomate_huerto.png',
+    aviso: {
+      texto: 'Las hojas de los jitomates tienen bichitos verdes debajo, y se están enroscando. Doña Concha mira y dice: «Agua con jabón, al amanecer, y que no te dé flojera».',
+      accion: 'Rociar agua con jabón en el invernadero (1 L)',
+      costo: { aguaLitros: 1 }
+    },
+    preparado: {
+      texto: 'Rociaste hoja por hoja al amanecer. A los dos días ya no había pulgón, y las mariquitas que viste en la malla se encargaron del resto.',
+      efecto: { provisiones: 1, moral: 1 }
+    },
+    sinPreparar: {
+      texto: 'El pulgón se comió media cosecha de jitomate. Lo que quedó lo rociaste con jabón, y se salvó.',
+      efecto: { provisiones: -2 }
+    },
+    leccion: 'Revisar a tiempo es más fácil que salvar después.'
+  },
+  {
+    id: 'ev_sequia_invernadero', nivel: 8, tipo: 'verdes',
+    titulo: 'La sequía',
+    npc: 'Elena', icono: EMO + 'objetos/emoji_invernadero.png',
+    protege: 'proy_puerta_malla',
+    aviso: {
+      texto: 'Lleva tres semanas sin llover y el arroyo es un hilo. Anoche, alguien rasguñó el plástico del invernadero, justo donde está el bidón del goteo.',
+      accion: 'Clavar tablas en la entrada del invernadero (2 tablas)',
+      costo: { tablas: 2 },
+      siProtege: 'La puerta reforzada y la malla del invernadero ya están puestas.'
+    },
+    preparado: {
+      texto: 'La entrada aguantó. Al amanecer encontraste la tierra de afuera mojada, como si alguien hubiera llorado o regado. Junto a la puerta, un brote nuevo de algo que no sembraste.',
+      efecto: { moral: 2 }
+    },
+    sinPreparar: {
+      texto: 'Entraron al invernadero. No rompieron nada: vaciaron el bidón del goteo y tocaron las plantas, una por una, como si las saludaran. Faltan 4 litros.',
+      efecto: { aguaLitros: -4 }
+    },
+    leccion: 'Solo tocaron las plantas y el agua. Como si fueran de los suyos.'
+  },
+
+  // ───────── NIVEL 9 · Santuario Comunitario ─────────
+  {
+    id: 'ev_fuerzan_muro', nivel: 9, tipo: 'verdes',
+    titulo: 'Fuerzan el muro',
+    npc: 'Don Chui', icono: EMO + 'objetos/emoji_puerta_madera.png',
+    aviso: {
+      texto: 'Ya no prueban: empujan. Anoche el muro del tanque crujió hasta el amanecer. Mañana van a volver.',
+      accion: 'Reforzar el muro del tanque (4 tablas)',
+      costo: { tablas: 4 }
+    },
+    preparado: {
+      texto: 'El muro aguantó, pero amaneció arañado de arriba abajo, con savia verde en las grietas. Don Chui lo miró largo rato: «Así no se acaba esto, mijo. Ni ellos se cansan ni tú tienes tablas para siempre».',
+      efecto: { moral: 1 }
+    },
+    sinPreparar: {
+      texto: 'Forzaron el muro y entraron. Se llevaron 8 litros. Otra vez, solo agua.',
+      efecto: { aguaLitros: -8 }
+    },
+    leccion: 'Reforzar una y otra vez cansa. A veces hay que cambiar la pregunta.'
+  },
+  {
+    id: 'ev_bebedero', nivel: 9, tipo: 'verdes',
+    titulo: 'El bebedero',
+    npc: 'Doña Concha', icono: EMO + 'naturaleza/emoji_gota_agua.png',
+    repetirSiNoPrepara: true,
+    aviso: {
+      texto: 'Doña Concha se sienta en tu escalón: «Nunca te han tocado la comida, ni las herramientas, ni a ti. Solo el agua. ¿Y si se la das antes de que la pidan?». Esta noche vuelven.',
+      accion: 'Dejar un bebedero lleno afuera de la cerca (6 L)',
+      costo: { aguaLitros: 6 }
+    },
+    preparado: {
+      texto: 'A medianoche se acercaron, despacio. Se detuvieron en el bebedero y bebieron, uno por uno. Luego cantaron, bajito, algo que casi parecía una canción de cuna. Esa noche nadie tocó el muro. Ni la siguiente.',
+      efecto: { moral: 4 },
+      eco: 'bebedero_si'
+    },
+    sinPreparar: {
+      texto: 'Forzaron el muro otra vez y se llevaron 8 litros. Doña Concha no dijo nada; solo dejó una cubeta vacía junto a la cerca, por si cambias de idea. Volverán la próxima semana.',
+      efecto: { aguaLitros: -8 }
+    },
+    leccion: 'Lo que das sin que te lo arranquen deja de ser una pelea.'
+  },
+
+  // ───────── NIVEL 10 · La Ciudadela Libre ─────────
+  {
+    id: 'ev_refugio_vecino', nivel: 10, tipo: 'visita',
+    titulo: 'El refugio del otro lado',
+    npc: 'Elena', icono: EMO + 'objetos/emoji_antena.png',
+    aviso: {
+      texto: 'Por la radio de la red llega una voz cansada: al refugio del otro lado de la loma se le rompió la cisterna. Piden agua y semillas para empezar otra vez. Mañana pasa alguien a recoger lo que se pueda.',
+      accion: 'Preparar agua y semillas para ellos (6 L y 2 raciones)',
+      costo: { aguaLitros: 6, provisiones: 2 }
+    },
+    preparado: {
+      texto: 'Pasó una muchacha con una carretilla. Cargó el agua y las semillas y se le quebró la voz al despedirse. Esa noche, en la radio, el refugio de la loma dijo tu frecuencia y un «gracias» que se oyó en todo el valle.',
+      efecto: { moral: 4 },
+      eco: 'vecino_ayuda'
+    },
+    sinPreparar: {
+      texto: 'No alcanzaste a preparar nada. Otros refugios de la red mandaron lo suyo, y el de la loma salió adelante. En la radio, nadie te reclamó.',
+      efecto: {},
+      eco: 'vecino_red'
+    },
+    leccion: 'Un refugio sostiene a una persona. Una red sostiene a un valle.'
   }
+
 ];
 
 export const SEMANAS_DE_CALMA = [

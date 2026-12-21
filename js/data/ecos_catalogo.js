@@ -51,6 +51,23 @@ const EMO = 'assets/sprites/emojis/';
 
 /** Eventos semanales con decisión. «A» = te preparaste / ofreciste; «B» = no. */
 const ecosSemanales = [
+  // ── Los rastreadores (nivel 6) ──
+  {
+    id: 'rastreadores_no', evento: 'Los rastreadores (nivel 6)', opcion: 'A · Decir que en tu refugio no se caza a nadie', dias: 14,
+    texto: '«Sierra-Uno: la patrulla del valle informa que varios refugios de la quebrada se negaron a poner trampas. Desde entonces, dicen, el canto de las noches se oye más tranquilo.»',
+    grabacion: null
+  },
+  {
+    id: 'rastreadores_silencio', evento: 'Los rastreadores (nivel 6)', opcion: 'B · No decir nada', dias: 14,
+    texto: '«Sierra-Uno: en el arroyo aparecieron cepos cerrados con fibras verdes en los dientes. Nadie sabe qué cayó. Elena pide: antes de poner una trampa, pregúntense qué quieren atrapar.»',
+    grabacion: null
+  },
+  // ── La Caravana de la Sal (nivel 7) ──
+  {
+    id: 'caravana_trueque', evento: 'La Caravana de la Sal (nivel 7)', opcion: 'A · Preparar comida para el trueque', dias: 10,
+    texto: '«Noticias de la Caravana de la Sal: en la quebrada hay un refugio que ya tiene comida de sobra para cambiar. Recomiendan llegar con sal y paciencia.»',
+    grabacion: null
+  },
   // ── El chatarreo disputado (nivel 2) ──
   {
     id: 'chatarreo_compartir',
@@ -137,9 +154,30 @@ const ecosVisitas = VISITAS_NECESITADAS.flatMap(v => [
   }
 ]);
 
+/** El asedio y la red (niveles 9 y 10). */
+const ecosFinales = [
+  {
+    id: 'bebedero_si', evento: 'El bebedero (nivel 9)', opcion: 'A · Dejarles agua afuera de la cerca', dias: 7,
+    texto: '«Sierra-Uno, mensaje extraño: un refugio de la quebrada dejó de ser atacado. Dicen que les dejaron agua afuera, y que desde entonces por las noches se oye cantar cerca de la cerca, como una canción de cuna.»',
+    grabacion: null,
+    despues: 'Termina el asedio: los Verdes ya no fuerzan el muro. La decisión queda guardada para los finales.'
+  },
+  {
+    id: 'vecino_ayuda', evento: 'El refugio del otro lado (nivel 10)', opcion: 'A · Mandarles agua y semillas', dias: 5,
+    texto: '«Red de refugios, reporte de la noche: el refugio de la loma ya tiene cisterna nueva y sembró las semillas que le llegaron de la quebrada. Dicen que el primer jitomate tendrá nombre.»',
+    grabacion: null
+  },
+  {
+    id: 'vecino_red', evento: 'El refugio del otro lado (nivel 10)', opcion: 'B · No alcanzaste a mandar nada', dias: 5,
+    texto: '«Red de refugios, reporte de la noche: el refugio de la loma salió adelante con lo que mandaron entre todos. Nadie solo, nunca más.»',
+    grabacion: null
+  }
+];
+
 export const ECOS_CATALOGO = [
   ...ecosLutier,
   ...ecosSemanales,
+  ...ecosFinales,
   ...ecosVisitas
 ];
 

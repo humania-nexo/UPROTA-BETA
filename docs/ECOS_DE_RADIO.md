@@ -39,6 +39,34 @@ la persona solo escucha el de la opción que tomó.
 | A · Dejar la luz encendida | 10 días | Siluetas que se detienen donde empieza la luz; nadie herido. «¿Y si no vienen por nosotros?» | — |
 | B · Sin luz esa noche | 10 días | Tanques abiertos en varios refugios; solo falta agua. «¿Qué buscan realmente?» | — |
 
+## Los rastreadores (nivel 6)
+
+| Opción | Suena a los | Eco |
+|---|---|---|
+| A · En tu refugio no se caza a nadie | 14 días | Varios refugios se negaron a poner trampas; el canto se oye más tranquilo. |
+| B · No decir nada | 14 días | Cepos cerrados con fibras verdes en los dientes. «¿Qué quieren atrapar?» |
+
+## La Caravana de la Sal (nivel 7)
+
+| Opción | Suena a los | Eco |
+|---|---|---|
+| A · Preparar 5 raciones de trueque | 10 días | En la quebrada hay un refugio con comida para cambiar. |
+| B · No tener nada listo | — | Sin eco. |
+
+## El bebedero (nivel 9)
+
+| Opción | Suena a los | Eco | Además |
+|---|---|---|---|
+| A · Dejarles agua afuera de la cerca | 7 días | Un refugio dejó de ser atacado; de noche se oye una canción de cuna junto a la cerca. | Termina el asedio y queda guardado para los finales. |
+| B · No dejarla | — | Sin eco: fuerzan el muro otra vez y el evento vuelve la semana siguiente. | — |
+
+## El refugio del otro lado (nivel 10)
+
+| Opción | Suena a los | Eco |
+|---|---|---|
+| A · Mandarles agua y semillas | 5 días | El refugio de la loma ya tiene cisterna y sembró tus semillas. |
+| B · No alcanzar | 5 días | Salió adelante con lo que mandaron entre todos. |
+
 ## Visitas necesitadas (excedentes de comida, desde el nivel 3)
 
 Llegan cuando en la despensa hay 14 raciones o más, cada 14 días como mucho, una tras otra.

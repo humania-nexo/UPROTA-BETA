@@ -95,3 +95,11 @@
 - Las descripciones de los niveles 6 a 10 ahora hablan de su obra y no de la carga, que la da la historia.
 - Simulé el año completo: la persona constante llega a cada nivel justo en su día mínimo (190, 225, 255, 290, 340); con ausencias, igual. Pendiente: defensas contra los Verdes (zanja, alambrado, torre de vigía, bebedero) con los eventos de los niveles 6 a 10, y ajustar las tablas y clavos que sobran.
 - Versión 3.24.0.
+
+### 📍 [14. DEFENSAS SIN ARMAS Y EVENTOS DE LOS NIVELES 6 A 10 (CLAUDIA)]
+- Del plan aprobado y de las palabras del Director: «Misiones que te permitan crear un pozo alrededor del refugio, ponerle alambrado» y «llega un momento donde uno ya deja de reforzar ese muro y puede dejar agua afuera, sabiendo que solo se están llevando agua».
+- Tres defensas opcionales en la Mesa de trabajo (`DEFENSAS` en `js/data/proyectos_refugio.js`), sin armas: zanja con agua y alambrado liso con latas (nivel 6), torre de vigía con luces del perímetro (nivel 7) y puerta reforzada con malla en el invernadero (nivel 8). Cada una con ficha y guion de radio.
+- Nueve eventos nuevos: rondas nocturnas y los rastreadores (nivel 6); la Caravana de la Sal, que solo compra 5 raciones porque ya viene cargada, y prueban la cerca (nivel 7); el pulgón y la sequía (nivel 8); fuerzan el muro y el bebedero (nivel 9); el refugio del otro lado (nivel 10). Las pistas siguen: se detienen en la zanja con agua, pasan junto a la comida sin tocarla, solo tocan las plantas y el agua.
+- El bebedero es el corazón del asedio: si no se deja agua afuera, vuelven a forzar el muro y el evento regresa cada semana. Si se deja, beben, cantan una canción de cuna y no vuelven a forzar; la decisión se guarda en `datos.verdes.bebedero` para los finales.
+- Nuevos ecos por opción en el catálogo y en `docs/ECOS_DE_RADIO.md`. Simulé el año: los eventos y defensas llegan en su nivel. Las ilustraciones de estos eventos van al final, como se acordó.
+- Versión 3.25.0.
