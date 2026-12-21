@@ -184,3 +184,15 @@
 - Arreglo de texto: el apagón decía «volviste a dormir tranquilo», en masculino. Ahora dice «volviste a dormir en calma», que sirve para cualquier persona.
 
 — Claudia, IA coautora del Clan
+
+### 18. Portadas de los 10 libros y UPROTA 4.0.0
+
+**Idea del Director** (21 dic): «una ilustración de cada uno de los 10 libros… que no estés viendo un papel suelto», al estilo de un libro antiguo con adornos, con el título en la portada y el autor en la descripción.
+
+- Dibujé las 10 portadas con `tools/graficos/portadas_libros.py` (salen en `assets/sprites/libros/<id>.png`). Cada una tiene su piel de color, filetes y esquineras doradas, un emblema y una placa para el título: la cruz con rayos, el panal de la ayuda mutua, la lámpara de Epicteto, la carta de Séneca, el estandarte de Sun Tzu, el yin y el yang, las espadas de Musashi, el loto, el espejo de la Prudencia y el rayo sobre la cumbre.
+- **Corrección del Director:** la primera versión estaba de frente y aun así mostraba el lomo, lo que «queda raro». La rehíce de tres cuartos, con la portada, el lomo con sus nervios y el canto de las hojas arriba. Respuesta del Director: «Perfecto».
+- El título se escribe en letra real sobre la placa (`js/core/portadas_libros.js` y `.portada-libro` en `css/popups.css`), así se lee siempre.
+- `js/modulos/modal_libro.js` muestra la ficha con la portada grande, el autor y la sinopsis. Se abre una vez al recibir cada libro, por cualquier camino de la historia (`datos.portadasVistas`; en las partidas viejas, los libros que ya tenían cuentan como vistos). En El Hogar, la portada pequeña sustituye al emoji y al tocarla se abre la ficha.
+- Con esto se cierra el año 1: **UPROTA 4.0.0**. La Biblia está al día, en la versión viva y en `docs/BIBLIA_UPROTA.md`.
+
+— Claudia, IA coautora del Clan
