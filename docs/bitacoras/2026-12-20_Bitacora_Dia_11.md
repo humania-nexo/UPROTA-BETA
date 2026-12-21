@@ -28,3 +28,11 @@
   - La misión de agua da el consejo de filtrar y hervir sin nombrar a nadie.
   - La ayuda de la Radio ya no adelanta nombres.
 - Versión 3.18.4.
+
+### 📍 [ENTRADA 5 - SENDAS DE POCAS VECES POR SEMANA SIN PESO DE DIARIAS (IDEA DEL DIRECTOR)]
+- El Director: una senda pautada para pocas veces por semana se veía igual que una diaria, con la casilla todos los días, y eso «genera como que esa ansiedad, como que una expectativa que te pone en los hombros que no debería». Propuso que se vea «1 de 3, 2 de 3, 3 de 3» y, si se hace más, «3 de 3 más 1».
+- **Tarjeta del Tablón:** las sendas que no son diarias muestran «🗓️ 2 de 3 esta semana · Márcala cuando la hagas». Al cumplir: «¡Meta de la semana cumplida! Lo que sumes es extra», y después «3 de 3 +1». La casilla se ve punteada y tenue cuando no toca. Se puede marcar cualquier día.
+- **Frecuencias:** al crear o editar una senda se elige «Todos los días», «1 a 6 veces por semana (los días que quieras)» o «Días fijos» con botones L M X J V S D. Antes «veces por semana» no tenía número (se suponía 3) y los días fijos no se podían elegir.
+- **Sin fallas falsas:** un día sin hacer una senda que no tocaba ya no cuenta como falla ni rompe la racha. En el repaso de la mañana solo sale si tocaba ayer (días fijos) o si aún no llega a su meta de la semana, con la nota «solo si la hiciste».
+- Código: `js/core/sendas_engine.js` (metaSemanal, tocaEnFecha, hechasEnSemana, textoFrecuencia), `js/modulos/vista_tablon.js`, `js/modulos/modal_sabiduria.js`.
+- Versión 3.19.0.

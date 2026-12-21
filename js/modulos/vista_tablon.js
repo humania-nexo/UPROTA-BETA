@@ -6,7 +6,7 @@ import { escaparHtml } from '../core/nombre.js';
 import { ModalAporteFaro } from './modal_aporte_faro.js';
 import { sugerirPilar } from '../data/sugerencia_pilar.js';
 import { estadoApp } from '../core/estado.js';
-import { SendasEngine, registrarHistorial, evaluarSendaTorta } from '../core/sendas_engine.js';
+import { SendasEngine, registrarHistorial, evaluarSendaTorta, esDiaria, metaSemanal, hechasEnSemana, tocaEnFecha, textoFrecuencia, DIAS_SEMANA } from '../core/sendas_engine.js';
 import { fechaLocal } from '../core/fecha.js';
 import { CadenasEngine } from '../core/cadenas_engine.js';
 import { FarosEngine } from '../core/faros_engine.js';
@@ -164,9 +164,10 @@ export class VistaTablon {
             <div class="senda-main-info" style="flex: 1;">
               <span class="senda-nombre">${s.nombreLore || s.nombre}</span>
               ${s.accionReal && s.nombreLore ? `<span style="font-size: 0.72rem; color: #fed7aa; display: block; margin-top: 1px;">⚙️ Real: ${s.accionReal}</span>` : ''}
+              ${this.lineaSemana(s)}
               <span class="senda-meta">${this.textoTorta(s)} &bull; Racha: ${s.rachaActual || 0}d${s.bonoRegreso ? ' 🔁 ¡Regresaste!' : (s.fallosSeguidos === 1 && (s.rachaActual || 0) > 0 ? ' 🛡️' : '')} &bull; (${s.diasTotales || 0}/66d)</span>
             </div>
-            <button class="btn-check-item ${s.cumplidaHoy ? 'checked' : ''}" data-senda-idx="${index}">
+            <button class="btn-check-item ${s.cumplidaHoy ? 'checked' : ''}" data-senda-idx="${index}" ${!esDiaria(s) && !s.cumplidaHoy && !tocaEnFecha(s, fechaLocal()) ? 'style="border-style: dashed; opacity: 0.6;" title="Márcala cuando quieras"' : ''}>
               ${s.cumplidaHoy ? '<img src="assets/sprites/ui/ico_check_ok.png" alt="OK" class="pixel-icon icon-16">' : ''}
             </button>
           </div>
@@ -324,6 +325,57 @@ export class VistaTablon {
   }
 
   /** Estado de la senda en la Torta: suma si se cumple el 70% de lo esperado en 21 días. */
+  /**
+   * Progreso de la semana para las sendas que no son diarias (Director, dic 2026):
+   * «1 de 3», «3 de 3 +1». Sin presión: los días que no tocan no cuentan como falla.
+   */
+  lineaSemana(s) {
+    if (esDiaria(s)) return '';
+    const hoy = fechaLocal();
+    const meta = metaSemanal(s);
+    const hechas = hechasEnSemana(s, hoy);
+    const extra = Math.max(0, hechas - meta);
+    let nota;
+    if (hechas >= meta) nota = extra > 0 ? `¡Meta cumplida! +${extra} extra` : '¡Meta de la semana cumplida! Lo que sumes es extra';
+    else if ((s.tipoFrecuencia || '') === 'dias_fijos' && !tocaEnFecha(s, hoy)) nota = 'Hoy no toca · puedes adelantarla';
+    else nota = 'Márcala cuando la hagas';
+    const conteo = `${Math.min(hechas, meta)} de ${meta}${extra > 0 ? ` +${extra}` : ''}`;
+    return `<span style="font-size: 0.72rem; color: ${hechas >= meta ? 'var(--oro-torta)' : '#93c5fd'}; display: block; margin-top: 1px;">🗓️ ${conteo} esta semana${(s.tipoFrecuencia || '') === 'dias_fijos' ? ` (${textoFrecuencia(s)})` : ''} · ${nota}</span>`;
+  }
+
+  /**
+   * Selector de frecuencia: diario, N veces por semana (los días que quieras)
+   * o días fijos con sus botones L M X J V S D. prefijo: 'senda' (nueva) o 'edit'.
+   */
+  htmlSelectorFrecuencia(prefijo, senda) {
+    let actual = senda ? (senda.tipoFrecuencia || senda.frecuencia || 'diario') : 'diario';
+    if (actual === 'veces_semana') actual = '3x'; // formato antiguo sin número
+    const dias = (senda && Array.isArray(senda.diasFijos)) ? senda.diasFijos : [];
+    const opc = [['diario', 'Todos los días']];
+    for (let n = 1; n <= 6; n++) opc.push([`${n}x`, `${n} ${n === 1 ? 'vez' : 'veces'} por semana (los días que quieras)`]);
+    opc.push(['dias_fijos', 'Días fijos (tú eliges cuáles)']);
+    return `
+          <select id="select-${prefijo}-frecuencia" class="card-yermo select-frecuencia-senda" data-prefijo="${prefijo}" style="width: 100%; margin-top: 2px; padding: 6px 8px; color: #fff; background: var(--bg-surface);">
+            ${opc.map(([v, t]) => `<option value="${v}" ${v === actual ? 'selected' : ''}>${t}</option>`).join('')}
+          </select>
+          <div id="dias-fijos-${prefijo}" style="display: ${actual === 'dias_fijos' ? 'flex' : 'none'}; gap: 4px; margin-top: 6px;">
+            ${DIAS_SEMANA.map((d, i) => `<button type="button" class="frec-pill btn-dia-fijo ${dias.includes(i + 1) ? 'active' : ''}" data-dia="${i + 1}" style="flex: 1; padding: 6px 0;">${d}</button>`).join('')}
+          </div>`;
+  }
+
+  /** Enciende los botones de días y muestra u oculta la fila según la frecuencia. */
+  vincularSelectorFrecuencia(contenedor) {
+    contenedor.querySelectorAll('.select-frecuencia-senda').forEach(sel => {
+      const fila = contenedor.querySelector(`#dias-fijos-${sel.dataset.prefijo}`);
+      sel.addEventListener('change', () => { if (fila) fila.style.display = sel.value === 'dias_fijos' ? 'flex' : 'none'; });
+    });
+    contenedor.querySelectorAll('.btn-dia-fijo').forEach(b => b.addEventListener('click', () => b.classList.toggle('active')));
+  }
+
+  leerDiasFijos(contenedor, prefijo) {
+    return Array.from(contenedor.querySelectorAll(`#dias-fijos-${prefijo} .btn-dia-fijo.active`)).map(b => Number(b.dataset.dia));
+  }
+
   textoTorta(s) {
     const t = evaluarSendaTorta(s, fechaLocal());
     const pilar = s.pilar.toUpperCase();
@@ -526,11 +578,7 @@ export class VistaTablon {
 
         <div style="margin-bottom: 10px;">
           <label style="font-size: 0.78rem; color: var(--text-muted);">Frecuencia Objetivo:</label>
-          <select id="select-edit-frecuencia" class="card-yermo" style="width: 100%; margin-top: 2px; padding: 6px 8px; color: #fff; background: var(--bg-surface);">
-            <option value="diario" ${senda.tipoFrecuencia === 'diario' ? 'selected' : ''}>Diario (Todos los días)</option>
-            <option value="dias_fijos" ${senda.tipoFrecuencia === 'dias_fijos' ? 'selected' : ''}>Días Fijos de la Semana (L, M, V...)</option>
-            <option value="veces_semana" ${senda.tipoFrecuencia === 'veces_semana' ? 'selected' : ''}>Veces por Semana Flexible (Ej: 3x/sem)</option>
-          </select>
+          ${this.htmlSelectorFrecuencia('edit', senda)}
         </div>
 
         <div style="margin-bottom: 10px;">
@@ -575,6 +623,8 @@ export class VistaTablon {
       const nuevoLore = modalContent.querySelector('#input-edit-senda-lore').value.trim();
       const nuevaReal = modalContent.querySelector('#input-edit-senda-real').value.trim();
       const nuevaFrec = modalContent.querySelector('#select-edit-frecuencia').value;
+      const nuevosDias = this.leerDiasFijos(modalContent, 'edit');
+      if (nuevaFrec === 'dias_fijos' && nuevosDias.length === 0) { alert('Elige al menos un día de la semana.'); return; }
       const nuevoHorario = modalContent.querySelector('#select-edit-horario').value;
       const nuevaNota = modalContent.querySelector('#input-edit-senda-nota').value.trim();
 
@@ -584,6 +634,8 @@ export class VistaTablon {
         senda.nombre = senda.nombreLore;
         senda.icono = iconoSeleccionado;
         senda.tipoFrecuencia = nuevaFrec;
+        senda.frecuencia = nuevaFrec;
+        if (nuevaFrec === 'dias_fijos') senda.diasFijos = nuevosDias; else delete senda.diasFijos;
         senda.horarioObjetivo = nuevoHorario;
         senda.notaMotivacion = nuevaNota;
         await estadoApp.guardar();
@@ -599,6 +651,7 @@ export class VistaTablon {
       }
     });
 
+    this.vincularSelectorFrecuencia(modalContent);
     modalContainer.classList.remove('hidden');
   }
 
@@ -653,11 +706,7 @@ export class VistaTablon {
 
         <div style="margin-bottom: 10px;">
           <label style="font-size: 0.78rem; color: var(--text-muted);">Frecuencia Objetivo:</label>
-          <select id="select-senda-frecuencia" class="card-yermo" style="width: 100%; margin-top: 2px; padding: 6px 8px; color: #fff; background: var(--bg-surface);">
-            <option value="diario">Diario (7 días a la semana)</option>
-            <option value="dias_fijos">Días Fijos de la Semana (L-M-V...)</option>
-            <option value="veces_semana">Veces por Semana Flexible (Ej: 3x/sem)</option>
-          </select>
+          ${this.htmlSelectorFrecuencia('senda', null)}
         </div>
 
         <div style="margin-bottom: 14px;">
@@ -714,6 +763,8 @@ export class VistaTablon {
         return;
       }
       const frecuencia = modalContent.querySelector('#select-senda-frecuencia').value;
+      const diasFijos = this.leerDiasFijos(modalContent, 'senda');
+      if (frecuencia === 'dias_fijos' && diasFijos.length === 0) { alert('Elige al menos un día de la semana.'); return; }
       const horario = modalContent.querySelector('#select-senda-horario').value;
       
       const nombreFinal = lore || real;
@@ -727,6 +778,8 @@ export class VistaTablon {
           nueva.accionReal = real || lore;
           nueva.icono = iconoSeleccionado;
           nueva.tipoFrecuencia = frecuencia;
+          nueva.frecuencia = frecuencia;
+          if (frecuencia === 'dias_fijos') nueva.diasFijos = diasFijos;
           nueva.horarioObjetivo = horario;
           await estadoApp.guardar();
         }
@@ -736,6 +789,7 @@ export class VistaTablon {
       }
     });
 
+    this.vincularSelectorFrecuencia(modalContent);
     modalContainer.classList.remove('hidden');
   }
 

@@ -9,7 +9,7 @@ import { SabiduriaDiariaEngine } from '../mundo/sabiduria_diaria.js';
 import { estadoApp } from '../core/estado.js';
 import { CadenasEngine } from '../core/cadenas_engine.js';
 import { fechaLocal } from '../core/fecha.js';
-import { registrarHistorial, fechaMenos } from '../core/sendas_engine.js';
+import { registrarHistorial, fechaMenos, esDiaria, tocaEnFecha, metaSemanal, hechasEnSemana, textoFrecuencia } from '../core/sendas_engine.js';
 import { ModulosEngine } from '../mundo/modulos_desbloqueo.js';
 
 export class ModalSabiduria {
@@ -370,7 +370,7 @@ export class ModalBitacoraMatutina {
 
     if (estado.bitacoraPendienteAyer || (estado.fechaUltimaBitacora && estado.fechaUltimaBitacora < hoy)) {
       // Solo preguntamos por lo que quedó sin marcar ayer. Si no hay nada, se sella solo.
-      const pendientes = (estado.sendas || []).filter(s => !s.cumplidaHoy);
+      const pendientes = (estado.sendas || []).filter(s => ModalBitacoraMatutina.preguntarPor(s));
       if (pendientes.length === 0) {
         this.sellar({}, {});
         return false;
@@ -422,13 +422,14 @@ export class ModalBitacoraMatutina {
           </div>
           
           <div style="display: flex; flex-direction: column; gap: 8px;">
-            ${sendas.map((s, idx) => s.cumplidaHoy ? '' : `
+            ${sendas.map((s, idx) => !ModalBitacoraMatutina.preguntarPor(s) ? '' : `
               <div class="card-yermo item-senda-bitacora" data-sidx="${idx}" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; cursor: pointer; border: 1px solid var(--border-subtle);">
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <img src="${s.icono || 'assets/sprites/mecanicas/mecanica_senda.png'}" alt="Icono" class="emoji-pixel" style="width: 20px; height: 20px;">
                   <div>
                     <div style="font-size: 0.82rem; color: var(--text-primary); font-weight: 600;">${s.nombreLore || s.nombre}</div>
                     ${s.accionReal ? `<div style="font-size: 0.72rem; color: #fed7aa;">${s.accionReal}</div>` : ''}
+                    ${esDiaria(s) ? '' : `<div style="font-size: 0.7rem; color: #93c5fd;">🗓️ ${textoFrecuencia(s)}: solo si la hiciste</div>`}
                   </div>
                 </div>
                 <button type="button" class="btn-check-item btn-toggle-senda-bitacora ${respuestasSendas[idx] ? 'checked' : ''}" data-sidx="${idx}" style="width: 28px; height: 28px;">${respuestasSendas[idx] ? '<img src="assets/sprites/ui/ico_check_ok.png" alt="OK" class="pixel-icon icon-16">' : ''}</button>
@@ -531,6 +532,18 @@ export class ModalBitacoraMatutina {
    * Cierra el día anterior. respuestasSendas[idx] = true si la hizo; las sendas ya marcadas en el Tablón
    * cuentan aunque no vengan en respuestas. Las cadenas cuentan como día libre salvo tropiezo declarado.
    */
+  /**
+   * ¿Preguntar por esta senda en el repaso? Las diarias y las de día fijo que tocaban
+   * ayer, sí. Las flexibles (N por semana), solo si aún no llegan a su meta semanal.
+   */
+  static preguntarPor(s) {
+    if (s.cumplidaHoy) return false;
+    if (esDiaria(s)) return true;
+    const ayer = fechaMenos(fechaLocal(), 1);
+    if ((s.tipoFrecuencia || s.frecuencia) === 'dias_fijos' && Array.isArray(s.diasFijos) && s.diasFijos.length) return tocaEnFecha(s, ayer);
+    return hechasEnSemana(s, ayer) < metaSemanal(s);
+  }
+
   static async sellar(respuestasSendas, respuestasCadenas) {
     const sendas = estadoApp.datos.sendas || [];
     const cadenas = estadoApp.datos.cadenas || [];
@@ -549,6 +562,12 @@ export class ModalBitacoraMatutina {
           s.rachaActual = (s.rachaActual || 0) + 1;
           s.mejorRacha = Math.max(s.mejorRacha || 0, s.rachaActual);
           s.fallosSeguidos = 0; // las sendas ya no regalan materiales (ver js/mundo/dones_pilares.js)
+        } else if (!esDiaria(s) && !tocaEnFecha(s, ayer)) {
+          // Senda de pocas veces por semana: un día sin hacerla no es una falla (Director, dic 2026)
+          if (yaContada) {
+            s.diasCumplidos = Math.max(0, (s.diasCumplidos || 1) - 1);
+            s.diasTotales = Math.max(0, (s.diasTotales || 1) - 1);
+          }
         } else {
           if (yaContada) {
             // La marcó, pero al final no la hizo: deshacer lo sumado
