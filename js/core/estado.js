@@ -52,8 +52,10 @@ export class EstadoApp {
         tablas: 5,        // madera procesada (rescatada de ruinas)
         clavos: 10,
         lena: 0,          // madera natural del bosque (fogata, cercos, mangos)
-        provisiones: 3,   // 3 latas comerciales del viejo mundo
-        aguaLitros: 4,     // 4 Litros de agua embotellada
+        // Alcanza para los primeros días sin salir (las Misiones abren el día 3):
+        // el Director pidió no matar de hambre ni de sed a quien aún no puede buscar.
+        provisiones: 7,   // latas comerciales del viejo mundo (1 al día)
+        aguaLitros: 12,    // litros de agua embotellada (2 al día)
         moral: 10
       },
       bolsa: {
@@ -131,6 +133,15 @@ export class EstadoApp {
         EventosSemanalesEngine.normalizar(this.datos);
         FuncionesTablonEngine.normalizarEstado(this.datos);
         LazosEngine.normalizar(this.datos);
+        // Partidas que empezaron con la reserva vieja (4 L, 3 latas): completarla una vez
+        // si aún van en los primeros días (v3.18.4).
+        if (!this.datos.reservaInicialAjustada) {
+          this.datos.reservaInicialAjustada = true;
+          if ((this.datos.perfil?.diaSupervivencia || 1) <= 3 && this.datos.recursos) {
+            this.datos.recursos.aguaLitros = Math.max(this.datos.recursos.aguaLitros || 0, 10);
+            this.datos.recursos.provisiones = Math.max(this.datos.recursos.provisiones || 0, 6);
+          }
+        }
         aplanarRespaldos(this.datos);
         // Sendas anteriores al historial diario: empiezan a medirse desde hoy (con días de gracia)
         (this.datos.sendas || []).forEach(s => {

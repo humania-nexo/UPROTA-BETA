@@ -5,6 +5,7 @@
  */
 
 import { vocativo } from '../core/nombre.js';
+import { conoceA } from '../core/conocidos.js';
 
 export const UMBRAL_AGUA_BAJA = 2; // litros: lo que se consume en un día
 
@@ -30,7 +31,9 @@ export class HidratacionEngine {
 
   /** Mensaje del día (estable durante el día, rota entre días). */
   static mensaje(estado, fechaISO) {
-    const lista = this.nivel(estado) === 'vacio' ? MENSAJES_SIN_AGUA : MENSAJES_BAJA;
+    let lista = this.nivel(estado) === 'vacio' ? MENSAJES_SIN_AGUA : MENSAJES_BAJA;
+    // Sin haber conocido a Don Chui, no se le cita
+    if (!conoceA(estado, 'Don Chui')) lista = lista.filter(m => !m.includes('Don Chui'));
     const n = (fechaISO || '').split('-').reduce((a, x) => a + Number(x || 0), 0);
     return lista[n % lista.length].replace('{voc}', vocativo(estado));
   }

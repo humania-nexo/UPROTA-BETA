@@ -17,3 +17,14 @@
 - El Director, ya jugando su partida nueva, notó que el repaso de la mañana («¿Se te olvidó marcar algo ayer?») mostraba la sección de Cadenas aunque aún no se habían desbloqueado. Para quien empieza, eso confunde. Pidió que no aparezca nada de Cadenas hasta que se abran, con su explicación.
 - Arreglo (`js/modulos/modal_sabiduria.js`): la sección de Cadenas solo sale si ya existe alguna Cadena. La guía inicial ya se saltaba el paso de Cadenas cuando no están en el Tablón.
 - Versión 3.18.3.
+
+### 📍 [ENTRADA 4 - RESERVAS PARA LOS PRIMEROS DÍAS Y NADA DE NOMBRAR A QUIEN NO CONOCES (IDEA DEL DIRECTOR)]
+- El Director, en el día 2 de su partida: «es alarmante que en el día 2 solo hayan 2 litros de agua y todavía no tienes desbloqueada la opción de las misiones». Y sobre el aviso de agua: «no sirve que hables de Don Chuy si todavía no se ha conocido a Don Chuy».
+- **Reservas iniciales:** de 4 L y 3 latas a 12 L y 7 latas, que alcanzan sin salir hasta que abren las Misiones (día 3) y unos días más. Las partidas que aún van en los primeros 3 días se completan una vez (mínimo 10 L y 6 latas). Después vuelve a pesar la decisión: agua y comida primero, o materiales.
+- **Nadie nombrado antes de tiempo** (nuevo `js/core/conocidos.js`, `conoceA(datos, npc)`):
+  - El aviso de agua no cita a Don Chui hasta conocerlo.
+  - La obra del Refugio dice «Piensas:» en vez de «Don Chui:» antes de conocerlo.
+  - Las semanas de calma solo usan personajes ya conocidos.
+  - La misión de agua da el consejo de filtrar y hervir sin nombrar a nadie.
+  - La ayuda de la Radio ya no adelanta nombres.
+- Versión 3.18.4.

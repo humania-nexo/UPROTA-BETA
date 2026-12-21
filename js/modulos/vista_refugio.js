@@ -12,6 +12,7 @@ import { LazosEngine } from '../mundo/lazos.js';
 import { EventosSemanalesEngine } from '../mundo/eventos_semanales.js';
 import { escaparHtml, nombrePersona } from '../core/nombre.js';
 import { CuadernoEngine } from '../mundo/cuaderno_refugio.js';
+import { conoceA } from '../core/conocidos.js';
 
 export class VistaRefugio {
   constructor(contenedor) {
@@ -280,7 +281,7 @@ export class VistaRefugio {
         <div style="background: rgba(0,0,0,0.25); border-radius: var(--radius-sm); padding: 10px; margin-bottom: 10px; border-left: 3px solid ${listo ? 'var(--oro-torta-glow)' : 'var(--oro-torta)'};">
           <div style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--oro-torta); text-transform: uppercase;">${esMesa ? 'Primera obra del taller' : `Proyecto para el nivel ${estado.nivelRefugio + 1}`} &bull; ${hechas} de ${lista.length}</div>
           <h4 style="font-size: 0.98rem; color: var(--text-primary); margin: 2px 0 4px 0;">${r.icono} ${r.nombre}</h4>
-          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; margin: 0 0 6px 0;"><em>${r.proponeNpc}:</em> "${r.propuesta}"</p>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; margin: 0 0 6px 0;">${conoceA(estado, r.proponeNpc) ? `<em>${r.proponeNpc}:</em> "${r.propuesta}"` : `<em>Piensas:</em> ${r.propuesta}`}</p>
           <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">Para construirlo necesitas:</div>
           <ul style="list-style: none; padding: 0; margin: 0 0 8px 0; font-size: 0.84rem;">${lista.map(fila).join('')}</ul>
           <button class="btn-yermo-secondary btn-leer-ficha" data-receta-id="${r.id}" style="width: 100%; padding: 8px; margin-bottom: 6px;">📖 Leer cómo se hace</button>
