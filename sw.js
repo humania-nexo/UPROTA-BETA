@@ -3,7 +3,7 @@
  * Caché local-first para funcionamiento 100% offline.
  */
 
-const CACHE_NAME = 'uprota-cache-v10.7';
+const CACHE_NAME = 'uprota-cache-v10.8';
 const ASSETS = [
   './',
   './index.html',
@@ -129,6 +129,19 @@ const ASSETS = [
   './assets/sprites/eventos/ev_pozo_enlodado.png',
   './assets/sprites/eventos/ev_termitas.png',
   './assets/sprites/eventos/ev_biblioteca_inundada.png',
+  './assets/sprites/eventos/ev_lona_rasgada.png',
+  './assets/sprites/eventos/ev_pinon_trabado.png',
+  './assets/sprites/eventos/ev_tormenta_arena.png',
+  './assets/sprites/eventos/ev_apagon.png',
+  './assets/sprites/eventos/ev_rondas_nocturnas.png',
+  './assets/sprites/eventos/ev_rastreadores.png',
+  './assets/sprites/eventos/ev_caravana_sal.png',
+  './assets/sprites/eventos/ev_prueban_cerca.png',
+  './assets/sprites/eventos/ev_pulgon.png',
+  './assets/sprites/eventos/ev_sequia_invernadero.png',
+  './assets/sprites/eventos/ev_fuerzan_muro.png',
+  './assets/sprites/eventos/ev_bebedero.png',
+  './assets/sprites/eventos/ev_refugio_vecino.png',
   './js/mundo/sustento.js',
   './js/mundo/dones_pilares.js',
   './js/data/sugerencia_pilar.js',

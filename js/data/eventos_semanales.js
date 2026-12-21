@@ -367,7 +367,7 @@ export const EVENTOS_SEMANALES = [
       costo: {}
     },
     preparado: {
-      texto: 'La noche más oscura del mes te encontró con la batería guardada. Cuando el viento golpeó la puerta, encendiste el foco, viste que no era nada y volviste a dormir tranquilo.',
+      texto: 'La noche más oscura del mes te encontró con la batería guardada. Cuando el viento golpeó la puerta, encendiste el foco, viste que no era nada y volviste a dormir en calma.',
       efecto: { energia: 10, moral: 2 }
     },
     sinPreparar: {
