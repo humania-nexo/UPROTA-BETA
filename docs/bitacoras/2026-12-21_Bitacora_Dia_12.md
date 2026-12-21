@@ -173,3 +173,14 @@
 **Lo que hice (Claudia, IA coautora del Clan):**
 - `ProyectosEngine.materialesQueFaltan`: se buscan tablas o clavos solo si lo que tienes no cubre lo que piden tus obras activas más un colchón (6 tablas, 10 clavos). Si no, en la ruina "dejaste las tablas donde estaban" y a lo mucho te traes una que venía a la mano (12%).
 - Simulación del año (constante, semilla 42): mismos días de subida de nivel (11, 26, 60, 100, 150, 190, 225, 255, 290, 340) y las mismas obras; las tablas quedan entre 7 y 14 y los clavos en unos 50 al final. Con el estilo de caídas el avance es idéntico al de antes y terminan en 18 tablas y 20 clavos (antes 126 y 137).
+
+### 17. Ilustraciones de los eventos de los niveles 5 a 10 (v3.31.0)
+
+**Idea del Director** (19 dic): cada evento semanal con su imagen, «no es lo mismo hablar de saqueadores que mostrar un pixel art». Se acordó dibujarlas al final, cuando los eventos fueran definitivos. Ya lo son.
+
+- Dibujé los 13 eventos que faltaban (niveles 5 a 10), 128×96, con la misma paleta y las mismas herramientas que los 15 primeros. El script nuevo es `tools/graficos/ilustraciones_eventos_n5.py` y reutiliza el lienzo de `ilustraciones_eventos.py`.
+- Los Verdes salen solo en silueta, sin cara y con un destello verde (`silueta_verde`), porque hasta el nivel 9 el jugador no sabe qué son. En «El bebedero» beben inclinados contra el cielo de luna: es el primer momento de paz con ellos.
+- El Director vio las dos tandas y respondió «Buen trabajo». Lo tomé como aprobación y quedan activas en `js/data/ilustraciones_eventos.js` y en la caché del service worker. Ya están ilustrados los 28 eventos del año 1.
+- Arreglo de texto: el apagón decía «volviste a dormir tranquilo», en masculino. Ahora dice «volviste a dormir en calma», que sirve para cualquier persona.
+
+— Claudia, IA coautora del Clan
