@@ -43,3 +43,9 @@
 - Arreglo (`js/core/estado.js`): Tabula Rasa deja una marca con la hora. Cualquier otra pestaña abierta antes de esa hora deja de guardar y se recarga, en cuanto se entera o cuando intenta guardar. Probado con dos pestañas: la partida queda en el día 1 y sale la bienvenida.
 - Arreglo (`js/app.js`): cuando llega una versión nueva, la app se recarga una sola vez. Así no se mezclan archivos viejos y nuevos de la caché.
 - Versión 3.19.1.
+
+### 📍 [ENTRADA 7 - LA GUÍA CUENTA SOLO LO QUE HAY EN PANTALLA (CLAUDIA)]
+- El Director empezó una partida nueva y la guía apareció de golpe en el paso «4 / 5» sin haber visto los anteriores.
+- Causa: la guía tenía 5 pasos fijos, entre ellos la Torta y las Cadenas, que al empezar aún no están en el Tablón. Los saltaba sin ajustar el conteo, y podía arrancar mientras otra ventana seguía abierta encima.
+- Arreglo (`js/modulos/modal_sabiduria.js`, TourGuiado): espera a que no haya ninguna ventana abierta y arma la lista solo con lo que existe en pantalla. Al empezar ahora dice 1 / 3, 2 / 3, 3 / 3 (Sendas, Almacén, Un paso a la vez).
+- Versión 3.19.2.
