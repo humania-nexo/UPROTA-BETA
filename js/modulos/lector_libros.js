@@ -40,7 +40,7 @@ export class LectorLibros {
   /** Texto del botón de lectura: "Seguir leyendo" si la persona ya había empezado. */
   static textoBoton(id) {
     const prog = estadoApp.datos?.lecturas?.[id];
-    return prog ? '📖 Seguir leyendo' : '📖 Leer el libro completo';
+    return prog ? '📖 Seguir leyendo' : '📖 Leer el libro';
   }
 
   static async estaDescargado(id) {
@@ -142,7 +142,7 @@ export class LectorLibros {
     wrap.appendChild(el('div', 'font-size: 2rem; text-align: center;', '📖'));
     wrap.appendChild(el('h3', 'text-align: center; color: var(--oro-torta-glow); margin: 6px 0 4px; font-size: 1.1rem;', nombreLibro(id)));
     wrap.appendChild(el('p', 'text-align: center; font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin: 0;',
-      `Puedes leer el libro completo aquí. Es una descarga opcional de ${info.pesoMB} MB y después queda guardado para leer sin conexión.`));
+      `Puedes leer el libro aquí, a tu ritmo. Es una descarga opcional de ${info.pesoMB} MB y después queda guardado para leer sin conexión.`));
     this.tarjetaCreditos(id, wrap);
     const estado = el('p', 'text-align: center; font-size: 0.8rem; color: #fca5a5; min-height: 1.2em; margin: 4px 0;');
     const btn = el('button', 'width: 100%; padding: 12px; font-size: 0.92rem; margin-top: 6px;', `Descargar (${info.pesoMB} MB)`);
