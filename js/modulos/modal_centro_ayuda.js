@@ -3,6 +3,7 @@ import { ModoFiestaEngine } from './modo_fiesta.js';
 import { estadoApp } from '../core/estado.js';
 import { UPROTA_VERSION, UPROTA_BUILD } from '../core/version.js';
 import { conectarBotonActualizacion } from '../core/actualizacion.js';
+import { modoPrueba } from '../core/modo_prueba.js';
 
 /**
  * Modal: Centro de Ayuda, Información, Instalador PWA, FAQ y Créditos Oficiales
@@ -374,10 +375,10 @@ export class ModalCentroAyuda {
             <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 8px;">
               Cuando conquistas un Faro, forjas un Cimiento a los 66 días o destruyes una Cadena de 21 días, el Refugio celebra con fanfarria 8-bits, confeti pixel art y baile de sprites.
             </p>
-            <button id="btn-test-modo-fiesta" class="btn-yermo-primary" style="width: 100%; padding: 8px; font-size: 0.82rem; background: linear-gradient(135deg, #f59e0b, #ec4899); border: none; color: #fff; font-weight: bold; cursor: pointer; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; gap: 6px;">
+            ${modoPrueba() ? `<button id="btn-test-modo-fiesta" class="btn-yermo-primary" style="width: 100%; padding: 8px; font-size: 0.82rem; background: linear-gradient(135deg, #f59e0b, #ec4899); border: none; color: #fff; font-weight: bold; cursor: pointer; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; gap: 6px;">
               <img src="assets/sprites/pilares/torta_dorada_badge.png" alt="Probar" class="pixel-icon icon-16">
               <span>Probar Modo Fiesta (Baile & Confeti 8-Bits)</span>
-            </button>
+            </button>` : ''}
           </div>
 
           <div class="card-yermo" style="background: rgba(0,0,0,0.2); margin-bottom: 10px;">

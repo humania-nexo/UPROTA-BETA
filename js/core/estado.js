@@ -391,6 +391,9 @@ export class EstadoApp {
     document.body.removeChild(a);
     // Se libera después: en algunos celulares liberar al instante cancela la descarga
     setTimeout(() => URL.revokeObjectURL(url), 4000);
+    // Para el recordatorio mensual (modal_recordatorio_respaldo.js): ya hay copia reciente
+    this.datos.respaldo = { ...(this.datos.respaldo || {}), ultimaCopia: new Date().toISOString() };
+    this.guardar();
     return nombreArchivo;
   }
 

@@ -14,6 +14,8 @@ import { ModalSabiduria, TourGuiado, ModalBitacoraMatutina, ModalEventoHistoria 
 import { ModalSaludo, ModalCachorro, ModalPersonasEspeciales } from './modulos/modal_lazos.js';
 import { ModalDilemaLutier } from './modulos/modal_lutier.js';
 import { ModalLibro } from './modulos/modal_libro.js';
+import { ModalRecordatorioRespaldo } from './modulos/modal_recordatorio_respaldo.js';
+import { modoPrueba } from './core/modo_prueba.js';
 import { ModalDespedida } from './modulos/modal_despedida.js';
 import { ModalVisitaNecesitada } from './modulos/modal_visita.js';
 import { ModalPaqueteAyuda, ModalVendedorEnclave } from './modulos/modal_tratos.js';
@@ -115,6 +117,7 @@ class App {
       () => ModalPersonasEspeciales.mostrarSiCorresponde(),
       () => ModalModuloNuevo.mostrarSiCorresponde(),
       () => ModalFuncionNueva.mostrarSiCorresponde(),
+      () => ModalRecordatorioRespaldo.mostrarSiCorresponde(),
       () => ModalHidratacion.mostrarSiCorresponde(),
       () => ModalSabiduria.mostrarSiCorresponde()
     ]);
@@ -434,8 +437,9 @@ class App {
         .catch(err => console.warn('Fallo al registrar Service Worker:', err));
     }
 
-    // Exponer herramientas de prueba para el equipo y el Director
-    window.UPROTA_TEST = {
+    // Herramientas de prueba para el equipo y el Director: solo en modo de prueba
+    // (uprota.com/?prueba=1 lo enciende en ese celular; ver js/core/modo_prueba.js).
+    if (modoPrueba()) window.UPROTA_TEST = {
       avanzarDias: async (n = 1) => {
         estadoApp.datos.perfil.diaSupervivencia = (estadoApp.datos.perfil.diaSupervivencia || 1) + n;
         await estadoApp.guardar();
