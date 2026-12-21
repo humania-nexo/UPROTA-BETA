@@ -55,3 +55,14 @@
 - La guía suma un último paso, solo si la app no está instalada: «Tenla en tu pantalla de inicio», que apunta a Ayuda → Instalar (pestaña que ya existía) y pide abrirla solo desde el ícono.
 - Al arrancar, la app pide al navegador guardar los datos de forma persistente (`navigator.storage.persist`), para que no los borre si falta espacio.
 - Versión 3.19.3.
+
+### 📍 [ENTRADA 9 - LOS 10 LIBROS YA LLEGAN POR LA HISTORIA (CLAUDIA)]
+- Siguiendo el guion del año 1 (tabla «Entregas de los 10 libros», aprobada por el Director), programé las cinco entregas que faltaban en `js/mundo/cronologia_npcs.js`:
+  - Día 200, Doña Concha: el Dhammapada (la mente serena que observa a los Verdes sin miedo).
+  - Día 225, Valeria: El arte de la prudencia, de Gracián (llega con el comercio de la caravana).
+  - Día 255, Katia: El libro de los cinco anillos, de Musashi (el camino de la constancia).
+  - Día 315, El Tuerto: Humano, demasiado humano, de Nietzsche (después de la verdad de Isla Clarión: aprender a preguntar).
+  - Día 345, la red de refugios: El apoyo mutuo, de Kropotkin, en el Gran Tratado.
+- Cada entrega pide haber conocido antes al personaje, y si ese día no se abre la app, espera a la próxima visita. Con las que ya existían (Biblia día 60, Epicteto y Séneca por evento, Tao día 150, Sun Tzu día 290) llegan los 10. Lo comprobé simulando del día 1 al 366.
+- Idea del Director anotada para el balance de excedentes: cuando sobre comida, que lleguen personas necesitadas y el jugador decida si dona. Con el huerto, enseñar a conservar (secar al sol, vinagre). Si no dona ni aprendió a conservar, que parte de la comida se eche a perder, para que pese.
+- Versión 3.20.0.
