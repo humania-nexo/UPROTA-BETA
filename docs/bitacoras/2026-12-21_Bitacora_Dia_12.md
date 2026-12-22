@@ -223,3 +223,8 @@
 - **Respaldo:** `js/modulos/modal_recordatorio_respaldo.js`. Desde el día 30, una vez al mes (si no se descargó copia en 30 días), un aviso amable ofrece "Descargar copia ahora" o "Más tarde". Toda descarga, también la de Ayuda, guarda `datos.respaldo.ultimaCopia`.
 - **Limpieza:** `js/core/modo_prueba.js`. El botón "Probar Modo Fiesta" y `window.UPROTA_TEST` ya no se ven en la app normal. Se encienden en un celular abriendo `uprota.com/?prueba=1` y se apagan con `?prueba=0`; en localhost siempre están.
 — Claudia, IA coautora del Clan
+
+### 23. Ficha de Claudia en SAPIENSIA Clan (v4.2.1)
+**Pedido del Director:** "Hay una parte en la sección de ayuda llamada sapiencia clan. Allí estas pero en la parte de apoyo y solo se nombra tu ayuda en la parte de literatura. Hay que añadir la labor hecha hasta ahora".
+- La ficha de Claudia pasa al equipo (después de Éter) como "Coautora de UPROTA: Código, Historia, Arte & Literatura (IA)", con un resumen de su trabajo en UPROTA y la coautoría literaria que ya figuraba. No se tocaron las fichas de los demás miembros.
+— Claudia, IA coautora del Clan
